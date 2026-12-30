@@ -409,7 +409,7 @@ def execute(db: Session, incident_id: str, confirmation: str, actor: str, fail_a
         incident.state = "partial" if failed or late else "executed"
         audit.append(db, actor="cascade", target=incident_id, action="cascade.execution_finished", phase="suspension",
                      severity="critical" if failed or late else "notice", result="partial" if failed or late else "succeeded", incident_id=incident_id,
-                     description=f"Containment incomplete: {len(failed)} action(s) failed, {late} added for agents reached while it ran" if failed or late
+                     description=f"Containment incomplete: {len(failed)} action{'' if len(failed) == 1 else 's'} failed, {late} added for agents reached while it ran" if failed or late
                      else "All containment actions succeeded; verification has not run yet", details={"failed": [f.id for f in failed]})
     return incident
 
@@ -443,7 +443,7 @@ def _extend(db: Session, incident: Incident) -> int:
                          **{k: fresh[k] for k in ("data_flows", "suspect_data", "exposed_edges", "excluded_edges")}}
     _mark_exposed(db, incident, new)
     audit.append(db, actor="cascade", target=incident.id, action="cascade.plan_extended", severity="critical", phase="planning", result="recorded", incident_id=incident.id,
-                 description=f"{', '.join(sorted(ids)) or 'More data'} came within reach while containment ran; {len(steps) + reopened} action(s) added",
+                 description=f"{', '.join(sorted(ids)) or 'More data'} came within reach while containment ran; {len(steps) + reopened} action{'' if len(steps) + reopened == 1 else 's'} added",
                  details={"agents": sorted(ids), "actions": [{"kind": s[0], "target": s[1]} for s in steps], "reopened": reopened})
     return len(steps) + reopened
 

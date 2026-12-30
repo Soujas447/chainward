@@ -22,7 +22,7 @@ ${target ? `print(agent.request("${permission}", "${target.id}", records=3))` : 
   return (
     <Modal open onOpenChange={(o) => !o && onClose()} title={`Connect ${agentId}`}
       description="Run this where your agent runs, with the SDK file beside it. The agent creates its own key and keeps it. The token works once, for one hour, and is not shown again."
-      footer={<><a href="/api/sdk/chainward_agent.py" download className="mr-auto flex items-center gap-2 text-brass-ink underline underline-offset-4"><Download size={15} />SDK file</a><a href="/api/sdk/chainward_mcp.py" download className="flex items-center gap-2 text-brass-ink underline underline-offset-4">MCP adapter</a><Button icon={<Copy size={15} />} onClick={() => navigator.clipboard.writeText(code).then(() => toast("Copied"), () => toast.error("Copying was blocked by the browser"))}>Copy code</Button><Button variant="primary" onClick={onClose}>Done</Button></>}>
+      footer={<><a href="/api/sdk/chainward_agent.py" download className="mr-auto flex items-center gap-2 text-harbour underline underline-offset-4"><Download size={15} />SDK file</a><a href="/api/sdk/chainward_mcp.py" download className="flex items-center gap-2 text-harbour underline underline-offset-4">MCP adapter</a><Button icon={<Copy size={15} />} onClick={() => navigator.clipboard.writeText(code).then(() => toast("Copied"), () => toast.error("Copying was blocked by the browser"))}>Copy code</Button><Button variant="primary" onClick={onClose}>Done</Button></>}>
       <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-sm bg-alt p-3 font-mono text-xs leading-5">{code}</pre>
     </Modal>
   );

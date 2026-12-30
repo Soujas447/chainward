@@ -27,6 +27,9 @@ export const sentence = (value: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
+/** How a passed test went. Test G is allowed on purpose: the read works, but the suspect rows are left out of it. */
+export const passedAs = (category: string, actual: string) => category === "G" ? "Suspect rows left out" : `${sentence(actual)}, as it should be`;
+
 export type Tone = "threat" | "calm" | "brass" | "steel";
 
 export const AGENT_STATES: Record<AgentState, { label: string; tone: Tone }> = {

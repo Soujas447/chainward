@@ -51,6 +51,8 @@ def test_autopilot_finishes_when_the_models_are_useless(client, incident, model)
     i, pilot = go(client, incident["id"])
     assert pilot["state"] == "finished" and i["state"] == "verified"
     assert "did not finish" in pilot["steps"][3]["observation"] or "valid actions" in pilot["steps"][3]["observation"]
+    # a step that did not finish says so, so that no screen can show it as done
+    assert [s["action"]["stage"] for s in pilot["steps"] if s.get("incomplete")] == ["Investigate", "AI red team"]
 
 
 def test_autopilot_stops_when_a_test_fails(client, incident, monkeypatch):

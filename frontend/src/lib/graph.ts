@@ -16,8 +16,8 @@ export function reach(edges: Link[], start: string, direction: "down" | "up"): S
   return seen;
 }
 
-export const COLUMN = 276;
-export const ROW = 176;
+export const COLUMN = 252;
+export const ROW = 168;
 
 /**
  * Layered layout. Uses every recorded edge, live or not, so nodes keep their place when

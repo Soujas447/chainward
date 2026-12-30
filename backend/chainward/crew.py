@@ -70,7 +70,7 @@ def _run(store: str, run_id: int, kind: str):
         try:
             state, result = (_investigate if kind == "investigator" else _attack)(db, run_id)
         except llm.UNREACHABLE as exc:
-            state, result = "failed", {"summary": f"The model did not answer: {exc}"}
+            state, result = "failed", {"summary": llm.explain(exc)}
         except Exception as exc:  # noqa: BLE001 - a run must always end in a recorded state
             state, result = "failed", {"summary": f"Stopped: {exc or type(exc).__name__}"}
         with write_tx(db):

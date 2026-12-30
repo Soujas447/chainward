@@ -109,7 +109,7 @@ export type Role = "viewer" | "responder" | "admin";
 export interface Me { username: string; role: Role; workspace: string; workspace_kind: "demo" | "team"; demo_idle_hours: number; roles: Record<Role, string> }
 export interface Member { id: number; username: string; role: Role; active: boolean }
 export interface CrewStep {
-  at: string; action: Record<string, unknown>; observation: string; latency_ms: number; tokens?: number; decision?: string; control?: string | null; backups?: number; event_id?: string; agent_id?: string; sent_back?: boolean; repeated?: boolean; redirected?: boolean; told_to_go_on?: boolean; approach?: string;
+  at: string; action: Record<string, unknown>; observation: string; latency_ms: number; tokens?: number; decision?: string; control?: string | null; backups?: number; event_id?: string; agent_id?: string; sent_back?: boolean; repeated?: boolean; redirected?: boolean; told_to_go_on?: boolean; incomplete?: boolean; approach?: string;
 }
 export interface CrewRun {
   id: number; kind: "investigator" | "red_team" | "autopilot"; model: string; state: "running" | "failed" | "stopped" | "finished" | "unsupported" | "held" | "breach"; steps: CrewStep[];

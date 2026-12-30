@@ -66,7 +66,7 @@ function Editor({ policy, resources }: { policy: Policy; resources: Resource[] }
           <Box label="May delegate to other agents" checked={draft.may_delegate} onChange={(v) => set({ may_delegate: v })} />
           {(["suspicious", "exposed", "compromised"] as AgentState[]).map((s) => <Box key={s} label={`Block agents assessed as ${AGENT_STATES[s].label.toLowerCase()}`} checked={draft.blocked_trust_states.includes(s)} onChange={(on) => set({ blocked_trust_states: toggle(draft.blocked_trust_states, s, on) })} />)}
           <Box label="Suspend an agent automatically when it meets the compromise rule" checked={draft.auto_suspend_on_compromise} onChange={(v) => set({ auto_suspend_on_compromise: v })} />
-        </div><p className="mt-2 text-xs text-ink-2">These are off by default, so stopping an agent stays an operator decision. Resetting the simulation restores the defaults.</p></fieldset>
+        </div><p className="mt-2 max-w-[70ch] text-xs text-ink-2">These are off by default, so stopping an agent stays an operator decision. Resetting the simulation restores the defaults.</p></fieldset>
       </div>
     </Panel>
   );
@@ -97,12 +97,12 @@ function TestBench({ agents, resources }: { agents: Agent[]; resources: Resource
   return (
     <Panel title="Test an operation" note="Dry run">
       <p className="mb-3 text-ink-2">Uses the gateway&apos;s own decision function against live state. Nothing is executed or recorded.</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:max-xl:grid-cols-2">
         {Pick({ label: "Agent", value: agent, on: change(setAgent), options: names })}
         {Pick({ label: "Operation", value: op, on: change(setOp), options: [...ops, "delegation.create"].map((o) => [o, o]) })}
         {delegate ? <>{Pick({ label: "Delegate to", value: child, on: change(setChild), options: names })}{Pick({ label: "Scope", value: scope, on: change(setScope), options: ops.map((o) => [o, o]) })}</>
           : <><label className="block"><span className="mb-1 block text-ink-2">Records</span><input type="number" min={0} className="field font-mono" value={Number.isNaN(records) ? "" : records} onChange={(e) => change(setRecords)(e.target.valueAsNumber)} /></label>
-            <div><span className="mb-1 block text-ink-2">Resource</span><p className="py-2">{resource?.name}</p></div></>}
+            <div><span className="mb-1 block text-ink-2">Resource</span><p>{resource?.name}</p></div></>}
       </div>
       <Button variant="primary" className="mt-4" busy={busy === "test"} onClick={test}>Test operation</Button>
       {result && <div role="status" className="mt-5 border-t border-line pt-4">

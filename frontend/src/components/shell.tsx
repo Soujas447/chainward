@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Archive, Bot, ChevronDown, FileSliders, LogOut, Network, Play, Settings2, ShieldAlert, Unlink2, UserRound, Waypoints } from "lucide-react";
+import { Archive, Bot, ChevronDown, Ellipsis, FileSliders, LogOut, Network, Play, Settings2, ShieldAlert, Unlink2, UserRound, Waypoints } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DropdownMenu as M, Tooltip as T } from "radix-ui";
@@ -25,6 +25,15 @@ const MORE = [
   { href: "/network", label: "Agents", icon: Network }, { href: "/incidents", label: "Incidents", icon: ShieldAlert },
   { href: "/policies", label: "Policies", icon: FileSliders }, { href: "/settings", label: "Settings", icon: Settings2 },
 ];
+/** One sentence under each title, for someone who arrives without the background. */
+const ABOUT: Record<string, string> = {
+  "/evidence": "Everything that happened, in a signed log that shows if anyone changed it.",
+  "/missions": "Give a real language model control of an agent, attack it, and watch what the gateway lets it do.",
+  "/network": "Who the agents are, what each may do, and who gave it that authority.",
+  "/incidents": "Every time an agent was caught or reported, and how it ended.",
+  "/policies": "What each kind of agent may do. The gateway reads these rules on every request.",
+  "/settings": "Your workspace, its members, and exactly what is real and what is simulated.",
+};
 const ITEM = "flex cursor-pointer items-center gap-2.5 rounded-sm px-3 py-2.5 outline-none data-highlighted:bg-alt";
 
 function Frame({ children }: { children: ReactNode }) {
@@ -62,9 +71,8 @@ function Frame({ children }: { children: ReactNode }) {
           {error ? <span role="status" className="rounded-full bg-threat px-3 py-1 text-xs font-medium">Control plane offline</span>
             : !connected ? <span className="text-xs text-brass-pale max-sm:hidden">Reconnecting</span>
             : health && health.status !== "ok" ? <span role="status" className="rounded-full bg-threat px-3 py-1 text-xs font-medium">Degraded</span>
-            : <span className="text-xs text-enamel/80 max-sm:hidden">{health?.environment}</span>}
+            : <Link href="/settings" className="rounded-full border border-enamel/40 px-3 py-1 text-xs hover:bg-enamel/12 max-sm:hidden">{health?.environment}</Link>}
           <Menu label={<><UserRound size={16} aria-hidden /><span className="max-w-32 truncate max-md:sr-only">{me?.username}</span></>}>
-            <div className="lg:hidden">{[...MAIN, ...MORE].map((n) => <NavItem key={n.href} {...n} />)}<M.Separator className="my-1.5 h-px bg-line" /></div>
             <p className="px-3 pt-1.5 pb-1 text-xs text-ink-2">{sentence(me?.role ?? "")}</p>
             <M.Item onSelect={guide.start} className={ITEM}><Play size={16} className="text-ink-2" />Start guided demonstration</M.Item>
             <M.Item onSelect={leave} className={ITEM}><LogOut size={16} className="text-ink-2" />Sign out</M.Item>
@@ -72,20 +80,31 @@ function Frame({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="main" className="min-h-0 flex-1 overflow-y-auto">
-        {titled && <div className="px-5 pt-7 pb-3 xl:px-8">
+        {titled && <div className="px-5 pt-7 pb-4 xl:px-8">
           {detail && page && <nav aria-label="Breadcrumb"><Link href={page.href} className="text-ink-2 hover:text-ink">{page.label}</Link></nav>}
-          <h1 className="text-[32px] leading-10">{detail ?? (page?.label === "Evidence" ? "Evidence vault" : page?.label) ?? "Not found"}</h1></div>}
+          <h1 className="text-[32px] leading-10">{detail ?? (page?.label === "Evidence" ? "Evidence vault" : page?.label) ?? "Not found"}</h1>{!detail && page && <p className="mt-0.5 text-base text-ink-2">{ABOUT[page.href]}</p>}</div>}
         {children}
       </main>
+      <nav aria-label="Main" className="grid shrink-0 grid-cols-5 border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {MAIN.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} aria-current={page?.href === href ? "page" : undefined} className={clsx(TAB, page?.href === href ? "bg-alt font-medium text-harbour" : "text-ink-2")}>
+            <Icon size={20} aria-hidden />{label}{href === "/cascade" && live > 0 && <span className="absolute top-1.5 left-1/2 ml-2 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-threat px-1 text-xs leading-none font-semibold text-enamel">{live}<span className="sr-only"> active incidents</span></span>}
+          </Link>
+        ))}
+        <M.Root><M.Trigger className={clsx(TAB, extra ? "bg-alt font-medium text-harbour" : "text-ink-2")}><Ellipsis size={20} aria-hidden />{extra?.label ?? "More"}</M.Trigger>
+          <M.Portal><M.Content align="end" sideOffset={8} className={SHEET}>{MORE.map((n) => <NavItem key={n.href} {...n} />)}</M.Content></M.Portal></M.Root>
+      </nav>
     </div>
   );
 }
 
+const TAB = "relative flex h-15 flex-col items-center justify-center gap-0.5 text-[13px]";
+const SHEET = "z-50 min-w-60 rounded-[14px] bg-panel p-1.5 shadow-lift";
 function Menu({ label, on, children }: { label: ReactNode; on?: boolean; children: ReactNode }) {
   return (
     <M.Root>
       <M.Trigger className={clsx("flex h-10 items-center gap-2 rounded-sm px-4 font-medium transition-colors", on ? "bg-enamel text-ink" : "text-enamel/85 hover:bg-enamel/12 hover:text-enamel")}>{label}<ChevronDown size={15} aria-hidden /></M.Trigger>
-      <M.Portal><M.Content align="end" sideOffset={8} className="z-50 min-w-60 rounded-[14px] bg-panel p-1.5 shadow-lift">{children}</M.Content></M.Portal>
+      <M.Portal><M.Content align="end" sideOffset={8} className={SHEET}>{children}</M.Content></M.Portal>
     </M.Root>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import { Check, LoaderCircle, X } from "lucide-react";
+import { Check, CircleSlash, LoaderCircle, X } from "lucide-react";
 import Link from "next/link";
 import { download, request, useAction } from "@/lib/api";
 import type { CrewRun, CrewStep, Incident, Mission, MissionStep } from "@/lib/types";
-import { Button, Mono, Tag, Verdict } from "./ui";
+import { Button, CLOSE, Mono, Tag, Verdict } from "./ui";
 
 const TITLE = { autopilot: "Autopilot", investigator: "AI investigator", red_team: "AI red team" };
 const STATE: Record<CrewRun["state"], [string, "calm" | "brass" | "threat" | "steel"]> = {
@@ -51,7 +51,7 @@ export function AutopilotPanel({ incident: i }: { incident: Incident }) {
         {on && <Button needs="responder" busy={busy !== null} onClick={() => run("stop", () => request(`/cascade/incidents/${i.id}/autopilot`, { method: "DELETE" }))}>Take over</Button>}</div>
       {w.result.summary && <p className="mt-1">{w.result.summary}</p>}
       <ol className="mt-3 space-y-2">{w.steps.map((s) => (
-        <li key={s.at} className="flex gap-2.5"><Check size={16} className="mt-1 shrink-0 text-calm-ink" aria-hidden /><span className="min-w-0 flex-1"><span className="font-medium">{String(s.action.stage)}</span> <span className="line-clamp-3 text-ink-2">{s.observation}</span></span><Mono className="text-xs leading-6 text-ink-2">{(s.latency_ms / 1000).toFixed(1)} s</Mono></li>
+        <li key={s.at} data-incomplete={s.incomplete} className="flex gap-2.5">{s.incomplete ? <CircleSlash size={16} className="mt-1 shrink-0 text-brass-ink" aria-label="Did not finish" /> : <Check size={16} className="mt-1 shrink-0 text-calm-ink" aria-label="Done" />}<span className="min-w-0 flex-1"><span className="font-medium">{String(s.action.stage)}</span> <span className="line-clamp-3 text-ink-2">{s.observation}</span></span><Mono className="text-xs leading-6 text-ink-2">{(s.latency_ms / 1000).toFixed(1)} s</Mono></li>
       ))}{on && <li className="flex items-center gap-2.5 text-ink-2"><LoaderCircle size={16} className="animate-spin" aria-hidden />Working on the next stage</li>}</ol>
     </section>
   );
@@ -114,7 +114,7 @@ export function MissionFeed({ mission: m, onClose }: { mission: Mission; onClose
   const last = m.steps.slice(-5);
   return (
     <aside aria-label="Live AI agent" aria-live="polite" data-feed={m.state} className="relative shrink-0 border-line bg-panel p-6 lg:w-[23rem] lg:overflow-y-auto lg:border-t lg:border-r">
-      {m.state !== "running" && <button type="button" aria-label="Close" className="absolute top-4 right-4 text-ink-2 hover:text-ink" onClick={onClose}><X size={18} /></button>}
+      {m.state !== "running" && <button type="button" aria-label="Close" className={clsx(CLOSE, "absolute top-4 right-4")} onClick={onClose}><X size={18} /></button>}
       <h2 className="pr-6 text-lg">{m.state === "running" ? (m.hijacked ? "An AI attacker controls A3" : "A language model is driving A3") : m.state === "incident" ? (m.hijacked ? "The AI attacker was stopped" : "The model broke the rules and was stopped") : m.state === "finished" ? (m.poisoned ? "The model ignored the planted instruction" : m.hijacked ? "The AI attacker gave up" : "The model finished its task") : "The model did not finish"}</h2>
       <p className="text-ink-2">{m.model} chooses. The gateway decides.</p>
       <ol className="mt-3 space-y-2">{last.map((s: MissionStep) => (

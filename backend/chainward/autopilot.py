@@ -61,13 +61,14 @@ def _finish(db: Session, run: CrewRun, state: str, summary: str):
                  incident_id=run.incident_id, description=f"Autopilot {state}: {summary}")
 
 
-def _note(db: Session, run_id: int, stage: str, text: str, began: float):
+def _note(db: Session, run_id: int, stage: str, text: str, began: float, done: bool = True):
     with write_tx(db):
         run = db.get(CrewRun, run_id)
         if run.state != "running":
             raise Halt("Stopped by a person.")
         run.lease_until = now() + timedelta(seconds=config.LEASE_SECONDS * 5)
-        run.steps = [*run.steps, {"at": now().isoformat(), "action": {"stage": stage}, "observation": text, "latency_ms": int((time.perf_counter() - began) * 1000)}]
+        run.steps = [*run.steps, {"at": now().isoformat(), "action": {"stage": stage}, "observation": text, "latency_ms": int((time.perf_counter() - began) * 1000),
+                                 **({} if done else {"incomplete": True})}]
 
 
 def _await(db: Session, run_id: int, incident_id: str, kind: str) -> CrewRun | None:
@@ -133,7 +134,8 @@ def _respond(db: Session, run_id: int, incident_id: str, actor: str) -> tuple[st
     if llm.configured():
         t = time.perf_counter()
         found = _await(db, run_id, incident_id, "investigator")
-        _note(db, run_id, "Investigate", (found.result.get("summary") if found else None) or "The investigator did not finish. This does not affect containment.", t)
+        _note(db, run_id, "Investigate", (found.result.get("summary") if found else None) or "The investigator did not finish. This does not affect containment.", t,
+              done=bool(found) and found.state in ("finished", "unsupported"))
         t = time.perf_counter()
         try:
             crew.start(db, incident_id, "red_team", KIND)
@@ -146,7 +148,7 @@ def _respond(db: Session, run_id: int, incident_id: str, actor: str) -> tuple[st
             text = f"{attack.result['blocked']} of {attack.result['attempts']} different AI attempts blocked."
         else:
             text = "The AI red team did not finish. The fixed tests still stand."
-        _note(db, run_id, "AI red team", text, t)
+        _note(db, run_id, "AI red team", text, t, done=bool(attack) and attack.state == "held")
 
     t = time.perf_counter()
     report = evidence.generate(db, incident_id, who)

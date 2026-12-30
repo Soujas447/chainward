@@ -69,6 +69,20 @@ def chat(messages: list[dict], workspace: str, max_tokens: int = 1000, usage: di
     raise AssertionError("unreachable")
 
 
+def explain(exc: Exception) -> str:
+    """Why no answer came, in words a person can act on. The technical code stays at the end."""
+    code = getattr(exc, "code", None)
+    if code == 429:
+        return "The model is over its usage limit, so it did not answer (HTTP 429)."
+    if code in (400, 401, 403):
+        return f"The model service refused the request. Check the model name and key (HTTP {code})."
+    if code:
+        return f"The model service had a fault, so it did not answer (HTTP {code})."
+    if isinstance(exc, (OSError, http.client.HTTPException)):  # includes timeouts and refused connections
+        return "The model could not be reached, so it did not answer."
+    return "The model service sent a reply that could not be read."
+
+
 def parse(text: str, key: str = "operation") -> dict | None:
     """The JSON object in a reply, if it names an action."""
     try:

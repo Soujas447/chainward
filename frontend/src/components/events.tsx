@@ -6,23 +6,31 @@ import { isFresh, sentence, utcFull, utcTime } from "@/lib/format";
 import type { AuditEvent, Check, Decision } from "@/lib/types";
 import { Fields, Mono, Tag, Verdict } from "./ui";
 
+const SERVICES: Record<string, string> = { cascade: "Containment", autopilot: "Autopilot", investigator: "AI investigator", red_team: "AI red team", "attack-simulator": "Attack script" };
+/** Service names in the log are identifiers. People get words; the event itself keeps the original. */
+export const actorName = (actor: string) => SERVICES[actor] ?? (/^[a-z]+[-_][a-z_-]+$/.test(actor) ? sentence(actor.replaceAll("-", " ")) : actor);
+
+const CELL = "max-sm:border-0 max-sm:p-0!";
+/** A table on a wide screen. On a phone each event is a small card, so the description is never off the edge. */
 export function EventTable({ events, selected, onSelect}:
   { events: AuditEvent[]; selected?: string | null; onSelect?: (e: AuditEvent) => void}) {
   return (
     <div className="overflow-x-auto">
-      <table className="table">
-        <thead><tr><th>Time (UTC)</th><th>Event</th><th>Agent or actor</th><th className="w-full">Description</th><th>Severity</th><th>Result</th></tr></thead>
-        <tbody>
-          {events.map((e) => (
-            <tr key={e.event_id} className={clsx(isFresh(e.timestamp) && "arrive", onSelect && "cursor-pointer hover:bg-raised", selected === e.event_id && "bg-alt")} onClick={() => onSelect?.(e)}>
-              <td className="whitespace-nowrap"><Mono>{utcTime(e.timestamp)}</Mono></td>
-              <td className="whitespace-nowrap">{onSelect ? <button type="button" aria-pressed={selected === e.event_id} className="font-mono text-[0.93em] hover:text-brass-ink" onClick={(ev) => { ev.stopPropagation(); onSelect(e); }}>{e.event_id}</button> : <Mono>{e.event_id}</Mono>}</td>
-              <td className="whitespace-nowrap">{e.actor}</td>
-              <td className="min-w-44">{e.description}</td>
-              <td><Tag tone={e.severity === "warning" || e.severity === "critical" ? "threat" : "steel"}>{sentence(e.severity)}</Tag></td>
-              <td>{e.decision ? <Verdict value={e.decision} /> : <span className="text-ink-2">{sentence(e.result)}</span>}</td>
-            </tr>
-          ))}
+      <table className="table max-sm:block">
+        <thead className="max-sm:hidden"><tr><th>Time (UTC)</th><th className="w-full">What happened</th><th>Who</th><th>Result</th><th>Event</th></tr></thead>
+        <tbody className="max-sm:block">
+          {events.map((e) => {
+            const serious = e.severity === "warning" || e.severity === "critical";
+            return (
+              <tr key={e.event_id} className={clsx("max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-0.5 max-sm:border-b max-sm:border-line/60 max-sm:px-6 max-sm:py-3", isFresh(e.timestamp) && "arrive", onSelect && "cursor-pointer hover:bg-raised", selected === e.event_id && "bg-alt")} onClick={() => onSelect?.(e)}>
+                <td className={clsx(CELL, "whitespace-nowrap max-sm:order-2")}><Mono className="text-ink-2">{utcTime(e.timestamp)}</Mono></td>
+                <td className={clsx(CELL, "min-w-56 max-sm:order-1 max-sm:col-span-2 max-sm:min-w-0")}>{e.description}{serious && " "}{serious && <span className="inline-block"><Tag tone="threat">{sentence(e.severity)}</Tag></span>}</td>
+                <td className={clsx(CELL, "whitespace-nowrap text-ink-2 max-sm:order-4")}>{actorName(e.actor)}</td>
+                <td className={clsx(CELL, "whitespace-nowrap max-sm:order-3 max-sm:text-right")}>{e.decision ? <Verdict plain={e.origin === "verification"} value={e.decision} /> : <span className="text-ink-2">{sentence(e.result)}</span>}</td>
+                <td className={clsx(CELL, "whitespace-nowrap max-sm:order-5 max-sm:text-right")}>{onSelect ? <button type="button" aria-pressed={selected === e.event_id} className="-my-0.5 min-h-7 font-mono text-[0.93em] text-harbour underline-offset-4 hover:underline" onClick={(ev) => { ev.stopPropagation(); onSelect(e); }}>{e.event_id}</button> : <Mono>{e.event_id}</Mono>}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -60,7 +68,7 @@ export function EventInspector({ event: e }: { event: AuditEvent }) {
     <div className="space-y-5 p-6">
       <div><Mono className="text-ink-2">{e.event_id}</Mono><h3 className="mt-0.5 text-lg leading-6">{e.description}</h3></div>
       <Fields rows={[
-        ["Recorded", <Mono key="t">{utcFull(e.timestamp)}</Mono>], ["Actor", e.actor], ["Target", <Mono key="g">{e.target}</Mono>], ["Action", <Mono key="a">{e.action}</Mono>], ["Incident", e.incident_id ? <Mono key="i">{e.incident_id}</Mono> : "None"],
+        ["Recorded", <Mono key="t">{utcFull(e.timestamp)}</Mono>], ["Actor", actorName(e.actor)], ["Target", <Mono key="g">{e.target}</Mono>], ["Action", <Mono key="a">{e.action}</Mono>], ["Incident", e.incident_id ? <Mono key="i">{e.incident_id}</Mono> : "None"],
         ["Origin", e.origin === "simulator" ? "Simulator (scripted)" : sentence(e.origin)],
         ["State change", e.previous_state || e.new_state ? <Mono key="s">{e.previous_state ?? "none"} → {e.new_state ?? "none"}</Mono> : "None"],
         ["Result", sentence(e.result)],

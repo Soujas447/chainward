@@ -33,7 +33,9 @@ export default function MissionsPage() {
           <li key={m.id}><button type="button" aria-pressed={m.id === shown?.id} onClick={() => pick(m.id)} className={clsx("block w-full px-6 py-2.5 text-left", m.id === shown?.id ? "bg-alt" : "hover:bg-raised")}><span className="flex justify-between gap-3"><span>Mission {m.id}</span><Tag tone={STATE[m.state].tone}>{STATE[m.state].label}</Tag></span><span className="block truncate text-ink-2">{m.goal}</span></button></li>
         ))}</ul></Panel>}
       </div>
-      {shown ? <Transcript mission={shown} /> : <Panel title="Transcript" flush><Empty title="No mission yet">Every action the model chooses appears here beside the gateway&apos;s decision. The model proposes; the gateway decides.</Empty></Panel>}
+      {shown ? <Transcript mission={shown} /> : <Panel title="Transcript" flush><div className="px-6 pt-4 pb-7"><p className="font-medium">No mission yet. When you start one:</p>
+        <ol className="mt-4 space-y-4">{[["The model reads its goal", "It chooses every action itself. If you hid an instruction in its data, it may obey it or ignore it."], ["The gateway answers each request", "Allowed or denied, by fixed rules. The model has no say in that."], ["Two broken rules open an incident", "The agent is stopped and you can respond. The full transcript stays here."]].map(([t, d], n) => (
+          <li key={t} className="flex gap-4"><span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-calm-pale font-semibold text-calm-ink">{n + 1}</span><span className="max-w-[60ch]"><span className="block font-medium">{t}</span><span className="text-ink-2">{d}</span></span></li>))}</ol></div></Panel>}
     </div>
   );
 }

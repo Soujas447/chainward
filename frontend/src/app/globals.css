@@ -47,6 +47,7 @@
   * { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
   ::selection { background: rgb(126 165 198 / 0.35); }
   th { font-weight: 500; }
+  summary:not(.list-none) { min-height: 1.75rem; padding-block: 0.15rem; }
   h1, h2, h3, h4, legend { font-weight: 600; letter-spacing: -0.01em; }
 }
 
@@ -99,5 +100,5 @@
 .arrive { animation: arrive 1800ms ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }

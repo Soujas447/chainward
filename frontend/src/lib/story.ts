@@ -14,7 +14,9 @@ export function story(i: IncidentSummary | undefined, o?: Overview): { title: st
     : `${list(i.exposed)} may be affected${readers.length ? `. ${list(readers)} read data written under its influence` : ", because work was passed to them"}.`;
   const failed = i.tests_total - i.tests_passed;
   switch (i.state) {
-    case "open": case "planned": return { title: `${root} is compromised`, body: `${others} Nothing is contained yet.`, tone: "threat" };
+    case "open": if (!i.exposed.length) return { title: `${root} is compromised`, body: "Next: find out who else it reached. Nothing is contained yet.", tone: "threat" };
+    // falls through
+    case "planned": return { title: `${root} is compromised`, body: `${others} Nothing is contained yet.`, tone: "threat" };
     case "executing": return { title: "Containing the threat", body: `${i.actions_succeeded} of ${i.actions_total} actions done.`, tone: "brass" };
     case "partial": return { title: "Containment is incomplete", body: i.actions_failed ? `${i.actions_total - i.actions_succeeded} of ${i.actions_total} actions did not finish.` : `More was reached while it ran. ${i.actions_total - i.actions_succeeded} further actions need your approval.`, tone: "threat" };
     case "executed": return { title: "Contained, but not proven yet", body: "Now attack the containment to check that it holds.", tone: "brass" };

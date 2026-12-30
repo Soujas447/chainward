@@ -140,7 +140,7 @@ def _work(db: Session, mission_id: int) -> tuple[str, str]:
             try:
                 reply = llm.chat(messages, store)
             except llm.UNREACHABLE as exc:
-                return "failed", f"The model did not answer: {exc}"
+                return "failed", llm.explain(exc)
             latency, action = int((time.perf_counter() - began) * 1000), llm.parse(reply)
             decision = event_id = None
             with write_tx(db):

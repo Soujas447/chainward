@@ -202,6 +202,15 @@ def test_busy_model_is_asked_again_after_the_time_it_names(model, monkeypatch): 
     assert "finish" in llm.chat([], "w") and slept == [8]
 
 
+@pytest.mark.parametrize("code, words", [(429, "over its usage limit"), (400, "Check the model name and key"), (503, "had a fault")])
+def test_a_refused_model_call_is_explained_in_words(code, words):
+    import urllib.error
+    text = llm.explain(urllib.error.HTTPError("https://model.test", code, "raw text", {}, None))
+    assert words in text and "raw text" not in text and f"HTTP {code}" in text
+    assert llm.explain(urllib.error.URLError("[WinError 10061]")) == "The model could not be reached, so it did not answer."
+    assert "could not be read" in llm.explain(ValueError("x"))
+
+
 def test_dropped_connections_are_retried_twice_and_a_missing_server_once(monkeypatch, model):  # noqa: F811
     import ssl
     import urllib.error

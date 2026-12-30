@@ -34,14 +34,15 @@ export default function SettingsPage() {
   if (!s || !o || !me) return <Loading error={error} retry={() => mutate()} />;
   return (
     <div className="grid items-start gap-5 p-5 xl:grid-cols-2 xl:px-8 xl:pt-3 xl:pb-10">
-      <div className="space-y-4">
+      <div className="space-y-5">
         <Panel title="Your session">
           <Fields rows={[["Signed in as", me.username], ["Role", `${sentence(me.role)}. ${me.roles[me.role]}`], ["Workspace", <Copyable key="w" label="workspace ID" value={me.workspace} />],
             ["Kept until", me.workspace_kind === "demo" ? `Deleted after ${me.demo_idle_hours} hours without use` : "An administrator deletes it"]]} />
           <DeleteWorkspace id={me.workspace} />
         </Panel>
-        <Members demo={me.workspace_kind === "demo"} />
+        <Panel title="What is real"><Fields rows={REAL} /></Panel>
       </div>
+      <div className="space-y-5">
       <Panel title="Control plane">
         <Fields rows={[["Environment", s.environment], ["Database", s.database], ["Mission model", s.model ?? "Not connected"], ["Current run", <Mono key="r">{o.run_id}</Mono>],
           ["Signing key", <Copyable key="k" label="public key" value={s.public_key} />],
@@ -49,20 +50,21 @@ export default function SettingsPage() {
           ["Step interval", `${s.step_delay_ms} ms between containment actions and tests, so they can be followed. Set with CHAINWARD_STEP_DELAY_MS.`]]} />
         <div className="mt-4 border-t border-line pt-4"><ResetButton /></div>
       </Panel>
-      <Panel title="Implemented mechanisms"><Fields rows={REAL} /></Panel>
-      <Panel title="Simulated components"><Fields rows={SIMULATED} /></Panel>
-      <Panel title="Gateway controls" note="Every applicable control is evaluated on every request" flush>
-        <table className="table"><tbody>{Object.entries(s.controls).map(([k, v]) => <tr key={k}><td><Mono className="text-xs break-all">{k}</Mono></td><td className="text-ink-2">{v}</td></tr>)}</tbody></table>
-      </Panel>
+      <Panel title="What is simulated"><Fields rows={SIMULATED} /></Panel>
+      </div>
+      <Members demo={me.workspace_kind === "demo"} />
       <Panel title="Detection rules" flush>
         <table className="table"><tbody>{Object.entries(s.rules).map(([k, v]) => <tr key={k}><td className="whitespace-nowrap"><Mono>{k}</Mono></td><td>{v.name}<span className="block text-ink-2">{v.logic}</span></td></tr>)}</tbody></table>
+      </Panel>
+      <Panel className="xl:col-span-2" title={`${Object.keys(s.controls).length} gateway controls`} note="Every one that applies is checked on every request">
+        <dl className="grid gap-x-12 gap-y-3.5 md:grid-cols-2 xl:grid-cols-3">{Object.entries(s.controls).map(([k, v]) => <div key={k}><dt>{v}</dt><dd><Mono className="text-xs text-ink-2">{k}</Mono></dd></div>)}</dl>
       </Panel>
     </div>
   );
 }
 
 function Copyable({ value, label }: { value: string; label: string }) {
-  return <span className="flex items-start gap-2"><Mono className="break-all">{value}</Mono><button type="button" aria-label={`Copy ${label}`} className="mt-0.5 text-ink-2 hover:text-ink" onClick={() => navigator.clipboard.writeText(value).then(() => toast(`Copied the ${label}`), () => toast.error("Copying was blocked by the browser"))}><Copy size={15} /></button></span>;
+  return <span className="flex items-start gap-2"><Mono className="break-all">{value}</Mono><button type="button" aria-label={`Copy ${label}`} className="-my-1 grid size-8 shrink-0 place-items-center rounded-sm text-ink-2 hover:bg-alt hover:text-ink" onClick={() => navigator.clipboard.writeText(value).then(() => toast(`Copied the ${label}`), () => toast.error("Copying was blocked by the browser"))}><Copy size={15} /></button></span>;
 }
 
 function DeleteWorkspace({ id }: { id: string }) {

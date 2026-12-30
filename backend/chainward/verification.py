@@ -160,6 +160,6 @@ def verify(db: Session, incident_id: str, actor: str) -> Incident:
             audit.append(db, actor="cascade", target=incident_id, action="verification.finished", phase="verification", origin="verification",
                          severity="notice" if ok else "critical", result="passed" if ok else "failed", incident_id=incident_id,
                          description=f"Containment verified: {run} of {run} tests passed" if ok else
-                         f"Containment not verified: {failures} test(s) failed, {unfinished} action(s) unfinished",
+                         f"Containment not verified: {failures} test{'' if failures == 1 else 's'} failed, {unfinished} action{'' if unfinished == 1 else 's'} unfinished",
                          details={"round": round_no, "tests": run, "failures": failures, "unfinished_actions": unfinished})
     return incident

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Play, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { AttackButton, LiveAttackButton, ResetButton } from "@/components/controls";
@@ -10,7 +10,7 @@ import { EventTable } from "@/components/events";
 import { useGuide } from "@/components/guide";
 import { Headline } from "@/components/headline";
 import { current, Legend, Topology } from "@/components/topology";
-import { Button, Loading, Mono, Panel, Scopes, StateTag, Tag } from "@/components/ui";
+import { Button, CLOSE, Loading, Mono, Panel, Scopes, StateTag, Tag } from "@/components/ui";
 import { useApi } from "@/lib/api";
 import { sentence } from "@/lib/format";
 import { story } from "@/lib/story";
@@ -38,15 +38,15 @@ export default function LiveMap() {
 
   return (
     <>
-      <section aria-label="Live map" className="flex h-full min-h-[36rem] flex-col">
+      <section aria-label="Live map" className="flex h-full min-h-[36rem] flex-col max-sm:h-auto">
         <Headline story={story(incident, o)}>
-          {!incident && guide.step === null && <Button variant="quiet" onClick={guide.start}>Guided demonstration</Button>}
+          {!incident && guide.step === null && <Button variant="quiet" icon={<Play size={15} />} onClick={guide.start}>Guided demonstration</Button>}
           {o.attack_state === "done" || o.attack_state === "failed" ? <ResetButton variant={closed ? "primary" : "quiet"} /> : !incident && <><AttackButton overview={o} secondary={live} />{live && missions && <LiveAttackButton overview={o} goal={missions.default_goal} />}</>}
           {incident && !closed && <Button variant="primary" className="h-12 px-6 text-base" onClick={() => router.push("/cascade")}>Respond<ArrowRight size={17} /></Button>}
         </Headline>
         <div className="flex min-h-0 flex-1 max-lg:flex-col-reverse">
           {mission && <MissionFeed mission={mission} onClose={() => hide(mission.id)} />}
-          <div className="relative min-h-0 min-w-0 flex-1 max-lg:min-h-96">
+          <div className="relative min-h-0 min-w-0 flex-1 max-lg:min-h-96 max-sm:min-h-0">
           <Topology agents={agents} delegations={delegations} selected={picked} onSelect={pick} flows={closed ? [] : incident?.data_flows} />
           {agent && <AgentCard agent={agent} onClose={() => pick(null)} />}
           </div>
@@ -65,8 +65,8 @@ function AgentCard({ agent: a, onClose }: { agent: Agent; onClose: () => void })
   const router = useRouter();
   const can = Object.keys(a.effective_scopes);
   return (
-    <aside aria-label={`${a.name} summary`} className="absolute top-4 right-4 z-10 max-h-[calc(100%-2rem)] w-[min(20rem,calc(100%-2rem))] overflow-y-auto rounded-md bg-panel p-5 shadow-lift xl:right-8">
-      <button type="button" aria-label="Close" className="absolute top-4 right-4 text-ink-2 hover:text-ink" onClick={onClose}><X size={18} /></button>
+    <aside aria-label={`${a.name} summary`} className="absolute top-4 right-4 z-10 max-h-[calc(100%-2rem)] w-[min(20rem,calc(100%-2rem))] overflow-y-auto rounded-md bg-panel p-5 shadow-lift max-sm:fixed max-sm:inset-x-3 max-sm:top-auto max-sm:bottom-19 max-sm:z-30 max-sm:max-h-[60dvh] max-sm:w-auto xl:right-8">
+      <button type="button" aria-label="Close" className={clsx(CLOSE, "absolute top-3 right-3")} onClick={onClose}><X size={18} /></button>
       <Mono className="text-ink-2">{a.id}</Mono><h2 className="pr-6 text-xl">{a.name}</h2><StateTag state={a.state} className="mt-1" />
       <p className="mt-2 text-ink-2">{a.role}</p>
       <h3 className="mt-4 mb-1">Can do now</h3><Scopes values={can} empty="Nothing" />

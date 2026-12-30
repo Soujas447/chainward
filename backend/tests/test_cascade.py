@@ -83,7 +83,7 @@ def test_full_workflow(client, incident, contain, db, tmp_path):
     rep = client.post(f"/api/cascade/incidents/{iid}/report").json()
     assert rep["final_status"] == "CONTAINMENT VERIFIED"
     risks = client.get(f"/api/reports/{rep['id']}").json()["content"]["remaining_risks"]
-    assert any("A3 read 565 records" in r for r in risks) and any("1 record(s) written by affected agents are withheld" in r for r in risks)
+    assert any("A3 read 565 records" in r for r in risks) and any("1 record written by affected agents is withheld" in r for r in risks)
     assert client.get(f"/api/reports/{rep['id']}/verify").json()["valid"]
     drill = client.get(f"/api/reports/{rep['id']}/tamper-drill").json()
     assert [c["passed"] for c in drill["result"]["checks"]] == [True, False, False, False]

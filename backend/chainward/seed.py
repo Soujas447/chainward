@@ -123,7 +123,7 @@ def reset(db: Session, actor: str):
     for op in db.scalars(select(Operation).where(Operation.run_id == run.id, Operation.status == "pending")):
         op.status = "cancelled"
     audit.append(db, actor=actor, target=f"RUN-{run.id:02d}", action="run.archived", result="succeeded", severity="notice", origin="operator",
-                 description=f"Simulation run {run.id} archived with {len(open_incidents)} incident(s); evidence retained")
+                 description=f"Simulation run {run.id} archived with {len(open_incidents)} incident{'' if len(open_incidents) == 1 else 's'}; evidence retained")
     run.archived_at = now()
     db.flush()
     _provision(db, actor)

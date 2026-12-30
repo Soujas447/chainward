@@ -4,11 +4,17 @@
 
 **When an AI agent is hijacked, find everyone it reached, cut them off, and prove it held.**
 
-AI agents hand each other work and read each other's data. So a hijacked agent spreads in two ways: through the authority it delegated, and through what it wrote. Switching it off undoes neither. CHAINWARD traces both routes, contains every agent that could have been reached through its gateway, then attacks its own containment before signing a report.
+Imagine an office where one worker is secretly working for a thief. Firing them is not enough. They gave jobs to others, and they left a forged note that a colleague has already read. AI agents have the same problem: they hand each other work, and they read what the others write.
+
+CHAINWARD does three things:
+
+1. **Finds everyone the hijacked agent reached**, through the work it handed out and through what it wrote.
+2. **Cuts them off**, and locks away what they wrote.
+3. **Attacks its own work.** It tries the old keys and permits again, for real. Only if every attempt fails for the right reason does it sign a report that says the danger is contained.
 
 ![CHAINWARD live map during an incident](docs/command-centre.png)
 
-In the picture, A3 is hijacked. A6 and A7 took work from it. A4 did not: its delegation from A3 ended days ago. But A4 read a report that A3 had poisoned.
+In the picture, A3 is hijacked. A6 and A7 took work from it. A4 did not: its delegation from A3 ended days ago. But A4 read a report that A3 had poisoned, so it is in danger too.
 
 ## What makes it different
 
@@ -102,9 +108,9 @@ Choose **Guided demonstration** on the live map, or:
 ## Tests
 
 ```
-cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 187 tests; the suite also passes on PostgreSQL
+cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 190 tests; the suite also passes on PostgreSQL
 cd frontend && npm test                                               # 8 unit tests
-cd frontend && npm run build && npm run e2e:parallel                  # 13 browser scenarios, on separate databases
+cd frontend && npm run build && npm run e2e:parallel                  # 14 browser scenarios, on separate databases
 ```
 
 One backend test starts two server processes on a shared database, kills one during containment and has the other finish the job. `backend/tools/benchmark.py` measures latency on your machine. `backend/tools/evaluate_model.py` measures how your model behaves in the AI roles. `backend/tools/verify_report.py` checks an exported report offline.
@@ -115,4 +121,4 @@ One backend test starts two server processes on a shared database, kills one dur
 
 **Simulated:** agents A1 to A7 are run by this system, and their attack is scripted unless a mission lets a model decide. The data is synthetic. Some delegations are dated before the run began.
 
-See [where every number comes from](docs/NUMBERS.md), [architecture and limits](docs/ARCHITECTURE.md), [100 attacks on this project](docs/CRITIQUE.md), [submission notes](docs/SUBMISSION.md) and [third-party components](THIRD_PARTY.md).
+See [where every number comes from](docs/NUMBERS.md), [architecture and limits](docs/ARCHITECTURE.md), [100 attacks on this project](docs/CRITIQUE.md), [100 complaints about its design](docs/DESIGN-CRITIQUE.md), [submission notes](docs/SUBMISSION.md) and [third-party components](THIRD_PARTY.md).

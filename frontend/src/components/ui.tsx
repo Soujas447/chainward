@@ -11,6 +11,9 @@ import type { AgentState, Role } from "@/lib/types";
 export const toneText: Record<Tone, string> = { threat: "text-threat-ink", calm: "text-calm-ink", brass: "text-brass-ink", steel: "text-ink-2" };
 export const toneFill: Record<Tone, string> = { threat: "bg-threat", calm: "bg-calm", brass: "bg-brass", steel: "bg-steel" };
 
+/** Every close cross, at a size a thumb can hit. */
+export const CLOSE = "grid size-9 shrink-0 place-items-center rounded-sm text-ink-2 hover:bg-alt hover:text-ink";
+
 /** A pale wash of the tone, for areas. Solid tones are kept for small marks. */
 export const toneWash: Record<Tone, string> = { threat: "bg-threat-pale", calm: "bg-calm-pale", brass: "bg-brass-pale", steel: "bg-alt" };
 
@@ -24,7 +27,7 @@ export function Button({ variant = "secondary", busy, icon, children, className,
       variant === "primary" && "bg-harbour text-enamel hover:not-disabled:bg-harbour-deep",
       variant === "danger" && "bg-threat text-enamel hover:not-disabled:bg-threat-deep",
       variant === "secondary" && "border border-steel/50 bg-panel text-ink hover:not-disabled:bg-alt",
-      variant === "quiet" && "text-ink-2 hover:not-disabled:bg-alt hover:not-disabled:text-ink", className)} {...rest}>
+      variant === "quiet" && "text-harbour hover:not-disabled:bg-alt hover:not-disabled:text-harbour-deep", className)} {...rest}>
       {busy ? <LoaderCircle size={15} className="animate-spin" /> : icon}{children}
     </button>
   );
@@ -36,8 +39,8 @@ export function Panel({ title, note, action, children, className, flush }:
   return (
     <section aria-label={title} className={clsx("flex min-w-0 flex-col overflow-clip surface", className)}>
       <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-3 px-6 pt-3 pb-1">
-        <h2 className="text-[17px] whitespace-nowrap">{title}</h2>
-        {note && <span className="min-w-0 truncate text-xs text-ink-2">{note}</span>}
+        <h2 className="text-lg">{title}</h2>
+        {note && <span className="min-w-0 text-[13px] text-ink-2">{note}</span>}
         {action && <div className="ml-auto flex shrink-0 items-center gap-1.5">{action}</div>}
       </header>
       <div className={clsx("min-h-0 flex-1", !flush && "px-6 pt-2 pb-6")}>{children}</div>
@@ -72,7 +75,7 @@ export const Mono = ({ children, className }: { children: ReactNode; className?:
 
 export function Fields({ rows, className }: { rows: [string, ReactNode][]; className?: string }) {
   return (
-    <dl className={clsx("grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2.5", className)}>
+    <dl className={clsx("grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2.5 max-sm:grid-cols-[7rem_minmax(0,1fr)]", className)}>
       {rows.map(([k, v]) => <div key={k} className="contents"><dt className="text-ink-2">{k}</dt><dd className="min-w-0 break-words">{v}</dd></div>)}
     </dl>
   );
@@ -85,7 +88,7 @@ export function Scopes({ values, empty = "None" }: { values: string[]; empty?: s
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-1.5 px-6 pt-1 pb-6">
+    <div className="flex flex-col items-start gap-1.5 px-6 pt-5 pb-6">
       <p className="font-medium">{title}</p>
       {children && <p className="max-w-[60ch] text-ink-2">{children}</p>}
       {action && <div className="mt-2">{action}</div>}
@@ -125,13 +128,13 @@ export function Modal({ open, onOpenChange, title, description, children, footer
         <D.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[88vh] w-[min(34rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col rounded-md bg-panel shadow-lift">
           <div className="flex items-start gap-4 px-6 pt-6">
             <D.Title className="flex-1 text-xl">{title}</D.Title>
-            <D.Close aria-label="Close" className="text-ink-2 hover:text-ink"><X size={18} /></D.Close>
+            <D.Close aria-label="Close" className={CLOSE}><X size={18} /></D.Close>
           </div>
           <div className="overflow-y-auto px-6 pt-2 pb-6">
             <D.Description asChild><div className="text-ink-2">{description}</div></D.Description>
             {children}
           </div>
-          <div className="flex justify-end gap-2 border-t border-line px-6 py-4">{footer}</div>
+          <div className="flex justify-end flex-wrap gap-2 border-t border-line px-6 py-4">{footer}</div>
         </D.Content>
       </D.Portal>
     </D.Root>

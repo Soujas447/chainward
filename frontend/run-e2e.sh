@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 mkdir -p test-results
 i=0; pids=()
-for part in "attack, containment|editing|missions explain|autopilot" "forced failure|network filters|outside agent|model mission" "evidence search|guided|layout|entry|reports an agent"; do
+for part in "attack, containment|editing|missions explain|autopilot" "forced failure|network filters|outside agent|model mission" "evidence search|guided|layout|entry|reports an agent|on a phone"; do
   model=; [ $i = 1 ] && model=1  # only this part has a stand-in model
   E2E_MODEL=$model E2E_SLOT=$i npx playwright test -g "$part" > "test-results/part-$i.log" 2>&1 & pids+=($!); i=$((i+1))
 done

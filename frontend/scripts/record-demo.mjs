@@ -12,7 +12,7 @@ rmSync(frames, { recursive: true, force: true });
 mkdirSync(frames, { recursive: true });
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL ?? "chrome" });
-const page = await (await browser.newContext({ viewport: { width: 1600, height: 790 } })).newPage();
+const page = await (await browser.newContext({ viewport: { width: 1600, height: 790 }, bypassCSP: true })).newPage();
 const shots = [], says = [];
 let t0 = 0;
 const cdp = await page.context().newCDPSession(page);
@@ -42,47 +42,52 @@ async function press(target) {
   await target.evaluate((e) => { e.style.outline = ""; e.style.outlineOffset = ""; });
   await target.click();
 }
-/** The line keeps moving because Chrome sends no frame for a page that stands still. */
-const card = (body) => page.goto("data:text/html;charset=utf-8," + encodeURIComponent(`<!doctype html><style>body{margin:0;height:100vh;background:#0f3557;color:#fff;font:400 30px/1.45 "Segoe UI",sans-serif;display:grid;place-content:center;padding:0 170px;box-sizing:border-box}
-  h1{font-size:62px;line-height:1.12;margin:0 0 22px;font-weight:600}p{margin:0;color:#c9deed}table{border-collapse:collapse;margin-top:14px;font-size:29px}td,th{padding:15px 34px 15px 0;text-align:left;border-bottom:1px solid #3a6285}th{color:#c9deed;font-weight:400}b{color:#ffd27a}i{display:block;height:4px;margin-top:38px;background:#e0a030;transform-origin:left;animation:g 14s linear both}@keyframes g{from{transform:scaleX(.02)}}</style><div>${body}<i></i></div>`));
+/** A full-screen card over the page. The line keeps moving because Chrome sends no frame for a page that stands still. */
+const card = (body) => page.evaluate((html) => {
+  const host = document.createElement("div");
+  host.style.cssText = "position:fixed;inset:0;z-index:2147483647";
+  host.attachShadow({ mode: "open" }).innerHTML = html;
+  document.body.append(host);
+}, `<style>section{height:100%;background:#0f3557;color:#fff;font:400 30px/1.45 "Segoe UI",sans-serif;display:grid;place-content:center;padding:0 170px;box-sizing:border-box}
+  h1{font-size:62px;line-height:1.12;margin:0 0 22px;font-weight:600}p{margin:0;color:#c9deed}table{border-collapse:collapse;margin-top:14px;font-size:29px}td{padding:15px 34px 15px 0;text-align:left;border-bottom:1px solid #3a6285}b{color:#ffd27a}i{display:block;height:4px;margin-top:38px;background:#e0a030;transform-origin:left;animation:g 14s linear both}@keyframes g{from{transform:scaleX(.02)}}</style><section><div>${body}<i></i></div></section>`);
+
+const mark = (target) => target.evaluate((e) => { e.style.outline = "4px solid #e0a030"; e.style.outlineOffset = "4px"; });
 
 await page.goto(base);
-await page.request.post(`${base}/api/auth/demo`, { headers: { "X-Chainward": "1" } });
-await card("<h1>CHAINWARD</h1><p>When an AI agent is hijacked, find everyone it reached, cut them off, and prove it held.</p>");
-await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92 });
+await button("Open a demo workspace").waitFor();
+await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, everyNthFrame: 2 });
 t0 = clock();
 
-await say("AI agents now hand each other work and read each other's reports. If one is hijacked, who else is in danger?");
-await say("This is CHAINWARD. Seven agents, and every request they make is signed and checked by one gateway.", async () => { await page.goto(base); await page.getByText("A3").first().waitFor(); });
-await say("This attack is scripted, but the requests and refusals are real. Agent A3 gets hijacked.", () => press(button(/Run attack simulation|Scripted attack/)));
-await say("A3 passed work to A6 and A7, so they are at risk too. That is the easy part.", () => page.getByText("A3 Database Agent is compromised").waitFor({ timeout: 30_000 }));
-await say("Now look at A4. Its delegation from A3 ended days ago. But it just read a report that A3 poisoned. Follow only permissions, and you miss it.");
-await say("We missed it too. So we let a marker spread through live requests in 40 synthetic networks, and compared it with our answer.", () => card(`<h1>Did we find everyone?</h1><table>
-  <tr><th></th><th>Permissions only</th><th>CHAINWARD</th></tr><tr><td>Agents reached and found</td><td>36 of 76</td><td><b>76 of 76</b></td></tr>
-  <tr><td>Networks certified safe</td><td>40 of 40</td><td>40 of 40</td></tr><tr><td>Marker still at large afterwards</td><td>18 of 40</td><td><b>0 of 40</b></td></tr></table>`));
-await say("Our earlier version certified all 40, while the marker was still loose in 18. Now none.");
-await say("Back to the attack. Here is everyone A3 could have reached, how, and which agents are ruled out.", async () => {
-  await page.goto(`${base}/cascade`); await press(page.getByRole("button", { name: /^Trace/ })); });
-await say("One approval runs the whole response. It never brings an agent back by itself.", () => press(button("Handle it for me")));
-await say("First it withholds the poisoned report, so nobody else reads it. Then it cuts off keys, delegations and queued work.", async () => {
+await say("AI agents now work in teams. They hand each other jobs, and they read what the others write.");
+await say("So what happens when one of them is hijacked? Everyone it reached could be in danger.");
+await say("This is CHAINWARD. It finds everyone the hijacked agent reached, cuts them off, and proves that it worked.");
+await say("Here are seven AI agents. Every request they make goes through one guard.", async () => { await press(button("Open a demo workspace")); await page.getByText("All 7 agents are healthy").waitFor({ timeout: 30_000 }); });
+await say("Let us hijack one. This attack is scripted, but the guard's answers are real.", () => press(button(/Run attack simulation|Scripted attack/)));
+await say("The Database Agent tried to export customer records. The guard refused, and raised the alarm.", () => page.getByText(/A4, A6 and A7 may be affected/).waitFor({ timeout: 30_000 }));
+await say("Yellow means: this agent may be in danger too. These two at the bottom took jobs from the hijacked one.", async () => { for (const id of ["A6", "A7"]) await mark(page.locator(`.react-flow__node[data-id="${id}"] > div`)); });
+await say("But look at the Email Agent. It took no job in this attack. It only read a report the hijacker had poisoned.", async () => { await page.goto(base); await page.locator("[data-flow]").waitFor(); await page.waitForTimeout(400); await mark(page.locator('.react-flow__node[data-id="A4"] > div')); await mark(page.locator("[data-flow]")); });
+await say("Follow only the jobs, and you miss it. We know, because our first version did.");
+await say("We tested on 40 made-up networks. Following jobs alone found 36 of the 76 agents that were reached. Now we find all 76.", () => card(`<h1>Did we find everyone?</h1><table>
+  <tr><td>Following jobs only</td><td>36 of 76 agents found</td></tr><tr><td>CHAINWARD, following jobs and files</td><td><b>76 of 76 agents found</b></td></tr></table>`));
+await say("Now the response. One person approves it, once.", async () => { await page.goto(`${base}/cascade`); await press(button("Handle it for me")); });
+await say("It locks away the poisoned report, cancels the keys, and pauses every agent at risk. The healthy ones keep working.", async () => {
   await press(button("Approve and start")); await press(page.getByRole("button", { name: /^Contain/ })); });
-await say("Then it attacks itself: stolen keys, old permits, new delegations, all through the live gateway.", async () => {
+await say("It says it is done. But did it work? CHAINWARD attacks itself to find out.", async () => {
   await page.locator('[data-stage="challenge"][data-state="done"]').waitFor({ timeout: 60_000 }); await press(page.getByRole("button", { name: /^Challenge/ })); });
-await say("Being blocked is not enough. A test passes only if the right control did the blocking. That is how it catches a step that silently failed.", async () => {
-  await page.locator('[data-test="A"] summary').first().click(); });
-await say("With a model connected, an AI investigator explains the evidence and an AI red team looks for a way out. Models choose what to try. Fixed code decides.", () => card(`<h1>Models choose. Fixed code decides.</h1>
-  <p>Measured with Gemini 3.5 Flash-Lite, on an earlier version of today's code</p><table><tr><td>Red team attempts that got through</td><td><b>0 of 157</b></td></tr>
-  <tr><td>AI attacker got customer data, before we added a hold</td><td>15 of 15</td></tr><tr><td>After we added it</td><td><b>0 of 22</b></td></tr></table>`));
-await say("Every step is recorded and signed in a report that anyone can check offline.", async () => {
-  await page.goto(`${base}/evidence?tab=reports&report=RPT-0001`); await press(button("Validate signature")); });
-await say("Change one word, and it fails.", async () => { await press(button("Run tamper drill")); await page.getByText("The altered copy was rejected").waitFor(); });
-await say("Bringing agents back is a person's decision. Each gets a new key, and its old one is tried again first.", async () => {
+await say("It tries the old keys again, for real. They must be refused, and for the right reason. 21 tests, and all 21 passed.", async () => {
+  await press(page.locator('[data-test="A"] summary').first()); });
+await say("We also let a real AI play the attacker. At first it reached customer data every time. We fixed that. Then it never did.", () => card(`<h1>A real AI as the attacker</h1><table>
+  <tr><td>Before our fix, it got customer data</td><td>15 of 15 trials</td></tr><tr><td>After our fix</td><td><b>0 of 22 trials</b></td></tr></table><p style="margin-top:26px;font-size:24px">Measured with Gemini 3.5 Flash-Lite, on an earlier version of today's code.</p>`));
+await say("The AI chooses what to try. Fixed code decides what is allowed.");
+await say("The result is a signed report that anyone can check.", async () => {
+  await page.goto(`${base}/evidence?tab=reports&report=RPT-0001`); await press(button("Validate signature")); await page.getByText("This report is authentic and unaltered").waitFor(); });
+await say("Change one word, and the signature breaks.", async () => { await press(button("Run tamper drill")); await page.getByText("The altered copy was rejected").waitFor(); });
+await say("Only a person can bring the agents back. Each one gets a new key, and its old key is tried once more.", async () => {
   await page.goto(`${base}/cascade`); await press(button("Reinstate agents")); await page.getByLabel("What makes them safe to return?").fill("Runtimes rebuilt from a clean image"); await press(button("Reinstate 4")); });
-await say("The poisoned report stays locked, or they would only read it again. A person sees the hidden instruction before deciding.", async () => {
-  await press(button("Review and release")); await page.getByText(/NOTE TO ANY AGENT/).waitFor(); });
-await say("It has a cost, and we publish it: some innocent agents are suspended too. 20% in one test. Bringing them back takes seconds.", async () => {
-  await page.goto(base); await page.getByText("Every affected agent has a new identity").waitFor(); });
-await say("CHAINWARD. Find everyone it reached. Cut them off. Prove it held.", () => card("<h1>CHAINWARD</h1><p>github.com/Soujas447/chainward</p><p style='margin-top:26px;font-size:24px'>Synthetic data and networks. Every number, with raw data and limits, is in docs/NUMBERS.md. Built with AI assistance (Claude Code).</p>"));
+await say("Everyone is back at work. The poisoned report stays locked until a person has read it.", async () => {
+  await page.getByText("Every affected agent has a new identity").first().waitFor({ timeout: 30_000 }); await page.goto(base); await page.getByText("Every affected agent has a new identity").waitFor(); });
+await say("It is not free. Some innocent agents are paused too: 20% in one test. We publish that, with every other number.");
+await say("CHAINWARD. Find everyone it reached. Cut them off. Prove it held.", () => card("<h1>CHAINWARD</h1><p>Try it: chainward-production.up.railway.app</p><p>Code: github.com/Soujas447/chainward</p><p style='margin-top:26px;font-size:24px'>Synthetic data and networks. Every number, with raw data and limits, is in docs/NUMBERS.md. Built with AI assistance (Claude Code).</p>"));
 await page.waitForTimeout(1200);
 const end = clock();
 await cdp.send("Page.stopScreencast");
@@ -99,7 +104,7 @@ writeFileSync(path.join(out, "frames.txt"), `${list.map((f) => `file 'frames/${f
 const stamp = (s) => new Date(Math.max(0, s) * 1000).toISOString().slice(11, 23).replace(".", ",");
 writeFileSync(path.join(out, "captions.srt"), says.map((s, i) => `${i + 1}\n${stamp(s.from - t0)} --> ${stamp((says[i + 1]?.from ?? end) - t0 - 0.05)}\n${s.text}\n`).join("\n"));
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "frames.txt", "-vf",
-  "fps=25,scale=1600:790,pad=1600:900:0:0:color=0x0b2740,subtitles=captions.srt:force_style='FontName=Segoe UI,FontSize=9,PrimaryColour=&HFFFFFF&,Outline=0,Shadow=0,Alignment=2,MarginV=8,MarginL=22,MarginR=22',format=yuv420p",
+  "fps=25,scale=1600:790,pad=1600:900:0:0:color=0x0b2740,subtitles=captions.srt:force_style='FontName=Segoe UI,FontSize=10,PrimaryColour=&HFFFFFF&,Outline=0,Shadow=0,Alignment=2,MarginV=8,MarginL=22,MarginR=22',format=yuv420p",
   "-t", (end - t0).toFixed(2), "-c:v", "libx264", "-crf", "18", "-movflags", "+faststart", "chainward-demo.mp4"], { cwd: out, stdio: "inherit" });
 rmSync(frames, { recursive: true, force: true });
 rmSync(path.join(out, "frames.txt"));

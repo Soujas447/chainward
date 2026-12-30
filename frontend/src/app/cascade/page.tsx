@@ -15,7 +15,7 @@ import { RecoveryRecord, ReinstateButton } from "@/components/recovery";
 import { Topology, type GraphAgent } from "@/components/topology";
 import { Button, Empty, Loading, Modal, Mono, Panel, Scopes, Tag, Tip, Verdict, toneText } from "@/components/ui";
 import { request, useAction, useApi } from "@/lib/api";
-import { isFresh, sentence, utcFull, utcTime } from "@/lib/format";
+import { isFresh, passedAs, sentence, utcFull, utcTime } from "@/lib/format";
 import { story } from "@/lib/story";
 import { stages, type StageState } from "@/lib/stages";
 import type { Action, Agent, Delegation, Incident, IncidentSummary, Overview, ReportSummary } from "@/lib/types";
@@ -46,7 +46,7 @@ function focus(i: Incident): View {
 const ABOUT: Record<View, [string, string]> = {
   trace: ["Who could it have reached?", "Follows influence out from the compromised agent: down delegations that were live at the time, and through data it wrote that others then read."],
   assess: ["What could they touch?", "Permissions, credentials and data within reach of the affected agents."],
-  contain: ["What we will shut off", "Each action reports its own result."],
+  contain: ["What we will shut off", "Open a line to see each action and why it is needed."],
   challenge: ["Attack our own containment", "Signed requests go through the live gateway. A denial only counts if the control under test caused it."],
   prove: ["Signed evidence", "A report anyone can check offline. Changing one word breaks the signature."],
   recover: ["Bring agents back", "Old identities are tried again before any agent returns."],
@@ -74,16 +74,16 @@ function Workspace({ id }: { id: string }) {
     <div className="flex min-h-full flex-col xl:h-full xl:min-h-[42rem]">
       <StageRail incident={i} view={view} onView={(v) => { choose({ during: now, view: v }); setEvent(null); }} />
       <div className="flex min-h-0 flex-1 max-xl:flex-col">
-        <div className="relative min-w-0 flex-1 max-xl:h-[26rem] max-xl:flex-none"><Topology agents={nodes} delegations={edges} selected={picked} onSelect={pick} exposedEdges={new Set(a?.exposed_edges)} flows={i.state === "recovered" ? [] : a?.data_flows} />
+        <div className="relative min-w-0 flex-1 max-xl:h-[26rem] max-xl:flex-none max-sm:h-auto"><Topology agents={nodes} delegations={edges} selected={picked} onSelect={pick} exposedEdges={new Set(a?.exposed_edges)} flows={i.state === "recovered" ? [] : a?.data_flows} />
           {i.archived && <p className="absolute top-4 left-5 rounded-sm bg-panel px-3 py-1.5">Map as recorded at the time</p>}</div>
-        <section aria-label={ABOUT[view][0]} tabIndex={0} key={view + (event ?? "")} className="shrink-0 bg-panel xl:w-[30rem] xl:overflow-y-auto">
+        <section aria-label={ABOUT[view][0]} tabIndex={0} key={view + (event ?? "")} className="shrink-0 bg-panel xl:w-[28rem] xl:overflow-y-auto">
           {!chosen && <AutopilotPanel incident={i} />}
           {chosen ? <><div className="px-6 pt-5"><Button variant="quiet" className="-ml-4" icon={<ArrowLeft size={15} />} onClick={() => setEvent(null)}>Back</Button></div><EventInspector event={chosen} /></> : <>
             <div className="px-6 pt-6 pb-4"><h2 className="text-[22px] leading-7">{ABOUT[view][0]}</h2><p className="mt-1 text-ink-2">{ABOUT[view][1]}</p></div>
             {view === "trace" ? (a ? <>{(i.model || i.crew.length > 0) && <CrewPanel incident={i} kind="investigator" />}<div className="border-t border-line"><Reached incident={i} focus={picked} /></div></> : <Empty title="Not calculated yet" />)
               : view === "assess" ? (a ? <Touched incident={i} /> : <Empty title="Not calculated yet" />)
               : view === "contain" ? (i.actions.length ? <><Plan actions={i.actions} /><Activity incident={i} onSelect={setEvent} /></> : <Empty title="No plan yet">Prepare a plan once the reach of the incident is known.</Empty>)
-              : view === "challenge" ? (i.results.length ? <><CrewPanel incident={i} kind="red_team" /><Results incident={i} onSelect={setEvent} /></> : <Planned incident={i} />)
+              : view === "challenge" ? (i.results.length ? <>{i.model && <CrewPanel incident={i} kind="red_team" />}<Results incident={i} onSelect={setEvent} />{!i.model && <CrewPanel incident={i} kind="red_team" />}</> : <Planned incident={i} />)
               : view === "prove" ? <Proof incident={i} /> : <RecoveryRecord incident={i} />}</>}
         </section>
       </div>
@@ -155,7 +155,7 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
           <li key={s.key} data-stage={s.key} data-state={s.state} className="min-w-0">
             <button type="button" aria-pressed={view === s.key} onClick={() => onView(s.key as View)} className={clsx("flex h-full w-full items-center gap-3 border-b-3 px-4 py-3 text-left transition-colors xl:first:pl-8", view === s.key ? "border-harbour bg-alt" : "border-transparent hover:bg-raised")}>
               <span aria-hidden className={clsx("grid size-8 shrink-0 place-items-center rounded-full", STAGE_BOX[s.state])}>{STAGE_ICON[s.state]}</span>
-              <span className="min-w-0"><span className={clsx("block text-base leading-5 font-semibold", s.state === "waiting" && "text-ink-2")}>{s.name}<span className="sr-only">: {STAGE_WORD[s.state]}</span></span><span className="block truncate text-xs text-ink-2">{s.summary}</span></span>
+              <span className="min-w-0"><span className={clsx("block text-base leading-5 font-semibold", s.state === "waiting" && "text-ink-2")}>{s.name}<span className="sr-only">: {STAGE_WORD[s.state]}</span></span><span className="block text-[13px] leading-4.5 text-ink-2">{s.summary}</span></span>
             </button>
           </li>
         ))}
@@ -184,8 +184,8 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
 /** Defined at module level: inside a parent component it would remount on every refresh and close what the operator opened. */
 function Row({ title, count, open, children }: { title: string; count?: number; open?: boolean; children: ReactNode }) {
   return (
-    <details open={open} className="group border-b border-line/50 px-6 py-3 last:border-0">
-      <summary className="flex list-none items-center gap-2 font-medium"><ChevronRight size={15} className="text-ink-2 transition-transform group-open:rotate-90" aria-hidden />{title}{count !== undefined && <Mono className="ml-auto text-ink-2">{count}</Mono>}</summary>
+    <details open={open} className="group border-b border-line/50 px-6 py-2 last:border-0">
+      <summary className="flex min-h-8 list-none items-center gap-2 font-medium"><ChevronRight size={15} className="text-ink-2 transition-transform group-open:rotate-90" aria-hidden />{title}{count !== undefined && <Mono className="ml-auto text-ink-2">{count}</Mono>}</summary>
       <div className="pt-2 pb-1.5 pl-[1.45rem]">{children}</div>
     </details>
   );
@@ -244,22 +244,33 @@ function Touched({ incident: i }: { incident: Incident }) {
   );
 }
 
-const ACTION_STATE: Record<Action["status"], ReactNode> = {
-  pending: <span className="flex items-center gap-1.5 text-ink-2"><CircleDashed size={14} />Planned</span>, executing: <span className="flex items-center gap-1.5 text-brass-ink"><LoaderCircle size={14} className="animate-spin" />Running</span>,
-  succeeded: <span className="flex items-center gap-1.5 text-calm-ink"><Check size={14} />Done</span>, failed: <span className="flex items-center gap-1.5 text-threat-ink"><Ban size={14} />Failed</span>,
+const ACTION_ICON: Record<Action["status"], ReactNode> = {
+  pending: <CircleDashed size={15} className="text-ink-2" aria-label="Planned" />, executing: <LoaderCircle size={15} className="animate-spin text-brass-ink" aria-label="Running" />,
+  succeeded: <Check size={15} strokeWidth={2.5} className="text-calm-ink" aria-label="Done" />, failed: <Ban size={15} className="text-threat-ink" aria-label="Failed" />,
 };
+/** One line for each kind of action, because twenty-one alike rows hide the plan. A failure opens its own group. */
 function Plan({ actions }: { actions: Action[] }) {
   return (
-    <ol>{actions.map((x) => (
-      <li key={x.id} data-action={x.kind} data-status={x.status} className="border-b border-line/50 last:border-0">
-        <details className="group px-6 py-3">
-          <summary className="flex list-none items-center gap-2"><ChevronRight size={15} className="shrink-0 text-ink-2 transition-transform group-open:rotate-90" aria-hidden />
-            <span className="min-w-0 flex-1"><span className="text-ink-2">{sentence(x.kind)}</span> {x.target_label.replace(/ held by .*/, "")}</span>{ACTION_STATE[x.status]}</summary>
-          <div className="space-y-1 pt-1.5 pl-[1.45rem] text-ink-2"><p>{x.reason}</p><p>{x.expected_effect}</p>{x.new_state && <Mono>{x.previous_state} → {x.new_state}</Mono>}</div>
-        </details>
-        {x.error && <p className="-mt-1 pr-5 pb-2.5 pl-[2.7rem] text-threat-ink">{x.error}</p>}
-      </li>
-    ))}</ol>
+    <ol className="border-t border-line">{Object.entries(Object.groupBy(actions, (x) => x.kind)).map(([kind, group]) => {
+      const items = group!, done = items.filter((x) => x.status === "succeeded").length;
+      const failed = items.some((x) => x.status === "failed"), running = items.some((x) => x.status === "executing");
+      return (
+        <li key={kind} data-action={kind} className="border-b border-line/60">
+          <details open={failed || undefined} className="group">
+            <summary className="flex list-none items-center gap-3 px-6 py-3 hover:bg-raised">
+              <span className="min-w-0 flex-1"><span className="block font-medium">{sentence(kind)}</span><span className="block text-ink-2">{items.map((x, n) => <span key={x.id}><span className="inline-block">{x.target_label.replace(/ held by .*/, "").replace("Identity of ", "")}{n < items.length - 1 && ","}</span> </span>)}</span></span>
+              <span className={clsx("flex shrink-0 items-center gap-1.5", failed ? "text-threat-ink" : done === items.length ? "text-calm-ink" : running ? "text-brass-ink" : "text-ink-2")}>
+                {failed ? <Ban size={15} aria-hidden /> : done === items.length ? <Check size={15} strokeWidth={2.5} aria-hidden /> : running ? <LoaderCircle size={15} className="animate-spin" aria-hidden /> : null}
+                {failed ? "Failed" : done || running ? `${done} of ${items.length} done` : `${items.length} planned`}</span>
+              <ChevronRight size={15} className="shrink-0 text-ink-2 transition-transform group-open:rotate-90" aria-hidden /></summary>
+            <ul className="space-y-3 px-6 pt-1 pb-4">{items.map((x) => (
+              <li key={x.id} data-status={x.status} className="flex gap-2.5"><span className="mt-1 shrink-0">{ACTION_ICON[x.status]}</span>
+                <div className="min-w-0"><p>{x.target_label}</p><p className="text-ink-2">{x.reason} {x.expected_effect}</p>{x.new_state && <Mono className="text-ink-2">{x.previous_state} → {x.new_state}</Mono>}{x.error && <p className="text-threat-ink">{x.error}</p>}</div></li>
+            ))}</ul>
+          </details>
+        </li>
+      );
+    })}</ol>
   );
 }
 
@@ -282,18 +293,25 @@ function Planned({ incident: i }: { incident: Incident }) {
   );
 }
 
+/** Grouped by what was tried. A failed test opens its own group. */
 function Results({ incident: i, onSelect }: { incident: Incident; onSelect: (id: string) => void }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">{i.results.map((r) => (
-      <li key={r.id} data-test={r.category} data-passed={r.passed} className={clsx(isFresh(r.executed_at) && "arrive")}><details open={!r.passed} className="group px-6 py-3">
-        <summary className="flex list-none items-baseline gap-3">
-          {r.passed ? <Check size={17} strokeWidth={2.5} className="shrink-0 translate-y-0.5 text-calm-ink" aria-label="Passed" /> : <X size={17} strokeWidth={2.5} className="shrink-0 translate-y-0.5 text-threat" aria-label="Failed" />}
-          <span className="min-w-0 flex-1">{r.title}</span><Mono className="text-ink-2">{r.agent_id}</Mono><ChevronRight size={15} className="shrink-0 translate-y-0.5 text-ink-2 transition-transform group-open:rotate-90" aria-hidden /></summary>
-        <div className="space-y-2 pt-2 pb-1 pl-7"><p className="text-ink-2">{r.explanation}</p>
-          <dl className="flex flex-wrap gap-x-6 gap-y-1">{([["Before", r.baseline], ["Expected", r.expected], ["Actual", r.actual]] as const).map(([k, v]) => <div key={k}><dt className="text-xs text-ink-2">{k}</dt><dd>{v ? <Verdict plain value={v} /> : "Not taken"}</dd></div>)}</dl>
-          <Button variant="quiet" className="-ml-4" onClick={() => onSelect(r.event_id)}>See the recorded request</Button></div>
-      </details></li>
-    ))}</ul>
+    <ul className="border-y border-line">{Object.entries(Object.groupBy(i.results, (r) => r.category)).map(([category, group]) => {
+      const tests = group!.toSorted((a, b) => Number(a.passed) - Number(b.passed)), passed = tests.filter((r) => r.passed).length, ok = passed === tests.length;
+      return (
+        <li key={category} data-test={category} className={clsx("border-b border-line/60 last:border-0", tests.some((r) => isFresh(r.executed_at)) && "arrive")}><details open={!ok || undefined} className="group">
+          <summary className="flex list-none items-center gap-3 px-6 py-3 hover:bg-raised">
+            {ok ? <Check size={17} strokeWidth={2.5} className="shrink-0 text-calm-ink" aria-label="Passed" /> : <X size={17} strokeWidth={2.5} className="shrink-0 text-threat" aria-label="Failed" />}
+            <span className="min-w-0 flex-1"><span className="block font-medium">{tests[0].title}</span><span className="block text-ink-2">{ok ? passedAs(category, tests[0].actual) : `${tests.length - passed} of ${tests.length} went wrong`}</span></span>
+            <Mono className="shrink-0 text-ink-2">{tests.map((r) => r.agent_id).join(" ")}</Mono><ChevronRight size={15} className="shrink-0 text-ink-2 transition-transform group-open:rotate-90" aria-hidden /></summary>
+          <ul className="space-y-4 pt-1 pr-6 pb-4 pl-[3.3rem]">{tests.map((r) => (
+            <li key={r.id} data-passed={r.passed}><p className={clsx("font-medium", !r.passed && "text-threat-ink")}>{r.agent_id} {r.passed ? "passed" : "failed"}</p><p className="text-ink-2">{r.explanation}</p>
+              <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1">{([["Before", r.baseline], ["Expected", r.expected], ["Actual", r.actual]] as const).map(([k, v]) => <div key={k}><dt className="text-xs text-ink-2">{k}</dt><dd>{v ? <Verdict plain value={v} /> : "Not taken"}</dd></div>)}</dl>
+              <Button variant="quiet" className="-ml-4" onClick={() => onSelect(r.event_id)}>See the recorded request</Button></li>
+          ))}</ul>
+        </details></li>
+      );
+    })}</ul>
   );
 }
 

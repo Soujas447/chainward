@@ -216,6 +216,7 @@ test("entry, team sign-in and roles", async ({ page, browser, baseURL }) => {
   await expect(page.getByRole("button", { name: "Open a demo workspace" })).toBeVisible();
   await page.waitForTimeout(300);
   await shot(page, "00-entry");
+  await page.getByRole("button", { name: "Team sign-in" }).click();
   await page.getByRole("button", { name: "New team workspace" }).click();
   await page.getByLabel("Name").fill("Priya");
   await page.getByLabel("Password").fill("correct horse battery");
@@ -232,6 +233,7 @@ test("entry, team sign-in and roles", async ({ page, browser, baseURL }) => {
   const other = await browser.newContext({ baseURL });
   const viewer = await other.newPage();
   await viewer.goto("/");
+  await viewer.getByRole("button", { name: "Team sign-in" }).click();
   await viewer.getByLabel("Workspace ID").fill(workspace);
   await viewer.getByLabel("Name").fill("Vik");
   await viewer.getByLabel("Password").fill("correct horse battery");
@@ -244,6 +246,7 @@ test("entry, team sign-in and roles", async ({ page, browser, baseURL }) => {
   await page.getByRole("button", { name: /Priya/ }).click();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(page.getByRole("button", { name: "Open a demo workspace" })).toBeVisible();
+  await page.getByRole("button", { name: "Team sign-in" }).click();
   await page.getByLabel("Workspace ID").fill(workspace);
   await page.getByLabel("Name").fill("Priya");
   await page.getByLabel("Password").fill("correct horse battery");
@@ -398,4 +401,24 @@ test("layout holds at narrow widths", async ({ page }) => {
     await page.waitForTimeout(400);
     await shot(page, `17-narrow-${width}`);
   }
+});
+
+test("on a phone, the main pages are one tap away and details come into view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Database Agent/ }).click();
+  await expect(page.getByRole("complementary", { name: "Database Agent summary" })).toBeInViewport({ ratio: 0.9 });
+  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("link", { name: "Evidence", exact: true }).click();
+  const row = page.locator("tbody tr").nth(12);
+  await row.scrollIntoViewIfNeeded();
+  const box = (await row.locator("td").nth(1).boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(390);  // the description fits instead of hiding past the edge
+  await row.click();
+  await expect(page.getByRole("complementary", { name: "Selected event" }).getByText("Recorded", { exact: true })).toBeInViewport();
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("menuitem", { name: "Agents" }).click();
+  await page.getByRole("button", { name: /Email Agent/ }).click();
+  await expect(page.getByRole("complementary", { name: "Agent inspector" }).getByRole("heading", { name: "Email Agent" })).toBeInViewport();
+  await shot(page, "31-phone");
 });

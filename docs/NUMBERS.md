@@ -185,7 +185,8 @@ Raw data: [latency](evidence/latency.json), [load](evidence/load.json), [load on
 
 | Claim | Check it with |
 |---|---|
-| 187 backend tests pass on SQLite, and 186 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
-| 8 frontend unit tests, 13 browser scenarios | `npm test`, `npm run e2e:parallel` |
+| 190 backend tests pass on SQLite, and 189 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
+| 8 frontend unit tests, 14 browser scenarios | `npm test`, `npm run e2e:parallel` |
 | 21 verification tests and 21 containment actions in the demonstration | Run the scripted attack; larger networks have more |
 | 100 attacks on the project | [CRITIQUE.md](CRITIQUE.md). **Imagined by an AI assistant**, not feedback from people |
+| 100 complaints about the design | [DESIGN-CRITIQUE.md](DESIGN-CRITIQUE.md). Also imagined. The faults were found in pictures and by `frontend/scripts/ui-audit.mjs` |

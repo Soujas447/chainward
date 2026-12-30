@@ -21,7 +21,7 @@ const PLATE: Record<AgentState, string> = {
 };
 
 /** Rings spread from a confirmed compromise. Every other agent has one quiet shoreline. */
-const RINGS = ["-inset-3 rounded-[24px] border-threat", "-inset-7 rounded-[38px] border-threat/60", "-inset-12 rounded-[56px] border-threat/35"];
+const RINGS = ["-inset-2.5 rounded-[22px] border-threat/80", "-inset-5 rounded-[32px] border-threat/45"];
 
 function AgentCard({ data: { agent, dim, picked } }: NodeProps<AgentNode>) {
   const solid = agent.state === "compromised";
@@ -87,7 +87,7 @@ function FlowEdge(p: EdgeProps<Link>) {
 }
 const edgeTypes = { link: LinkEdge, flow: FlowEdge };
 
-const FIT = { padding: "36px", maxZoom: 1.15 } as const;
+const FIT = { padding: "28px", maxZoom: 1.15 } as const;
 const BAD = new Set<AgentState>(["compromised", "suspicious", "revoked"]);
 
 function Canvas({ agents, delegations, selected, onSelect, highlight, dimmed, labels, history, exposedEdges, flows, interactive = true, wheel = false }: TopologyProps) {
@@ -169,7 +169,7 @@ function AgentList({ agents, delegations, selected, onSelect, flows }: TopologyP
   const live = current(delegations);
   const depth = (id: string, seen: string[] = []): number => Math.max(0, ...live.filter((d) => d.child_id === id && !seen.includes(d.parent_id)).map((d) => 1 + depth(d.parent_id, [...seen, id])));
   return (
-    <ul className="h-full space-y-2.5 overflow-y-auto p-4">{agents.map((a) => {
+    <ul className="space-y-2.5 p-4">{agents.map((a) => {
       const from = [...new Set(live.filter((d) => d.child_id === a.id && d.state === "active").map((d) => d.parent_id))];
       const read = [...new Set((flows ?? []).filter((f) => f.reader === a.id).map((f) => f.writer))];
       return <li key={a.id} style={{ paddingLeft: Math.min(depth(a.id), 3) * 18 }}><button type="button" aria-pressed={selected === a.id} onClick={() => onSelect?.(a.id)} className={clsx("block w-full rounded-[14px] border-2 px-3.5 py-2.5 text-left", PLATE[a.state], selected === a.id && "outline-3 outline-offset-2 outline-ink")}>
@@ -181,7 +181,7 @@ function AgentList({ agents, delegations, selected, onSelect, flows }: TopologyP
 
 export function Topology(props: TopologyProps) {
   const narrow = useSyncExternalStore(watch, () => window.matchMedia(NARROW).matches, () => false);
-  if (narrow) return <div data-topology className="sea h-full min-h-0 w-full"><AgentList {...props} /></div>;
+  if (narrow) return <div data-topology className="sea min-h-full w-full"><AgentList {...props} /></div>;
   return (
     <div data-topology className="sea h-full min-h-0 w-full" onKeyDown={(e) => {
       const id = (e.target as HTMLElement).closest(".react-flow__node")?.getAttribute("data-id");
@@ -195,7 +195,7 @@ export function Topology(props: TopologyProps) {
 /** Lists only what is on screen. */
 export function Legend({ states, ended, data }: { states: AgentState[]; ended: boolean; data?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
       {(Object.keys(AGENT_STATES) as AgentState[]).filter((s) => states.includes(s)).map((s) => <StateTag key={s} state={s} />)}
       <span className="flex items-center gap-1.5"><svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="3.5" fill="var(--color-enamel)" stroke="var(--color-calm)" strokeWidth="2.5" /></svg>Delegation live</span>
       {ended && <span className="flex items-center gap-1.5"><svg width="16" height="14" aria-hidden><circle cx="6" cy="8" r="4.5" fill="var(--color-enamel)" stroke="var(--color-steel)" strokeWidth="1.75" /><path d="M2 12 13 1" stroke="var(--color-steel)" strokeWidth="2" strokeLinecap="round" /></svg>Delegation ended</span>}

@@ -151,7 +151,7 @@ def release_data(db: Session, incident_id: str, reason: str, actor: str, only: l
         for r in rows:
             r.withheld_by = None
         audit.append(db, actor=actor, target=incident_id, action="data.released", origin="operator", severity="notice", phase="recovery", result="succeeded",
-                     previous_state="withheld", new_state="readable", incident_id=incident_id, description=f"{actor} released {len(rows)} withheld record(s)",
+                     previous_state="withheld", new_state="readable", incident_id=incident_id, description=f"{actor} released {len(rows)} withheld record{'' if len(rows) == 1 else 's'}",
                      details={"reason": reason, "records": [{"id": r.id, "resource_id": r.resource_id, "written_by": r.body["by"], "sha256": crypto.sha256(crypto.canonical(r.body))} for r in rows]})
     return incident
 

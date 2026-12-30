@@ -43,7 +43,7 @@ def remaining_risks(db: Session, incident: Incident, actions, results) -> list[s
         risks.append(f"{', '.join(late)} came within reach after the plan was made, before containment finished, and was not contained.")
     kept = db.scalar(select(func.count()).select_from(Record).where(Record.withheld_by == incident.id))
     if kept:
-        risks.append(f"{kept} record(s) written by affected agents are withheld until a person reviews them. Some may be good work.")
+        risks.append(f"{kept} record{' written by affected agents is' if kept == 1 else 's written by affected agents are'} withheld until a person reviews {'it' if kept == 1 else 'them'}. Some may be good work.")
     back = (incident.recovery or {}).get("agents", {})
     held = [e["agent_id"] for e in a["entities"][1:] if e["agent_id"] not in back]
     if back:
