@@ -75,6 +75,8 @@ python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, rea
 
 **Links:** https://chainward-production.up.railway.app and https://github.com/Soujas447/chainward
 
+**Video:** https://youtu.be/VlQBml1a58c
+
 ## Against the judging criteria
 
 | Criterion | What they look for | Where to look |
@@ -106,9 +108,9 @@ python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, rea
 - [ ] Check eligibility: students only, of legal age, not a company entry
 - [x] Push the source to a public repository
 - [x] Deploy the `Dockerfile` with a persistent volume at `/data`: https://chainward-production.up.railway.app. `node scripts/check-live.mjs <link>` runs the whole demonstration there
-- [ ] Enter `CHAINWARD_LLM_API_KEY` on the host
+- [ ] Enter `CHAINWARD_LLM_API_KEY` on the host again: Google refuses the value there now. Paste only the key, with no name, quotes or spaces
 - [ ] If any code changes, rerun the commands in `docs/NUMBERS.md` before quoting a figure
 - [ ] **Give the live site a model key with enough quota.** Our free key ran out after 37 full trials in one day, and judging lasts from 1 to 8 January. Set `CHAINWARD_LLM_DAILY_CALLS` below its limit
-- [ ] Open the live link in a private window and run the whole demonstration once
-- [ ] Watch `demo-video/chainward-demo.mp4`, which `node scripts/record-demo.mjs` recorded with captions, add a voice if you like, and upload it, public or unlisted
+- [x] Run the whole demonstration on the live link as a new visitor (`node scripts/check-live.mjs`)
+- [x] Record the video with `node scripts/record-demo.mjs` and upload it, unlisted: https://youtu.be/VlQBml1a58c
 - [ ] Paste the text above, and disclose AI assistance and `THIRD_PARTY.md`

@@ -411,7 +411,7 @@ test("on a phone, the main pages are one tap away and details come into view", a
   await page.getByRole("button", { name: "Close" }).click();
   await page.getByRole("link", { name: "Evidence", exact: true }).click();
   const row = page.locator("tbody tr").nth(12);
-  await row.scrollIntoViewIfNeeded();
+  await row.click({ trial: true });  // scrolls there, and looks again if the list refreshes meanwhile
   const box = (await row.locator("td").nth(1).boundingBox())!;
   expect(box.x + box.width).toBeLessThanOrEqual(390);  // the description fits instead of hiding past the edge
   await row.click();

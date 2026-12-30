@@ -1,6 +1,6 @@
 # CHAINWARD
 
-**[Try it live](https://chainward-production.up.railway.app)**: enter the demo, start the attack, and approve the response. Every visitor gets their own workspace.
+**[Try it live](https://chainward-production.up.railway.app)**: enter the demo, start the attack, and approve the response. Every visitor gets their own workspace. **[Watch the video](https://youtu.be/VlQBml1a58c)** (2 min 44 s, captions, no sound).
 
 **When an AI agent is hijacked, find everyone it reached, cut them off, and prove it held.**
 
