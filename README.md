@@ -1,5 +1,7 @@
 # CHAINWARD
 
+**[Try it live](https://chainward-production.up.railway.app)**: enter the demo, start the attack, and approve the response. Every visitor gets their own workspace.
+
 **When an AI agent is hijacked, find everyone it reached, cut them off, and prove it held.**
 
 AI agents hand each other work and read each other's data. So a hijacked agent spreads in two ways: through the authority it delegated, and through what it wrote. Switching it off undoes neither. CHAINWARD traces both routes, contains every agent that could have been reached through its gateway, then attacks its own containment before signing a report.

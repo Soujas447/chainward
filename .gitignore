@@ -11,3 +11,4 @@ frontend/playwright-report/
 .env
 .env.local
 frontend/test-shots/
+demo-video/

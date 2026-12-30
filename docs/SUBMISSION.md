@@ -26,13 +26,14 @@ Three model-driven roles take part:
 
 ### How we built it
 
-FastAPI, SQLAlchemy and NetworkX on SQLite or PostgreSQL; Ed25519 signatures on every request; a hash-chained audit log; a Next.js console with React Flow. Any OpenAI-compatible model works. We tested with Gemini 3.5 Flash-Lite: at first, the AI attacker got customer records in all 15 trials before it was stopped. We added a temporary hold on restricted data, and since then it has got none in 22 trials, 7 of them on the final code. None of the red team's 157 attempts in those trials got through. On the final code, the median time from approval to signed report was 76 seconds.
+FastAPI, SQLAlchemy and NetworkX on SQLite or PostgreSQL; Ed25519 signatures on every request; a hash-chained audit log; a Next.js console with React Flow. Any OpenAI-compatible model works. We tested with Gemini 3.5 Flash-Lite: at first, the AI attacker got customer records in all 15 trials before it was stopped. We added a temporary hold on restricted data, and since then it got none in 22 trials. None of the red team's 157 attempts in those trials got through. In the last seven, the median time from approval to signed report was 76 seconds. We made further fixes after these trials and could not repeat them, because the free model key had run out.
 
 ### Challenges
 
 - Our red team first reported "10 of 10 attacks blocked" when a small model had tried the same thing nine times. Only different attempts count now.
 - Our investigator had access to the simulator's own notes, which gave away the answer. They are now hidden from it.
 - **Our biggest claim was wrong.** We said we traced everyone a hijacked agent had reached, but we followed only delegations. So we let a marker spread through real requests in 40 networks. We had found 36 of 76 agents, and our own verification passed all 40 networks while the marker was still at large in 18. CHAINWARD now traces data as well: 76 of 76, with no spread afterwards.
+- Then we let the other agents keep working *while* containment ran. Our first published version certified 5 of 40 networks with poisoned agents still active. CHAINWARD now searches again when containment ends: 0 of 40.
 - An attacker could stall us forever: each new delegation made the containment plan out of date. Agents under an open incident can no longer delegate.
 - We planted 96 containment steps that claimed success but did nothing. Our own tests missed 64 of them. CHAINWARD now reads every change back. In a new run it caught all 101.
 - Our own measurements showed honest agents causing false incidents and quiet bulk copying going unseen. We added a rolling limit and a temporary hold, then measured again on new data.
@@ -102,10 +103,11 @@ Never present the scripted attack as a live model.
 
 - [ ] Click **Join hackathon** on Devpost while signed in, and add every team member
 - [ ] Check eligibility: students only, of legal age, not a company entry
-- [ ] Push the source to a public repository
-- [ ] Deploy the `Dockerfile` with a persistent volume at `/data`, and set the three `CHAINWARD_LLM_*` values there
+- [x] Push the source to a public repository
+- [x] Deploy the `Dockerfile` with a persistent volume at `/data`: https://chainward-production.up.railway.app. `node scripts/check-live.mjs <link>` runs the whole demonstration there
+- [ ] Enter `CHAINWARD_LLM_API_KEY` on the host
 - [ ] If any code changes, rerun the commands in `docs/NUMBERS.md` before quoting a figure
 - [ ] **Give the live site a model key with enough quota.** Our free key ran out after 37 full trials in one day, and judging lasts from 1 to 8 January. Set `CHAINWARD_LLM_DAILY_CALLS` below its limit
 - [ ] Open the live link in a private window and run the whole demonstration once
-- [ ] Record and upload the video, public or unlisted
+- [ ] Watch `demo-video/chainward-demo.mp4`, which `node scripts/record-demo.mjs` recorded with captions, add a voice if you like, and upload it, public or unlisted
 - [ ] Paste the text above, and disclose AI assistance and `THIRD_PARTY.md`
