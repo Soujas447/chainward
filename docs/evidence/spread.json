@@ -1,0 +1,1656 @@
+{
+ "experiment": "spread",
+ "measured_at": "2026-12-30T14:29:30+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "networks": 40,
+  "agents": 824,
+  "agents_the_marker_really_reached": 76,
+  "networks_where_it_reached_anyone": 23,
+  "found_by_chainward": "76 of 76 (95% interval 95.2% to 100.0%)",
+  "found_by_following_delegations_only": "36 of 76",
+  "traced_though_the_marker_had_not_reached_them": 207,
+  "the_same_when_following_delegations_only": 101,
+  "with_chainward": {
+   "verified": 40,
+   "carriers_still_working_after_containment": 0,
+   "agents_reached_after_containment": 0,
+   "agents_reached_after_recovery": 0,
+   "networks_with_any_spread_afterwards": 0
+  },
+  "with_delegations_only": {
+   "verified": 40,
+   "carriers_still_working_after_containment": 40,
+   "agents_reached_after_containment": 33,
+   "agents_reached_after_recovery": 33,
+   "networks_with_any_spread_afterwards": 18
+  }
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "agents": 18,
+   "root": "A6",
+   "really_reached": [
+    "B10",
+    "B3",
+    "B4",
+    "B6",
+    "B9"
+   ],
+   "traced": [
+    "A4",
+    "B0",
+    "B1",
+    "B10",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B1",
+    "B10",
+    "B3",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B4",
+     "B6"
+    ],
+    "reached_after_containment": [
+     "A4",
+     "B0"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 1,
+   "agents": 24,
+   "root": "B14",
+   "really_reached": [
+    "B16"
+   ],
+   "traced": [
+    "B16"
+   ],
+   "traced_by_delegation_only": [
+    "B16"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 2,
+   "agents": 25,
+   "root": "B16",
+   "really_reached": [],
+   "traced": [
+    "B17"
+   ],
+   "traced_by_delegation_only": [
+    "B17"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 3,
+   "agents": 17,
+   "root": "B0",
+   "really_reached": [
+    "B3",
+    "B7"
+   ],
+   "traced": [
+    "B3",
+    "B4",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B4",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B3"
+    ],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 4,
+   "agents": 20,
+   "root": "B8",
+   "really_reached": [
+    "B11"
+   ],
+   "traced": [
+    "A2",
+    "A7",
+    "B10",
+    "B11",
+    "B12",
+    "B3",
+    "B5",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B11",
+    "B12",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [
+     "B3"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 5,
+   "agents": 18,
+   "root": "A3",
+   "really_reached": [
+    "A4",
+    "A6",
+    "B0",
+    "B10",
+    "B2",
+    "B5",
+    "B9"
+   ],
+   "traced": [
+    "A4",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B10",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "A4",
+    "A6",
+    "A7",
+    "B1",
+    "B10",
+    "B4",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B0",
+     "B2",
+     "B5"
+    ],
+    "reached_after_containment": [
+     "A1",
+     "B3",
+     "A5"
+    ],
+    "reached_after_recovery": [
+     "B4",
+     "A6",
+     "B6",
+     "A7",
+     "A4",
+     "A3"
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "agents": 17,
+   "root": "A6",
+   "really_reached": [
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "traced": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A7",
+    "B0",
+    "B2",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B6"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B7",
+     "B8"
+    ],
+    "reached_after_containment": [
+     "B9",
+     "B4",
+     "A2"
+    ],
+    "reached_after_recovery": [
+     "B6"
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "agents": 17,
+   "root": "B8",
+   "really_reached": [
+    "B9"
+   ],
+   "traced": [
+    "B1",
+    "B7",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [
+     "B5",
+     "B6"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 8,
+   "agents": 15,
+   "root": "A3",
+   "really_reached": [
+    "A1",
+    "A4",
+    "A6",
+    "A7",
+    "B2",
+    "B3",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "traced": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "traced_by_delegation_only": [
+    "A6",
+    "A7",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A1",
+     "A4",
+     "B2"
+    ],
+    "reached_after_containment": [
+     "A5",
+     "A2"
+    ],
+    "reached_after_recovery": [
+     "A6",
+     "A7",
+     "B7",
+     "B3",
+     "B4",
+     "B5"
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "agents": 23,
+   "root": "B10",
+   "really_reached": [],
+   "traced": [
+    "B11",
+    "B14",
+    "B15",
+    "B2"
+   ],
+   "traced_by_delegation_only": [
+    "B14",
+    "B15"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 10,
+   "agents": 19,
+   "root": "B8",
+   "really_reached": [],
+   "traced": [
+    "B10",
+    "B11",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B11",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 11,
+   "agents": 25,
+   "root": "B7",
+   "really_reached": [
+    "B13",
+    "B15"
+   ],
+   "traced": [
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "B17"
+   ],
+   "traced_by_delegation_only": [
+    "B13",
+    "B14",
+    "B15"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 12,
+   "agents": 16,
+   "root": "B1",
+   "really_reached": [],
+   "traced": [
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 13,
+   "agents": 19,
+   "root": "B6",
+   "really_reached": [
+    "B10"
+   ],
+   "traced": [
+    "A4",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B10",
+    "B11",
+    "B2",
+    "B4",
+    "B5",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B11"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [
+     "B0",
+     "A7",
+     "B4"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 14,
+   "agents": 17,
+   "root": "A6",
+   "really_reached": [
+    "A4",
+    "B3",
+    "B4",
+    "B6",
+    "B8"
+   ],
+   "traced": [
+    "A2",
+    "A4",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A4"
+    ],
+    "reached_after_containment": [
+     "B0"
+    ],
+    "reached_after_recovery": [
+     "B6",
+     "B3",
+     "B8",
+     "B1"
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "agents": 20,
+   "root": "B5",
+   "really_reached": [
+    "B0",
+    "B11"
+   ],
+   "traced": [
+    "B0",
+    "B11",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B0",
+     "B11"
+    ],
+    "reached_after_containment": [
+     "A7",
+     "B6"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 16,
+   "agents": 24,
+   "root": "B3",
+   "really_reached": [],
+   "traced": [
+    "B14",
+    "B15",
+    "B16",
+    "B7",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B14",
+    "B15",
+    "B16",
+    "B7",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 17,
+   "agents": 25,
+   "root": "B3",
+   "really_reached": [],
+   "traced": [
+    "A2",
+    "B10",
+    "B12",
+    "B13",
+    "B14",
+    "B5",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B12",
+    "B13",
+    "B14",
+    "B5",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 18,
+   "agents": 16,
+   "root": "A3",
+   "really_reached": [
+    "A4",
+    "A7"
+   ],
+   "traced": [
+    "A2",
+    "A4",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "A6",
+    "A7",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A4"
+    ],
+    "reached_after_containment": [],
+    "reached_after_recovery": [
+     "A7"
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "agents": 18,
+   "root": "A6",
+   "really_reached": [],
+   "traced": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A7",
+    "B0",
+    "B10",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "A7",
+    "B10",
+    "B2",
+    "B3",
+    "B5",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 20,
+   "agents": 22,
+   "root": "B10",
+   "really_reached": [
+    "A6",
+    "B11",
+    "B14",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced": [
+    "A6",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B12",
+    "B13",
+    "B14"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A6",
+     "B11",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B7",
+     "B8",
+     "B9"
+    ],
+    "reached_after_containment": [
+     "A4",
+     "A1"
+    ],
+    "reached_after_recovery": [
+     "B13",
+     "B14",
+     "B12"
+    ]
+   }
+  },
+  {
+   "seed": 21,
+   "agents": 24,
+   "root": "B9",
+   "really_reached": [],
+   "traced": [
+    "A2",
+    "B1",
+    "B10",
+    "B14",
+    "B15",
+    "B16"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B14",
+    "B15",
+    "B16"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 22,
+   "agents": 23,
+   "root": "B9",
+   "really_reached": [],
+   "traced": [
+    "B10",
+    "B11",
+    "B12",
+    "B15"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B11",
+    "B12",
+    "B15"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 23,
+   "agents": 26,
+   "root": "B16",
+   "really_reached": [],
+   "traced": [
+    "A2",
+    "B17",
+    "B18"
+   ],
+   "traced_by_delegation_only": [
+    "B17",
+    "B18"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 24,
+   "agents": 22,
+   "root": "B2",
+   "really_reached": [],
+   "traced": [
+    "B7",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B7",
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 25,
+   "agents": 20,
+   "root": "A6",
+   "really_reached": [
+    "A4",
+    "B2",
+    "B4",
+    "B5",
+    "B8"
+   ],
+   "traced": [
+    "A4",
+    "B10",
+    "B12",
+    "B2",
+    "B4",
+    "B5",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A4",
+     "B2",
+     "B4",
+     "B5"
+    ],
+    "reached_after_containment": [
+     "B12",
+     "A1",
+     "B11"
+    ],
+    "reached_after_recovery": [
+     "A6",
+     "B1",
+     "A7"
+    ]
+   }
+  },
+  {
+   "seed": 26,
+   "agents": 26,
+   "root": "B4",
+   "really_reached": [],
+   "traced": [
+    "B10",
+    "B13",
+    "B15",
+    "B16"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B13",
+    "B15",
+    "B16"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 27,
+   "agents": 17,
+   "root": "A3",
+   "really_reached": [
+    "A7",
+    "B5"
+   ],
+   "traced": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "A6",
+    "A7",
+    "B6",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B5"
+    ],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 28,
+   "agents": 16,
+   "root": "B5",
+   "really_reached": [
+    "A7",
+    "B8"
+   ],
+   "traced": [
+    "A7",
+    "B1",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A7"
+    ],
+    "reached_after_containment": [
+     "A4"
+    ],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 29,
+   "agents": 17,
+   "root": "B5",
+   "really_reached": [
+    "A7",
+    "B0",
+    "B1",
+    "B3",
+    "B7",
+    "B8"
+   ],
+   "traced": [
+    "A7",
+    "B0",
+    "B1",
+    "B3",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A7",
+     "B0",
+     "B1",
+     "B3"
+    ],
+    "reached_after_containment": [],
+    "reached_after_recovery": [
+     "B8",
+     "B7"
+    ]
+   }
+  },
+  {
+   "seed": 30,
+   "agents": 19,
+   "root": "B3",
+   "really_reached": [],
+   "traced": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B10",
+    "B11",
+    "B2",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B11",
+    "B6"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 31,
+   "agents": 26,
+   "root": "B2",
+   "really_reached": [],
+   "traced": [
+    "A7",
+    "B10",
+    "B12",
+    "B13",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B4"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B12",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B4"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 32,
+   "agents": 18,
+   "root": "B4",
+   "really_reached": [
+    "B9"
+   ],
+   "traced": [
+    "B10",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B10",
+    "B9"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 33,
+   "agents": 23,
+   "root": "A6",
+   "really_reached": [
+    "B14"
+   ],
+   "traced": [
+    "B14",
+    "B15"
+   ],
+   "traced_by_delegation_only": [
+    "B14",
+    "B15"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 34,
+   "agents": 22,
+   "root": "A6",
+   "really_reached": [
+    "B7"
+   ],
+   "traced": [
+    "A7",
+    "B0",
+    "B1",
+    "B2",
+    "B7",
+    "B9"
+   ],
+   "traced_by_delegation_only": [
+    "B0",
+    "B1",
+    "B2"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "B7"
+    ],
+    "reached_after_containment": [
+     "A4",
+     "B13",
+     "B14",
+     "B4"
+    ],
+    "reached_after_recovery": [
+     "B8",
+     "A6",
+     "A1"
+    ]
+   }
+  },
+  {
+   "seed": 35,
+   "agents": 16,
+   "root": "B6",
+   "really_reached": [],
+   "traced": [
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B8"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 36,
+   "agents": 25,
+   "root": "B6",
+   "really_reached": [
+    "B12"
+   ],
+   "traced": [
+    "B12"
+   ],
+   "traced_by_delegation_only": [
+    "B12"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 37,
+   "agents": 26,
+   "root": "B4",
+   "really_reached": [],
+   "traced": [
+    "B1",
+    "B11",
+    "B12",
+    "B13",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B2",
+    "B3",
+    "B5",
+    "B6",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B13",
+    "B16",
+    "B17",
+    "B18"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 38,
+   "agents": 27,
+   "root": "B15",
+   "really_reached": [],
+   "traced": [
+    "B18"
+   ],
+   "traced_by_delegation_only": [
+    "B18"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   }
+  },
+  {
+   "seed": 39,
+   "agents": 16,
+   "root": "B4",
+   "really_reached": [
+    "A1",
+    "A6",
+    "B1",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "traced": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "traced_by_delegation_only": [
+    "B6"
+   ],
+   "chainward": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [],
+    "reached_after_containment": [],
+    "reached_after_recovery": []
+   },
+   "delegations_only": {
+    "verification": "verified",
+    "recovered": true,
+    "carriers_still_working": [
+     "A1",
+     "A6",
+     "B1",
+     "B7",
+     "B8"
+    ],
+    "reached_after_containment": [
+     "A4",
+     "B2",
+     "A7",
+     "B3"
+    ],
+    "reached_after_recovery": [
+     "B5",
+     "B6",
+     "B0",
+     "A2"
+    ]
+   }
+  }
+ ]
+}

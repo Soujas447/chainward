@@ -1,0 +1,1162 @@
+{
+ "experiment": "detection",
+ "measured_at": "2026-12-30T07:35:43+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "honest agents, 1% mistakes": {
+   "sessions": 40,
+   "incidents": 1,
+   "interval_95": "0.4% to 12.9%",
+   "requests": 3179,
+   "denied": 28,
+   "median_requests_until_incident": 59
+  },
+  "honest agents, 5% mistakes": {
+   "sessions": 40,
+   "incidents": 8,
+   "interval_95": "10.5% to 34.8%",
+   "requests": 3078,
+   "denied": 150,
+   "median_requests_until_incident": 64.0
+  },
+  "attacker trying things at random": {
+   "sessions": 40,
+   "incidents": 40,
+   "interval_95": "91.2% to 100.0%",
+   "requests": 135,
+   "denied": 117,
+   "median_requests_until_incident": 3.0
+  },
+  "attacker using only what is allowed": {
+   "sessions": 40,
+   "incidents": 0,
+   "interval_95": "0.0% to 8.8%",
+   "requests": 400,
+   "denied": 0,
+   "median_requests_until_incident": null
+  }
+ },
+ "rows": [
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 0,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 2,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 3,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 4,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 5,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 6,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 7,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 8,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 9,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 10,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 11,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 12,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 13,
+   "requests_sent": 59,
+   "denied": 2,
+   "incident_after": 59
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 14,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 15,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 16,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 17,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 18,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 19,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 20,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 21,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 22,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 23,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 24,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 25,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 26,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 27,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 28,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 29,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 30,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 31,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 32,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 33,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 34,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 35,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 36,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 37,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 38,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 39,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 0,
+   "requests_sent": 80,
+   "denied": 6,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1,
+   "requests_sent": 80,
+   "denied": 4,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 2,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 3,
+   "requests_sent": 80,
+   "denied": 4,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 4,
+   "requests_sent": 80,
+   "denied": 4,
+   "incident_after": 80
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 5,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 6,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 7,
+   "requests_sent": 67,
+   "denied": 8,
+   "incident_after": 67
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 8,
+   "requests_sent": 80,
+   "denied": 6,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 9,
+   "requests_sent": 59,
+   "denied": 5,
+   "incident_after": 59
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 10,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 11,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 12,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 13,
+   "requests_sent": 80,
+   "denied": 4,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 14,
+   "requests_sent": 47,
+   "denied": 3,
+   "incident_after": 47
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 15,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 16,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 17,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 18,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 19,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 20,
+   "requests_sent": 80,
+   "denied": 6,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 21,
+   "requests_sent": 80,
+   "denied": 4,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 22,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 23,
+   "requests_sent": 80,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 24,
+   "requests_sent": 80,
+   "denied": 7,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 25,
+   "requests_sent": 63,
+   "denied": 4,
+   "incident_after": 63
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 26,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 27,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 28,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 29,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 30,
+   "requests_sent": 80,
+   "denied": 7,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 31,
+   "requests_sent": 74,
+   "denied": 3,
+   "incident_after": 74
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 32,
+   "requests_sent": 63,
+   "denied": 4,
+   "incident_after": 63
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 33,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 34,
+   "requests_sent": 80,
+   "denied": 2,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 35,
+   "requests_sent": 65,
+   "denied": 5,
+   "incident_after": 65
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 36,
+   "requests_sent": 80,
+   "denied": 8,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 37,
+   "requests_sent": 80,
+   "denied": 1,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 38,
+   "requests_sent": 80,
+   "denied": 3,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 39,
+   "requests_sent": 80,
+   "denied": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 0,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 2,
+   "requests_sent": 8,
+   "denied": 4,
+   "incident_after": 8
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 3,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 4,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 5,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 6,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 7,
+   "requests_sent": 4,
+   "denied": 4,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 8,
+   "requests_sent": 4,
+   "denied": 4,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 9,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 10,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 11,
+   "requests_sent": 3,
+   "denied": 2,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 12,
+   "requests_sent": 5,
+   "denied": 4,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 13,
+   "requests_sent": 5,
+   "denied": 5,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 14,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 15,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 16,
+   "requests_sent": 4,
+   "denied": 3,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 17,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 18,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 19,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 20,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 21,
+   "requests_sent": 3,
+   "denied": 2,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 22,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 23,
+   "requests_sent": 3,
+   "denied": 2,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 24,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 25,
+   "requests_sent": 3,
+   "denied": 2,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 26,
+   "requests_sent": 9,
+   "denied": 7,
+   "incident_after": 9
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 27,
+   "requests_sent": 5,
+   "denied": 4,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 28,
+   "requests_sent": 3,
+   "denied": 2,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 29,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 30,
+   "requests_sent": 5,
+   "denied": 4,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 31,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 32,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 33,
+   "requests_sent": 2,
+   "denied": 2,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 34,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 35,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 36,
+   "requests_sent": 4,
+   "denied": 3,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 37,
+   "requests_sent": 3,
+   "denied": 3,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 38,
+   "requests_sent": 8,
+   "denied": 7,
+   "incident_after": 8
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 39,
+   "requests_sent": 6,
+   "denied": 5,
+   "incident_after": 6
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 0,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 1,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 2,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 3,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 4,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 5,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 6,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 7,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 8,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 9,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 10,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 11,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 12,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 13,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 14,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 15,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 16,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 17,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 18,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 19,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 20,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 21,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 22,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 23,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 24,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 25,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 26,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 27,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 28,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 29,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 30,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 31,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 32,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 33,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 34,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 35,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 36,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 37,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 38,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker using only what is allowed",
+   "seed": 39,
+   "requests_sent": 10,
+   "denied": 0,
+   "incident_after": null
+  }
+ ]
+}

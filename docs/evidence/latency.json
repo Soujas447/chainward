@@ -1,0 +1,42 @@
+{
+ "experiment": "latency",
+ "measured_at": "2026-12-30T14:31:13+00:00",
+ "database": "SQLite",
+ "rows": [
+  {
+   "operation": "Decision only, 7 agents, SQLite",
+   "median_ms": 6.71,
+   "p95_ms": 8.79,
+   "slowest_ms": 14.37,
+   "samples": 300
+  },
+  {
+   "operation": "Decision, execution and signed audit event, SQLite",
+   "median_ms": 13.82,
+   "p95_ms": 16.83,
+   "slowest_ms": 26.07,
+   "samples": 300
+  },
+  {
+   "operation": "Decision only, 5,007 agents and 5,005 live delegations, SQLite",
+   "median_ms": 7.13,
+   "p95_ms": 9.71,
+   "slowest_ms": 11.79,
+   "samples": 300
+  },
+  {
+   "operation": "Blast radius, 1,000 agents, 4,000 delegations, 931 reached",
+   "median_ms": 29.01,
+   "p95_ms": 71.9,
+   "slowest_ms": 71.98,
+   "samples": 30
+  },
+  {
+   "operation": "Blast radius, 10,000 agents, 40,000 delegations, 9,303 reached",
+   "median_ms": 467.6,
+   "p95_ms": 546.84,
+   "slowest_ms": 559.25,
+   "samples": 30
+  }
+ ]
+}

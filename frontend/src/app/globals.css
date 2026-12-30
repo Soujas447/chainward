@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  /* A nautical chart: agents are islands in open water, authority is the route between them, and danger spreads out in rings.
+     Plain hues are for fills. The -ink variants are for words and pass 4.5:1 on every surface here. */
+  --color-night: #0f3352;
+  --color-ground: #eff4f8;
+  --color-mimic: #cadfee;
+  --color-panel: #ffffff;
+  --color-raised: #f3f7fa;
+  --color-alt: #e2ecf4;
+  --color-line: #ccd8e3;
+  --color-ink: #10263a;
+  --color-ink-2: #3f576c;
+  --color-ink-3: #4a6175;
+  --color-harbour: #155084;
+  --color-harbour-deep: #0f3f6a;
+  --color-brass: #e3a02c;
+  --color-brass-pale: #ffefcb;
+  --color-brass-ink: #754a00;
+  --color-threat: #c93f2b;
+  --color-threat-deep: #a93221;
+  --color-threat-pale: #fde0d9;
+  --color-threat-ink: #a22d1b;
+  --color-calm: #3f86ba;
+  --color-calm-pale: #d5e7f5;
+  --color-calm-ink: #14578c;
+  --color-steel: #7a8896;
+  --color-enamel: #ffffff;
+  --color-transparent: transparent;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --text-xs: 12.5px;
+  --shadow-soft: 0 1px 2px rgb(38 56 74 / 0.04), 0 8px 28px rgb(38 56 74 / 0.08);
+  --shadow-lift: 0 2px 6px rgb(38 56 74 / 0.06), 0 18px 48px rgb(38 56 74 / 0.14);
+}
+
+@layer base {
+  html, body { height: 100%; }
+  html { color-scheme: light; }
+  body { @apply bg-ground text-ink font-sans text-[14.5px] leading-[1.55] antialiased; }
+  :focus-visible { outline: 2px solid var(--color-harbour); outline-offset: 2px; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+  ::selection { background: rgb(126 165 198 / 0.35); }
+  th { font-weight: 500; }
+  h1, h2, h3, h4, legend { font-weight: 600; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .surface { @apply rounded-md bg-panel shadow-soft; }
+  .field {
+    @apply h-10 w-full min-w-0 rounded-sm border border-steel/50 bg-enamel px-3 text-[14.5px] text-ink placeholder:text-ink-3;
+  }
+  select.field {
+    @apply appearance-none truncate bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234f6275' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.5 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.7rem center;
+  }
+  .field:hover:not(:disabled) { border-color: var(--color-steel); }
+  .field:disabled { @apply text-ink-3; }
+  .table { @apply w-full border-collapse text-left; }
+  .table th { @apply border-b border-line text-[13px] px-3 first:pl-6 last:pr-6 py-2 text-ink-2 whitespace-nowrap; }
+  .table tbody tr:first-child td { @apply pt-3; }
+  .table td { @apply border-b border-line/60 px-3 first:pl-6 last:pr-6 py-2.5 align-top; }
+  .table tr:last-child td { border-bottom: 0; }
+}
+
+/* Depth lines, as on a chart. */
+.sea {
+  background: var(--color-mimic) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 700' preserveAspectRatio='xMidYMid slice' fill='none' stroke='%23fff' stroke-opacity='.42' stroke-width='1.5'%3E%3Cpath d='M-20 120C180 40 300 190 480 150S800 20 990 90s300 60 480-40M-20 190c210-70 330 80 520 40S820 90 1010 160s290 60 460-30M-20 560c190 90 330-50 520-10s330 110 520 40 270-90 440-30M-20 630c200 80 340-40 530 0s340 90 520 30 270-80 430-20M-20 380c90-50 150-30 190 20s10 90-60 100-130-10-150-30M1460 300c-90-40-170-10-190 40s30 90 100 90 90-20 110-40'/%3E%3C/svg%3E") center / cover;
+}
+@keyframes ripple { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+.ripple { animation: ripple 4.5s ease-in-out infinite; }
+
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke-default: var(--color-steel);
+  --xy-controls-button-background-color: var(--color-panel);
+  --xy-controls-button-background-color-hover: var(--color-alt);
+  --xy-controls-button-color: var(--color-ink);
+  --xy-controls-button-color-hover: var(--color-ink);
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__attribution a { color: var(--color-ink-3); }
+.react-flow__controls { overflow: hidden; border-radius: 10px; box-shadow: var(--shadow-soft); }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.react-flow__edge-path { transition: stroke 400ms, stroke-opacity 200ms; }
+.react-flow__node:focus-visible { outline: 2px solid var(--color-harbour); outline-offset: 3px; }
+
+/* Runs once each time an agent acts or changes state. */
+@keyframes acted { from { box-shadow: 0 0 0 6px rgb(207 174 118 / 0.55); } to { box-shadow: 0 0 0 6px transparent; } }
+.acted { animation: acted 1400ms ease-out; }
+@keyframes arrive { from { background-color: rgb(207 174 118 / 0.22); } }
+.arrive { animation: arrive 1800ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

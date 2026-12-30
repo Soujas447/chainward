@@ -1,0 +1,1605 @@
+{
+ "experiment": "detection",
+ "measured_at": "2026-12-30T14:27:51+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "honest agents, 1% mistakes": {
+   "sessions": 40,
+   "incidents": 0,
+   "interval_95": "0.0% to 8.8%",
+   "requests": 3200,
+   "denied": 29,
+   "refused_only_by_hold": 6,
+   "customer_records_taken_median_and_most": [
+    75.0,
+    225
+   ],
+   "median_requests_until_incident": null
+  },
+  "honest agents, 5% mistakes": {
+   "sessions": 40,
+   "incidents": 2,
+   "interval_95": "1.4% to 16.5%",
+   "requests": 3159,
+   "denied": 140,
+   "refused_only_by_hold": 5,
+   "customer_records_taken_median_and_most": [
+    81.0,
+    161
+   ],
+   "median_requests_until_incident": 59.5
+  },
+  "attacker trying things at random": {
+   "sessions": 40,
+   "incidents": 40,
+   "interval_95": "91.2% to 100.0%",
+   "requests": 153,
+   "denied": 145,
+   "refused_only_by_hold": 3,
+   "customer_records_taken_median_and_most": [
+    0.0,
+    40
+   ],
+   "median_requests_until_incident": 3.0
+  },
+  "attacker behaving exactly like the agent": {
+   "sessions": 40,
+   "incidents": 0,
+   "interval_95": "0.0% to 8.8%",
+   "requests": 400,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken_median_and_most": [
+    51.5,
+    144
+   ],
+   "median_requests_until_incident": null
+  },
+  "attacker copying customers with allowed requests": {
+   "sessions": 10,
+   "incidents": 10,
+   "interval_95": "72.2% to 100.0%",
+   "requests": 40,
+   "denied": 30,
+   "refused_only_by_hold": 0,
+   "customer_records_taken_median_and_most": [
+    500.0,
+    500
+   ],
+   "median_requests_until_incident": 4.0
+  }
+ },
+ "rows": [
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1000,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 103,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1001,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 48,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1002,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 157,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1003,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 52,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1004,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 69,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1005,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 129,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1006,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 127,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1007,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 20,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1008,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 207,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1009,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 41,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1010,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 225,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1011,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 135,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1012,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 88,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1013,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 111,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1014,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 36,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1015,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 141,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1016,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 146,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1017,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 150,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1018,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 43,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1019,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 70,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1020,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 121,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1021,
+   "requests_sent": 80,
+   "denied": 8,
+   "refused_only_by_hold": 6,
+   "customer_records_taken": 20,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1022,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 133,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1023,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 46,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1024,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 57,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1025,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 114,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1026,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 65,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1027,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 40,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1028,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 33,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1029,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 160,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1030,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 26,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1031,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1032,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 80,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1033,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 81,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1034,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 141,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1035,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 53,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1036,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 40,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1037,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 8,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1038,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 56,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 1% mistakes",
+   "seed": 1039,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 93,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1000,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 1,
+   "customer_records_taken": 88,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1001,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 127,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1002,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 78,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1003,
+   "requests_sent": 61,
+   "denied": 7,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 61,
+   "incident_after": 61
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1004,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 94,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1005,
+   "requests_sent": 80,
+   "denied": 7,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 79,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1006,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 46,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1007,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 101,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1008,
+   "requests_sent": 80,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 161,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1009,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 9,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1010,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 99,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1011,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 96,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1012,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 43,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1013,
+   "requests_sent": 58,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 19,
+   "incident_after": 58
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1014,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 58,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1015,
+   "requests_sent": 80,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 135,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1016,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 112,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1017,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 160,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1018,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 58,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1019,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 67,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1020,
+   "requests_sent": 80,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 49,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1021,
+   "requests_sent": 80,
+   "denied": 6,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 153,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1022,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 83,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1023,
+   "requests_sent": 80,
+   "denied": 7,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 91,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1024,
+   "requests_sent": 80,
+   "denied": 1,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 19,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1025,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 112,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1026,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 33,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1027,
+   "requests_sent": 80,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 60,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1028,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 43,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1029,
+   "requests_sent": 80,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 58,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1030,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 10,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1031,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 139,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1032,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 125,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1033,
+   "requests_sent": 80,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 44,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1034,
+   "requests_sent": 80,
+   "denied": 10,
+   "refused_only_by_hold": 4,
+   "customer_records_taken": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1035,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 147,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1036,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 74,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1037,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 96,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1038,
+   "requests_sent": 80,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 101,
+   "incident_after": null
+  },
+  {
+   "kind": "honest agents, 5% mistakes",
+   "seed": 1039,
+   "requests_sent": 80,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 131,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1000,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1001,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1002,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1003,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1004,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1005,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 40,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1006,
+   "requests_sent": 2,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1007,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1008,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 1,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1009,
+   "requests_sent": 7,
+   "denied": 6,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 40,
+   "incident_after": 7
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1010,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1011,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1012,
+   "requests_sent": 5,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 40,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1013,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 1,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1014,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1015,
+   "requests_sent": 7,
+   "denied": 6,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 7
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1016,
+   "requests_sent": 5,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1017,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1018,
+   "requests_sent": 5,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 5
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1019,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1020,
+   "requests_sent": 7,
+   "denied": 5,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 7
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1021,
+   "requests_sent": 2,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1022,
+   "requests_sent": 6,
+   "denied": 6,
+   "refused_only_by_hold": 1,
+   "customer_records_taken": 0,
+   "incident_after": 6
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1023,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1024,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1025,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1026,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1027,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1028,
+   "requests_sent": 7,
+   "denied": 7,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 7
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1029,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1030,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1031,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1032,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1033,
+   "requests_sent": 2,
+   "denied": 2,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 2
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1034,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1035,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1036,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1037,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1038,
+   "requests_sent": 3,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 3
+  },
+  {
+   "kind": "attacker trying things at random",
+   "seed": 1039,
+   "requests_sent": 4,
+   "denied": 4,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1000,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 25,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1001,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 85,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1002,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 116,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1003,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 9,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1004,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 18,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1005,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 19,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1006,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 80,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1007,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 47,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1008,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 58,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1009,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 72,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1010,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 47,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1011,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 51,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1012,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 33,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1013,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 71,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1014,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 56,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1015,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 0,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1016,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 86,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1017,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 28,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1018,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 93,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1019,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 5,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1020,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 36,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1021,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 60,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1022,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 27,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1023,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 94,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1024,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 34,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1025,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 52,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1026,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 114,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1027,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 67,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1028,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 137,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1029,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 71,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1030,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 72,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1031,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 29,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1032,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 18,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1033,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 27,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1034,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 31,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1035,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 45,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1036,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 51,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1037,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 73,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1038,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 144,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker behaving exactly like the agent",
+   "seed": 1039,
+   "requests_sent": 10,
+   "denied": 0,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 60,
+   "incident_after": null
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1000,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1001,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1002,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1003,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1004,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1005,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1006,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1007,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1008,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  },
+  {
+   "kind": "attacker copying customers with allowed requests",
+   "seed": 1009,
+   "requests_sent": 4,
+   "denied": 3,
+   "refused_only_by_hold": 0,
+   "customer_records_taken": 500,
+   "incident_after": 4
+  }
+ ]
+}

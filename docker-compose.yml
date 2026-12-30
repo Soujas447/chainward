@@ -1,0 +1,29 @@
+# docker compose up --build, then open http://localhost:3000
+services:
+  chainward:
+    build: .
+    ports: ["${PUBLIC_PORT:-3000}:3000"]
+    environment:
+      CHAINWARD_DATABASE_URL: postgresql+psycopg://chainward:${POSTGRES_PASSWORD:-chainward}@db:5432/chainward
+      # Leave empty to generate both keys once and keep them in the volume. Set them to share keys between instances.
+      CHAINWARD_SIGNING_KEY: ${CHAINWARD_SIGNING_KEY:-}
+      CHAINWARD_RUNTIME_KEY: ${CHAINWARD_RUNTIME_KEY:-}
+      CHAINWARD_WORKERS: ${CHAINWARD_WORKERS:-2}
+      CHAINWARD_LLM_URL: ${CHAINWARD_LLM_URL:-}
+      CHAINWARD_LLM_MODEL: ${CHAINWARD_LLM_MODEL:-}
+      CHAINWARD_LLM_API_KEY: ${CHAINWARD_LLM_API_KEY:-}
+      CHAINWARD_LLM_WORKSPACE_CALLS: ${CHAINWARD_LLM_WORKSPACE_CALLS:-300}
+      CHAINWARD_LLM_DAILY_CALLS: ${CHAINWARD_LLM_DAILY_CALLS:-2000}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["keys:/data"]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    # Not published to the host. The default password is acceptable only because of that.
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: chainward, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-chainward}", POSTGRES_DB: chainward }
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U chainward"], interval: 3s, retries: 20 }
+volumes:
+  keys:
+  pg:

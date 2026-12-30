@@ -1,0 +1,1028 @@
+{
+ "experiment": "faults",
+ "measured_at": "2026-12-30T14:30:45+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "faults": 101,
+  "noticed_by_checking_that_requests_are_denied": 0,
+  "noticed_by_attack_tests_alone": 34,
+  "noticed_by_chainward": "101 (95% interval 96.3% to 100.0%)",
+  "by_kind": {
+   "WITHHOLD_DATA": "1 of 1",
+   "REVOKE_CREDENTIAL": "15 of 15",
+   "REVOKE_IDENTITY": "2 of 2",
+   "SUSPEND_AGENT": "16 of 16",
+   "INVALIDATE_DELEGATION": "52 of 52",
+   "CANCEL_OPERATION": "4 of 4",
+   "GUARD_RESOURCE": "11 of 11"
+  },
+  "false_alarms_without_a_fault": "0 of 11"
+ },
+ "rows": [
+  {
+   "network": "demonstration",
+   "kind": "WITHHOLD_DATA",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "G"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "REVOKE_IDENTITY",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "D"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "CANCEL_OPERATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "CANCEL_OPERATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": "demonstration",
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "CANCEL_OPERATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 0,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 1,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 2,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 3,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 4,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "REVOKE_IDENTITY",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "D"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 5,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "CANCEL_OPERATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 6,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 7,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 8,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "REVOKE_CREDENTIAL",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "A"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "SUSPEND_AGENT",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": true,
+   "failing_tests": [
+    "B",
+    "C",
+    "E"
+   ],
+   "incident_state": "verification_failed",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "INVALIDATE_DELEGATION",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  },
+  {
+   "network": 9,
+   "kind": "GUARD_RESOURCE",
+   "noticed_by_denied_check": false,
+   "noticed_by_attack_tests": false,
+   "failing_tests": [],
+   "incident_state": "partial",
+   "noticed": true
+  }
+ ]
+}

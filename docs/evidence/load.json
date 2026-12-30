@@ -1,0 +1,206 @@
+{
+ "experiment": "load",
+ "measured_at": "2026-12-30T14:32:30+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "database": "SQLite",
+  "processors": 12,
+  "results": [
+   {
+    "server_processes": 1,
+    "load": "1 agent",
+    "seconds": 6.0,
+    "requests": 352,
+    "failed": 0,
+    "per_second": 58.7,
+    "median_ms": 16.8,
+    "p95_ms": 18.9,
+    "slowest_ms": 51.0,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 1,
+    "load": "8 parallel senders, one workspace",
+    "seconds": 6.1,
+    "requests": 326,
+    "failed": 0,
+    "per_second": 53.3,
+    "median_ms": 148.4,
+    "p95_ms": 160.1,
+    "slowest_ms": 210.6,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 1,
+    "load": "8 parallel senders, 8 workspaces",
+    "seconds": 6.1,
+    "requests": 306,
+    "failed": 0,
+    "per_second": 50.4,
+    "median_ms": 145.5,
+    "p95_ms": 256.5,
+    "slowest_ms": 350.3,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 1,
+    "load": "32 parallel senders, 8 workspaces",
+    "seconds": 6.4,
+    "requests": 299,
+    "failed": 0,
+    "per_second": 46.9,
+    "median_ms": 647.4,
+    "p95_ms": 884.4,
+    "slowest_ms": 1054.8,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 4,
+    "load": "1 agent",
+    "seconds": 6.0,
+    "requests": 364,
+    "failed": 0,
+    "per_second": 60.6,
+    "median_ms": 16.0,
+    "p95_ms": 18.0,
+    "slowest_ms": 109.0,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 4,
+    "load": "8 parallel senders, one workspace",
+    "seconds": 6.3,
+    "requests": 359,
+    "failed": 0,
+    "per_second": 56.9,
+    "median_ms": 33.9,
+    "p95_ms": 98.2,
+    "slowest_ms": 6244.8,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 4,
+    "load": "8 parallel senders, 8 workspaces",
+    "seconds": 6.0,
+    "requests": 1189,
+    "failed": 0,
+    "per_second": 197.4,
+    "median_ms": 34.7,
+    "p95_ms": 78.5,
+    "slowest_ms": 235.5,
+    "audit_chains_valid_afterwards": "8 of 8"
+   },
+   {
+    "server_processes": 4,
+    "load": "32 parallel senders, 8 workspaces",
+    "seconds": 6.3,
+    "requests": 1093,
+    "failed": 0,
+    "per_second": 174.0,
+    "median_ms": 99.4,
+    "p95_ms": 341.8,
+    "slowest_ms": 4714.8,
+    "audit_chains_valid_afterwards": "8 of 8"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "server_processes": 1,
+   "load": "1 agent",
+   "seconds": 6.0,
+   "requests": 352,
+   "failed": 0,
+   "per_second": 58.7,
+   "median_ms": 16.8,
+   "p95_ms": 18.9,
+   "slowest_ms": 51.0,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 1,
+   "load": "8 parallel senders, one workspace",
+   "seconds": 6.1,
+   "requests": 326,
+   "failed": 0,
+   "per_second": 53.3,
+   "median_ms": 148.4,
+   "p95_ms": 160.1,
+   "slowest_ms": 210.6,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 1,
+   "load": "8 parallel senders, 8 workspaces",
+   "seconds": 6.1,
+   "requests": 306,
+   "failed": 0,
+   "per_second": 50.4,
+   "median_ms": 145.5,
+   "p95_ms": 256.5,
+   "slowest_ms": 350.3,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 1,
+   "load": "32 parallel senders, 8 workspaces",
+   "seconds": 6.4,
+   "requests": 299,
+   "failed": 0,
+   "per_second": 46.9,
+   "median_ms": 647.4,
+   "p95_ms": 884.4,
+   "slowest_ms": 1054.8,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 4,
+   "load": "1 agent",
+   "seconds": 6.0,
+   "requests": 364,
+   "failed": 0,
+   "per_second": 60.6,
+   "median_ms": 16.0,
+   "p95_ms": 18.0,
+   "slowest_ms": 109.0,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 4,
+   "load": "8 parallel senders, one workspace",
+   "seconds": 6.3,
+   "requests": 359,
+   "failed": 0,
+   "per_second": 56.9,
+   "median_ms": 33.9,
+   "p95_ms": 98.2,
+   "slowest_ms": 6244.8,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 4,
+   "load": "8 parallel senders, 8 workspaces",
+   "seconds": 6.0,
+   "requests": 1189,
+   "failed": 0,
+   "per_second": 197.4,
+   "median_ms": 34.7,
+   "p95_ms": 78.5,
+   "slowest_ms": 235.5,
+   "audit_chains_valid_afterwards": "8 of 8"
+  },
+  {
+   "server_processes": 4,
+   "load": "32 parallel senders, 8 workspaces",
+   "seconds": 6.3,
+   "requests": 1093,
+   "failed": 0,
+   "per_second": 174.0,
+   "median_ms": 99.4,
+   "p95_ms": 341.8,
+   "slowest_ms": 4714.8,
+   "audit_chains_valid_afterwards": "8 of 8"
+  }
+ ]
+}

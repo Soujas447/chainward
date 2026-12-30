@@ -1,0 +1,43 @@
+{
+ "experiment": "tamper",
+ "measured_at": "2026-12-30T14:26:02+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "untouched_log_and_report_accepted": true,
+  "events_in_log": 85,
+  "values_in_report": 5590,
+  "edit one field of one event": {
+   "trials": 100,
+   "noticed_by_validation": 100,
+   "noticed_with_outside_checkpoint": 100
+  },
+  "delete one event": {
+   "trials": 100,
+   "noticed_by_validation": 100,
+   "noticed_with_outside_checkpoint": 100
+  },
+  "cut off the newest events": {
+   "trials": 100,
+   "noticed_by_validation": 100,
+   "noticed_with_outside_checkpoint": 100
+  },
+  "rewrite all later hashes without the signing key": {
+   "trials": 100,
+   "noticed_by_validation": 100,
+   "noticed_with_outside_checkpoint": 100
+  },
+  "rewrite and re-sign with the signing key": {
+   "trials": 100,
+   "noticed_by_validation": 0,
+   "noticed_with_outside_checkpoint": 100
+  },
+  "change one value in an exported report": {
+   "trials": 500,
+   "noticed_by_validation": 500
+  }
+ },
+ "rows": [
+  "Every trial was noticed; there are no misses to list."
+ ]
+}
