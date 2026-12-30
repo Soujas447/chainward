@@ -128,7 +128,15 @@ def withheld(db: Session, incident_id: str) -> int:
     return db.scalar(select(func.count()).select_from(Record).where(Record.withheld_by == incident_id))
 
 
-def release_data(db: Session, incident_id: str, reason: str, actor: str) -> Incident:
+def withheld_rows(db: Session, incident_id: str, limit: int = 200) -> list[dict]:
+    """What a person has to judge before releasing it. The text is untrusted, and is only ever shown as text."""
+    get_incident(db, incident_id)
+    return [{"id": r.id, "resource_id": r.resource_id, "kind": r.kind, "written_by": r.body["by"], "written_at": r.body["at"],
+             "content": {k: v for k, v in r.body.items() if k not in ("by", "at", "records")}}
+            for r in db.scalars(select(Record).where(Record.withheld_by == incident_id).order_by(Record.id).limit(limit))]
+
+
+def release_data(db: Session, incident_id: str, reason: str, actor: str, only: list[int] | None = None) -> Incident:
     """Let agents read the withheld rows again, once a person has looked at them. Nothing releases them by itself."""
     with write_tx(db):
         incident = get_incident(db, incident_id)
@@ -136,6 +144,10 @@ def release_data(db: Session, incident_id: str, reason: str, actor: str) -> Inci
         rows = db.scalars(select(Record).where(Record.withheld_by == incident_id).order_by(Record.id)).all()
         if not rows:
             raise Conflict("This incident is not withholding any data.")
+        if only is not None:
+            if unknown := set(only) - {r.id for r in rows}:
+                raise Conflict(f"Not withheld by this incident: {', '.join(map(str, sorted(unknown)))}.")
+            rows = [r for r in rows if r.id in only]
         for r in rows:
             r.withheld_by = None
         audit.append(db, actor=actor, target=incident_id, action="data.released", origin="operator", severity="notice", phase="recovery", result="succeeded",

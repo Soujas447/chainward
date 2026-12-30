@@ -38,14 +38,14 @@ export default function IncidentPage() {
           <Fields rows={[
             ["Root agent", `${i.root_agent_id} ${i.root_agent_name}`], ["Detected", <Mono key="d">{utcFull(i.detected_at)}</Mono>],
             [i.closed_at ? "Time to verified" : "Since detection", i.archived && !i.closed_at ? "Archived before closure" : <Since key="s" iso={i.detected_at} until={i.closed_at} />],
-            ["Exposure window", <span key="w"><Mono>{utcFull(i.window_start)}</Mono><span className="block text-ink-2">Starts ten minutes before the first rule match, because influence may precede detection.</span></span>],
+            ["Exposure window", <span key="w"><Mono>{utcFull(i.window_start)}</Mono><span className="block text-ink-2">{i.rule_hits.length ? "Starts at least ten minutes before the first rule match" : "Chosen by the person who reported it"}, because influence may precede detection.</span></span>],
             ["Exposed agents", a ? a.entities.slice(1).map((e) => `${e.agent_id} ${e.name}`).join(", ") : "Not calculated"],
             ["Delegation paths", a ? <ul key="p">{a.entities.flatMap((e) => e.paths).map((p) => <li key={p.edges.join()}><Mono>{p.label}</Mono></li>)}</ul> : "Not calculated"],
             ["Reachable resources", a ? a.resources.map((r) => r.name).join(", ") : "Not calculated"],
             ["Containment", `${i.actions_succeeded} of ${i.actions_total} actions done`],
           ]} />
         </Panel>
-        <Panel title="Why this was detected" note="Fixed rules over recorded gateway decisions" flush>
+        <Panel title="Why this was detected" note={i.rule_hits.length ? "Fixed rules over recorded gateway decisions" : "Opened by a person, not by a rule"} flush>
           <ol className="divide-y divide-line/60">{i.rule_hits.map((h) => (
             <li key={h.event_id} className="px-6 py-3">
               <p className="flex gap-3"><Mono className="text-threat-ink">{h.rule}</Mono><span className="font-medium">{h.name}</span><Mono className="ml-auto text-ink-2">{utcTime(h.timestamp)}</Mono></p>
@@ -53,7 +53,7 @@ export default function IncidentPage() {
               <details className="mt-1"><summary className="text-ink-2 hover:text-ink">{h.evidence.length} failed controls in {h.trigger_event}</summary><Checks checks={h.evidence} /></details>
             </li>
           ))}</ol>
-          <p className="border-t border-line/50 px-6 py-3"><Mono className="text-threat-ink">R-200</Mono> <span className="text-ink-2">Two or more distinct rules matched {i.root_agent_id} within the correlation window, so the incident opened.</span></p>
+          {i.rule_hits.length ? <p className="border-t border-line/50 px-6 py-3"><Mono className="text-threat-ink">R-200</Mono> <span className="text-ink-2">Two or more distinct rules matched {i.root_agent_id} within the correlation window, so the incident opened.</span></p> : <p className="px-6 py-4">{i.explanation}</p>}
         </Panel>
       </div>
 

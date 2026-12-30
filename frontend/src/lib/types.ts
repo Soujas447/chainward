@@ -45,6 +45,7 @@ export interface Entity {
 }
 export interface DataFlow { id: string; writer: string; reader: string; resource_id: string; written_at: string; read_at: string }
 export interface Analysis {
+  influenced_by?: { agent_id: string; name: string; reason: string }[];
   data_flows?: DataFlow[]; suspect_data?: { resource_id: string; name: string; records: number; written_by: string[] }[];
   computed_at: string; window_start: string; root: string; entities: Entity[];
   unaffected: { agent_id: string; name: string; reason: string }[];
@@ -75,6 +76,8 @@ export interface Incident extends IncidentSummary {
     delegations?: Record<string, { label: string; new_id: string | null; reason: string }>;
   };
 }
+/** Untrusted text. Only ever render it as text. */
+export interface WithheldRow { id: number; resource_id: string; kind: string; written_by: string; written_at: string; content: Record<string, unknown> }
 export interface Resource {
   id: string; name: string; kind: string; sensitivity: string; operations: string[]; guarded: boolean; access_count: number; written: number;
 }

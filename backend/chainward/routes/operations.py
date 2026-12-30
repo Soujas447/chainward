@@ -1,10 +1,10 @@
 from fastapi import APIRouter
 from sqlalchemy import select
 
-from .. import audit, autopilot, cascade, config, crew, evidence, llm, missions, recovery, schemas as s, seed, simulation, verification, views
+from .. import audit, autopilot, cascade, config, crew, detection, evidence, llm, missions, recovery, schemas as s, seed, simulation, verification, views
 from ..db import write_tx
 from ..models import Incident
-from .deps import Admin, Db, Responder
+from .deps import Admin, Db, Responder, Reviewer
 
 router = APIRouter(prefix="/api")
 
@@ -12,6 +12,12 @@ router = APIRouter(prefix="/api")
 @router.get("/incidents", response_model=list[s.IncidentSummary], tags=["incidents"])
 def incidents(db: Db):
     return views.incidents(db)
+
+
+@router.post("/incidents", response_model=s.IncidentDetail, status_code=201, tags=["incidents"])
+def report_agent(body: s.ReportIn, db: Db, who: Responder):
+    """Open an incident by hand, for a compromise the rules cannot see."""
+    return views.incident_detail(db, detection.report(db, body.agent_id, body.reason.strip(), body.minutes_back, who))
 
 
 @router.get("/incidents/{incident_id}", response_model=s.IncidentDetail, tags=["incidents"])
@@ -39,8 +45,8 @@ def reset(db: Db, who: Responder):
 
 
 @router.post("/cascade/analyze", response_model=s.IncidentDetail, tags=["cascade"])
-def analyze(body: s.IncidentRef, db: Db, who: Responder):
-    return views.incident_detail(db, cascade.analyze(db, body.incident_id, who))
+def analyze(body: s.AnalyzeIn, db: Db, who: Responder):
+    return views.incident_detail(db, cascade.analyze(db, body.incident_id, who, body.minutes_back))
 
 
 @router.post("/cascade/plan", response_model=s.IncidentDetail, tags=["cascade"])
@@ -90,7 +96,13 @@ def reinstate(body: s.ReinstateIn, db: Db, who: Admin):
 
 @router.post("/cascade/release-data", response_model=s.IncidentDetail, tags=["cascade"])
 def release_data(body: s.ReleaseIn, db: Db, who: Admin):
-    return views.incident_detail(db, recovery.release_data(db, body.incident_id, body.reason.strip(), who))
+    return views.incident_detail(db, recovery.release_data(db, body.incident_id, body.reason.strip(), who, body.records))
+
+
+@router.get("/cascade/incidents/{incident_id}/withheld", response_model=list[s.WithheldRow], tags=["cascade"])
+def withheld(incident_id: str, db: Db, who: Reviewer):
+    """The withheld rows, so they can be read before they are released. The first 200."""
+    return recovery.withheld_rows(db, incident_id)
 
 
 @router.get("/missions", response_model=s.MissionPage, tags=["missions"])

@@ -13,7 +13,7 @@ const web = 3100 + slot, api = 8100 + slot;
 export default defineConfig({
   testDir: "e2e",
   outputDir: `test-results/slot-${slot}`,
-  timeout: 60_000,
+  timeout: 120_000,  // the longest test walks the whole product; about 30 s on an idle machine
   workers: 1,
   use: { baseURL: `http://127.0.0.1:${web}`, channel: process.env.PLAYWRIGHT_CHANNEL ?? "chrome", viewport: { width: 1440, height: 900 }, trace: "retain-on-failure" },
   webServer: [

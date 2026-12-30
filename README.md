@@ -100,9 +100,9 @@ Choose **Guided demonstration** on the live map, or:
 ## Tests
 
 ```
-cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 174 tests; the suite also passes on PostgreSQL
+cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 187 tests; the suite also passes on PostgreSQL
 cd frontend && npm test                                               # 8 unit tests
-cd frontend && npm run build && npm run e2e:parallel                  # 12 browser scenarios, on separate databases
+cd frontend && npm run build && npm run e2e:parallel                  # 13 browser scenarios, on separate databases
 ```
 
 One backend test starts two server processes on a shared database, kills one during containment and has the other finish the job. `backend/tools/benchmark.py` measures latency on your machine. `backend/tools/evaluate_model.py` measures how your model behaves in the AI roles. `backend/tools/verify_report.py` checks an exported report offline.

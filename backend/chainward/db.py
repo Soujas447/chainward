@@ -113,6 +113,9 @@ def _begin(session, _transaction, connection):
     if store is None:
         return
     if POSTGRES:
+        if store != CONTROL and not session.info.get("writing"):
+            # One answer describes one moment, as it already does on SQLite. Writers are serialised by a lock and need the latest rows.
+            connection.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
         # SET LOCAL ends with the transaction, so a pooled connection can never carry it to another workspace.
         connection.exec_driver_sql(f'SET LOCAL search_path TO "{schema_name(store)}"')
     else:

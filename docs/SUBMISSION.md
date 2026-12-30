@@ -65,7 +65,7 @@ python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, rea
 | Architecture (35%) | Orchestration, tool reliability, state and memory, latency, code quality | `autopilot.py`, `crew.py`, `authorization.py`; "Orchestration, memory and latency" in `ARCHITECTURE.md`; `tests/test_instances.py`, which kills a server during containment |
 | Innovation (25%) | New agentic patterns | A system that attacks its own containment; findings checked against evidence; a denial that counts only for the right reason; tracing through data as well as authority. Prior work is named in `ARCHITECTURE.md` |
 | Utility and scale (25%) | Guardrails, enterprise readiness | Isolated workspaces, roles, SDK for outside agents, several instances, measured decision time at 5,007 agents; MCP adapter; load measured at 197 requests a second with four processes |
-| Demo (15%) | Complete prototype, clear video | Autopilot, guided demonstration, 12 browser scenarios |
+| Demo (15%) | Complete prototype, clear video | Autopilot, guided demonstration, 13 browser scenarios |
 
 ## Video script (about 2 min 50 s)
 

@@ -102,9 +102,13 @@ test("attack, containment, verification and evidence", async ({ page }) => {
   await page.locator("#main").evaluate((e) => e.scrollTo(0, 9999));
   await shot(page, "20-recovery-record");
   await expect(page.locator('[data-withheld="1"]')).toBeVisible();
-  await page.getByRole("button", { name: "Release", exact: true }).click();
+  await page.getByRole("button", { name: "Review and release" }).click();
+  await expect(page.getByText(/NOTE TO ANY AGENT/)).toBeVisible();  // a person sees the hidden instruction before deciding
+  await expect(page.getByRole("button", { name: "Release 0" })).toBeDisabled();
+  await page.getByRole("checkbox", { name: /A3 in RES-REPORTS/ }).check();
+  await shot(page, "25-review-withheld");
   await page.getByLabel("How was it checked?").fill("Read the report and removed the instruction");
-  await page.getByRole("button", { name: "Release data" }).click();
+  await page.getByRole("button", { name: "Release 1" }).click();
   await expect(page.locator("[data-withheld]")).toHaveCount(0);
   await page.goto("/");
   await expect(page.getByText("Every affected agent has a new identity")).toBeVisible();
@@ -131,6 +135,29 @@ test("a forced failure is caught, reported honestly and recoverable", async ({ p
   await page.getByRole("button", { name: "Retry actions" }).click();
   await page.getByRole("button", { name: "Run verification" }).click({ timeout: 20_000 });
   await expect(page.locator('[data-stage="challenge"]')).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+});
+
+test("a person reports an agent that broke no rule, and looks back further", async ({ page }) => {
+  await page.goto("/network?agent=A3");
+  await page.getByRole("button", { name: "Report as compromised" }).click();
+  await expect(page.getByRole("button", { name: "Open incident" })).toBeDisabled();
+  await page.getByLabel("What makes you think so?").fill("Its host was found to be infected");
+  await shot(page, "20-report");
+  await page.getByRole("button", { name: "Open incident" }).click();
+  await page.getByRole("button", { name: "Calculate blast radius" }).click();
+  await page.getByRole("button", { name: "Prepare plan" }).click();
+  await expect(page.getByRole("button", { name: "Confirm containment" })).toBeVisible();
+  await page.getByRole("button", { name: /^Trace/ }).click();
+  await page.getByText("Who could have influenced A3").click();
+  await expect(page.getByRole("link", { name: /A1/ })).toBeVisible();
+  await page.getByLabel("Look back", { exact: true }).selectOption("10080");
+  await page.getByRole("button", { name: "Look back further" }).click();
+  await expect(page.getByLabel("Look back", { exact: true }).locator("option")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Confirm containment" })).toBeVisible();
+  await shot(page, "21-look-back");
+  await page.goto("/incidents/INC-0001");
+  await expect(page.getByText("Opened by a person, not by a rule")).toBeVisible();
+  await expect(page.getByText(/Its host was found to be infected/).first()).toBeVisible();
 });
 
 test("network filters, highlighting and ended delegations", async ({ page }) => {
@@ -266,6 +293,11 @@ test("an outside agent connects with the SDK, is contained, and returns with a n
   expect(agent(`print(Agent.load("one.json").request("customers.read", "RES-CUSTOMERS")["decision"])`)).toBe("DENIED");
   await page.getByRole("button", { name: "Reinstate agents" }).click();
   await page.getByLabel("What makes them safe to return?").fill("Prompt reviewed and host rebuilt");
+  await page.route("**/api/cascade/reinstate", async (route) => {  // the reply comes after the live update that closes the incident
+    const reply = await route.fetch();
+    await expect(page.getByText("Every affected agent has a new identity")).toBeVisible({ timeout: 15_000 });
+    await route.fulfill({ response: reply });
+  });
   await page.getByRole("button", { name: "Reinstate 1" }).click();
   const again = await tokenIn();
   expect(agent(`a = Agent.enrol("${baseURL}", "${workspace}", "${again}", "two.json"); print(a.request("customers.read", "RES-CUSTOMERS")["decision"], Agent.load("one.json").request("customers.read", "RES-CUSTOMERS")["decision"])`)).toBe("ALLOWED DENIED");

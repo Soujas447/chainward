@@ -1,6 +1,6 @@
 """Produce the figures quoted in docs/NUMBERS.md, with the raw data behind each one.
 
-    python tools/evidence.py containment spread faults detection tamper exposure load      # any of these, or none for all
+    python tools/evidence.py containment spread race faults detection tamper exposure load      # any of these, or none for all
 
 Every experiment uses throwaway workspaces, a fixed seed and the production code. Raw rows go to docs/evidence/.
 The agent networks and workloads are synthetic: the figures describe this code on these inputs, not a real company.
@@ -296,6 +296,56 @@ def spread_of_data(networks=40):
                     "with_chainward": result("chainward"), "with_delegations_only": result("delegations_only")}, rows)
 
 
+def _race_one(seed: int) -> dict:
+    """The other agents keep working while containment runs: eight random steps after each action."""
+    store, rng = workspace(f"Race{seed}"), random.Random(13000 + seed)
+    with open_session(store) as db:
+        root = grow(db, rng)
+        before = {root}
+        _live(db, rng, before, 30)
+        attack(db, root)
+    start, row = frozen(store), {"seed": seed, "root": root}
+    for name in ("chainward", "without_extending_the_plan"):
+        thaw(store, start)
+        kept, carrying, again = (cascade._run_action, cascade._extend), set(before), random.Random(17000 + seed)
+
+        def busy(db, *args, **kw):
+            kept[0](db, *args, **kw)
+            _live(db, again, carrying, 8)
+        cascade._run_action = busy
+        if name != "chainward":
+            cascade._extend = lambda db, incident: 0
+        try:
+            with open_session(store) as db:
+                iid, runs = db.scalars(select(Incident)).one().id, 0
+                planned = {e["agent_id"] for e in db.get(Incident, iid).analysis["entities"]}
+                while (state := db.get(Incident, iid).state) != "verified" and runs < 10:
+                    if state == "executed":
+                        verification.verify(db, iid, "evidence")
+                    else:
+                        cascade.execute(db, iid, iid, "evidence")
+                        runs += 1
+                    db.rollback()
+                working = sorted(a for a in carrying if db.get(Agent, a).status == "active")
+                spread_on = _live(db, again, set(working), 60)
+                row[name] = {"state": state, "containment_runs": runs, "reached_during_containment": sorted(carrying - planned - before),
+                             "carriers_still_working": working, "reached_afterwards": spread_on}
+        finally:
+            cascade._run_action, cascade._extend = kept
+    drop_store(store)
+    return row
+
+
+def race(networks=40):
+    """Agents that read poisoned data while containment is running."""
+    rows = spread(_race_one, range(networks))
+    result = lambda k: {"certified": sum(r[k]["state"] == "verified" for r in rows), "reached_during_containment": sum(len(r[k]["reached_during_containment"]) for r in rows),  # noqa: E731
+                        "certified_with_a_carrier_still_working": sum(r[k]["state"] == "verified" and bool(r[k]["carriers_still_working"]) for r in rows),
+                        "carriers_still_working": sum(len(r[k]["carriers_still_working"]) for r in rows), "agents_reached_afterwards": sum(len(r[k]["reached_afterwards"]) for r in rows),
+                        "most_containment_runs": max(r[k]["containment_runs"] for r in rows)}
+    save("race", {"networks": len(rows), "with_chainward": result("chainward"), "without_extending_the_plan": result("without_extending_the_plan")}, rows)
+
+
 # ------------------------------------------------------------------ 3. containment steps that silently do nothing
 
 def frozen(store: str) -> bytes:
@@ -548,9 +598,13 @@ def exposure(graphs=2000):
 
 # ------------------------------------------------------------------ 6. load
 
+LOAD_DATABASE = os.getenv("CHAINWARD_LOAD_DATABASE_URL", "")
+
+
 def load(seconds=6):
+    """Set CHAINWARD_LOAD_DATABASE_URL to measure PostgreSQL instead. Use an empty, disposable database."""
     rows = _load(1, seconds) + _load(4, seconds)
-    save("load", {"database": "SQLite", "processors": os.cpu_count(), "results": rows}, rows)
+    save("load-postgres" if LOAD_DATABASE else "load", {"database": "PostgreSQL on the same machine" if LOAD_DATABASE else "SQLite", "processors": os.cpu_count(), "results": rows}, rows)
 
 
 def _load(processes: int, seconds: int) -> list:
@@ -562,7 +616,7 @@ def _load(processes: int, seconds: int) -> list:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    env = {**os.environ, "CHAINWARD_VAR_DIR": tempfile.mkdtemp(prefix="chainward-load-"), "CHAINWARD_PORT": str(port), "CHAINWARD_WORKERS": str(processes)}
+    env = {**os.environ, "CHAINWARD_VAR_DIR": tempfile.mkdtemp(prefix="chainward-load-"), "CHAINWARD_DATABASE_URL": LOAD_DATABASE, "CHAINWARD_PORT": str(port), "CHAINWARD_WORKERS": str(processes)}
     server = subprocess.Popen([sys.executable, "-m", "chainward"], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     url, keys, rows = f"http://127.0.0.1:{port}", Path(tempfile.mkdtemp(prefix="chainward-keys-")), []
 
@@ -624,7 +678,7 @@ def stop_tree(server: subprocess.Popen):
     server.wait(20)
 
 
-EXPERIMENTS = {f.__name__: f for f in (containment, faults, detection, tamper, exposure, load)} | {"spread": spread_of_data}
+EXPERIMENTS = {f.__name__: f for f in (containment, race, faults, detection, tamper, exposure, load)} | {"spread": spread_of_data}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(EXPERIMENTS)

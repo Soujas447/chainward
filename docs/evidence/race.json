@@ -1,0 +1,833 @@
+{
+ "experiment": "race",
+ "measured_at": "2026-12-30T17:06:07+00:00",
+ "python": "3.12.10",
+ "system": "Windows",
+ "summary": {
+  "networks": 40,
+  "with_chainward": {
+   "certified": 40,
+   "reached_during_containment": 23,
+   "certified_with_a_carrier_still_working": 0,
+   "carriers_still_working": 0,
+   "agents_reached_afterwards": 0,
+   "most_containment_runs": 3
+  },
+  "without_extending_the_plan": {
+   "certified": 40,
+   "reached_during_containment": 23,
+   "certified_with_a_carrier_still_working": 5,
+   "carriers_still_working": 23,
+   "agents_reached_afterwards": 1,
+   "most_containment_runs": 2
+  }
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "root": "A3",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 1,
+   "root": "A3",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 2,
+   "root": "B10",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 3,
+   "root": "B3",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 4,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [
+     "A1",
+     "A2",
+     "B7"
+    ],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [
+     "A1",
+     "A2",
+     "B7"
+    ],
+    "carriers_still_working": [
+     "A1",
+     "A2",
+     "B7"
+    ],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 5,
+   "root": "B8",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 6,
+   "root": "A3",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 7,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 8,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [
+     "B0",
+     "B13"
+    ],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [
+     "B0",
+     "B13"
+    ],
+    "carriers_still_working": [
+     "B0",
+     "B13"
+    ],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 9,
+   "root": "B2",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 10,
+   "root": "B12",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 11,
+   "root": "B0",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 12,
+   "root": "B11",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 13,
+   "root": "B1",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 14,
+   "root": "B3",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 15,
+   "root": "B8",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 16,
+   "root": "B15",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 17,
+   "root": "B15",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 18,
+   "root": "B8",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [
+     "B0",
+     "B6"
+    ],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [
+     "B0",
+     "B6"
+    ],
+    "carriers_still_working": [
+     "B0",
+     "B6"
+    ],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 19,
+   "root": "B4",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 20,
+   "root": "B2",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 21,
+   "root": "B13",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 22,
+   "root": "B5",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 23,
+   "root": "B5",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 24,
+   "root": "B6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 25,
+   "root": "B9",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [
+     "B11",
+     "B8"
+    ],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [
+     "B11",
+     "B8"
+    ],
+    "carriers_still_working": [
+     "B11",
+     "B8"
+    ],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 26,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 27,
+   "root": "B4",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 28,
+   "root": "B8",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 29,
+   "root": "B7",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [
+     "A1",
+     "A2",
+     "A4",
+     "A6",
+     "A7",
+     "B0",
+     "B1",
+     "B10",
+     "B11",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B8"
+    ],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [
+     "A1",
+     "A2",
+     "A4",
+     "A6",
+     "A7",
+     "B0",
+     "B1",
+     "B10",
+     "B11",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B8"
+    ],
+    "carriers_still_working": [
+     "A1",
+     "A2",
+     "A4",
+     "A6",
+     "A7",
+     "B0",
+     "B1",
+     "B10",
+     "B11",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B8"
+    ],
+    "reached_afterwards": [
+     "B2"
+    ]
+   }
+  },
+  {
+   "seed": 30,
+   "root": "B12",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 31,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 32,
+   "root": "B5",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 33,
+   "root": "B1",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 34,
+   "root": "B1",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 35,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 36,
+   "root": "A6",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 37,
+   "root": "B1",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 38,
+   "root": "B8",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 1,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  },
+  {
+   "seed": 39,
+   "root": "B4",
+   "chainward": {
+    "state": "verified",
+    "containment_runs": 3,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   },
+   "without_extending_the_plan": {
+    "state": "verified",
+    "containment_runs": 2,
+    "reached_during_containment": [],
+    "carriers_still_working": [],
+    "reached_afterwards": []
+   }
+  }
+ ]
+}

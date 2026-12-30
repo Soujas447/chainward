@@ -15,12 +15,18 @@ from .deps import Db, Signed
 router = APIRouter(prefix="/api", tags=["registry"])
 
 
+CLOCK_TOLERANCE = 2.0
+
+
 @router.get("/health", response_model=s.Health)
 def health():
     try:
         with open_session(CONTROL) as db:
-            db.execute(text("SELECT 1"))
-        database = "ok"
+            sent = now()
+            theirs = db.scalar(text("SELECT now()")) if db.get_bind().dialect.name == "postgresql" else (db.execute(text("SELECT 1")), sent)[1]
+        # Tracing orders events by time. Several servers share one database, so each compares its clock with that one.
+        drift = max((sent - theirs).total_seconds(), (theirs - now()).total_seconds(), 0.0)
+        database = "ok" if drift <= CLOCK_TOLERANCE else f"clock differs by {drift:.0f} s"
     except Exception:  # noqa: BLE001 - health must answer even when the database does not
         database = "unavailable"
     probe = {"probe": now().isoformat()}

@@ -2,11 +2,11 @@
 
 Each figure we quote is listed here with the command that produces it, its raw data and what it does **not** show. If a number is not on this page, do not trust it.
 
-All measurements: 30 December 2026, one Windows 11 laptop (Intel i5-12450HX, 12 threads, 16 GB), Python 3.12, SQLite. Agents, networks and workloads are synthetic. No outside party has checked these results; the commands below let anyone do so.
+All measurements: 30 December 2026, one Windows 11 laptop (Intel i5-12450HX, 12 threads, 16 GB), Python 3.12, SQLite unless stated. Agents, networks and workloads are synthetic. No outside party has checked these results; the commands below let anyone do so.
 
 ```
 cd backend
-python tools/evidence.py        # everything below except speed and the AI model; needs requirements-dev.txt; about 10 minutes
+python tools/evidence.py        # everything below except speed and the AI model; needs requirements-dev.txt; about 15 minutes
 python tools/benchmark.py       # speed
 python tools/evaluate_model.py 15   # needs a connected model
 ```
@@ -42,8 +42,23 @@ The most important test, because the answer does not come from our own algorithm
 
 - Unaffected agents kept all 1,855 of their actions.
 - **The cost:** 172 of 842 agents (20%) were suspended only because they were *exposed*. No data is shared in this test; when it is, more are.
-- **Undoing it:** reinstating every affected agent took a median of 0.7 seconds of computing, once a person decided. The exposed agents could then make 248 of their 371 earlier requests. The rest depended on delegations that had run out or that the gateway did not approve again.
+- **Undoing it:** reinstating every affected agent took a median of 0.3 seconds of computing (0.7 in the run before, on the same laptop), once a person decided. The exposed agents could then make 248 of their 371 earlier requests. The rest depended on delegations that had run out or that the gateway did not approve again.
 - **Does not show:** that an attacker would use those 393 actions. "Disable only the caught agent" is our own baseline inside this system, not a competing product.
+
+## What if an agent reads the poison while containment is running?
+
+40 random networks. After every containment action, the other agents take eight random steps. Then we compare with the same product without the last search. [Raw data](evidence/race.json)
+
+| | Without the last search | CHAINWARD |
+|---|---|---|
+| Agents the marker reached during containment | 23 | 23 |
+| Networks certified while such an agent kept working | **5 of 40** | **0 of 40** (0% to 9%) |
+| Those agents still working afterwards | 23 | 0 |
+| Containment runs needed, at most | 2 | 3 |
+
+- **The middle column is our own product as first published**, earlier the same day.
+- **This experiment found a second fault.** Verification read up to 500 restricted records as a healthy agent and counted them against it, so repeating the tests could fail a sound containment. Both are fixed.
+- **Does not show:** how busy real agents are. We chose eight steps.
 
 ## Does verification notice a step that did nothing?
 
@@ -114,6 +129,8 @@ What remains:
 
 ## How does a real AI model behave?
 
+The code changed again after these trials (late readers, manual reports, repeated verification). The free key had no calls left to repeat them, so "final code" below means the version first published.
+
 Trials with Gemini 3.5 Flash-Lite on three versions of the code: [at first](evidence/model-before-fix.json), [after adding the hold](evidence/model-with-hold.json) and making the red team cover every approach, and [the final code](evidence/model.json), which also traces data. Every trial is in the raw data.
 
 **The final run is incomplete.** We started 15 trials. 7 finished; then the free model key reached its limit, one trial stopped halfway and 7 could not start. The last column covers the 7 that finished.
@@ -140,7 +157,7 @@ Trials with Gemini 3.5 Flash-Lite on three versions of the code: [at first](evid
 
 ## How fast is it?
 
-Raw data: [latency](evidence/latency.json), [load](evidence/load.json).
+Raw data: [latency](evidence/latency.json), [load](evidence/load.json), [load on PostgreSQL](evidence/load-postgres.json).
 
 | Operation | Median | p95 | Samples |
 |---|---|---|---|
@@ -160,13 +177,15 @@ Raw data: [latency](evidence/latency.json), [load](evidence/load.json).
 - **Expect different speeds.** The same tests gave about a quarter to a third less on this laptop earlier the same day (150 a second instead of 197). We made nothing faster in between.
 - No request failed. **More processes help across workspaces, not within one**, because each workspace has one audit chain. A few requests waited for seconds.
 - All 8 audit chains were still valid afterwards.
-- **Does not show:** PostgreSQL under load, long runs, tracing with many data reads, or separate client machines. The sender ran on the same laptop and used part of its processor.
+- **PostgreSQL 16 on the same laptop**, 4 server processes: 175 a second with 8 senders in 8 workspaces (median 45 ms, slowest 0.1 s), 141 with 32 senders (median 197 ms, **slowest 1.3 s**), 55 in one workspace, and 29 with one sender (median 35 ms). Slower than SQLite for a single sender, but without waits of several seconds. No request failed. Another program was using the laptop at times, so treat the difference as rough.
+- The latency figures were taken before the latest changes, which did not touch the decision path.
+- **Does not show:** long runs, tracing with many data reads, or separate client machines. The sender ran on the same laptop and used part of its processor.
 
 ## Counts in the code
 
 | Claim | Check it with |
 |---|---|
-| 174 backend tests pass on SQLite, and 173 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
-| 8 frontend unit tests, 12 browser scenarios | `npm test`, `npm run e2e:parallel` |
+| 187 backend tests pass on SQLite, and 186 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
+| 8 frontend unit tests, 13 browser scenarios | `npm test`, `npm run e2e:parallel` |
 | 21 verification tests and 21 containment actions in the demonstration | Run the scripted attack; larger networks have more |
 | 100 attacks on the project | [CRITIQUE.md](CRITIQUE.md). **Imagined by an AI assistant**, not feedback from people |

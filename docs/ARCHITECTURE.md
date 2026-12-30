@@ -63,11 +63,15 @@ Passwords use scrypt. Sessions are random tokens stored as hashes and sent in an
 
 ## Blast radius
 
-Influence can cross a delegation only while it is live *and* after it has reached the parent. CHAINWARD runs an earliest-arrival search from the root, so a path whose second hop ended before the first began is not counted. The window opens ten minutes before the first rule match, because influence may precede detection.
+Influence can cross a delegation only while it is live *and* after it has reached the parent. CHAINWARD runs an earliest-arrival search from the root, so a path whose second hop ended before the first began is not counted. The window opens ten minutes before the first rule match, because influence may precede detection. A person can widen it to 30 days, but never narrow it, since that could drop an agent already found.
 
 **Data carries influence too.** The gateway stamps every row with the agent that wrote it and the time. When another agent reads it, the audit event names the writers. The search treats that read as a one-time link: it counts only if the row was written after the writer could have been influenced, and the reader is reached at the moment of reading. Such a link passes on no authority, and there is nothing to revoke, so containment does two things instead: it suspends the reader and withholds the rows.
 
 Withholding is the first containment step, so that nobody new reads the rows while the rest runs. It covers whatever the affected agents wrote up to that moment, and verification checks that nothing written since is readable. The rows stay withheld after the agents return, until an administrator releases them with a reason.
+
+**Whoever reads the data while containment runs is caught as well.** When the last action finishes, the search runs again. Agents reached since the approval are added to the plan, and the incident stays incomplete until a person confirms the additions. Autopilot's approval already covers them.
+
+**Where it began.** The analysis also names the agents that passed work or data to the flagged one inside the window. They are listed for a person to judge, not contained. A person can open an incident for any agent, without a rule.
 
 **An attacker cannot outrun the plan.** A plan is refused if the network changed after it was made. Agents under an open incident therefore cannot delegate or renew a credential, or they could keep every plan out of date.
 
@@ -168,7 +172,7 @@ The graph figures use synthetic random graphs without data reads, and cover the 
 | 8 senders, 8 workspaces | 50 a second, median 146 ms | **197 a second**, median 35 ms |
 | 32 senders, 8 workspaces | 47 a second, median 647 ms | 174 a second, median 99 ms, slowest 4.7 s |
 
-**Processes add throughput across workspaces, not within one.** Each workspace has a single audit chain, so its writes queue, and with SQLite an unlucky request can wait for seconds. `CHAINWARD_WORKERS` sets the number of processes; Docker uses 2. PostgreSQL has not been measured under load.
+**Processes add throughput across workspaces, not within one.** Each workspace has a single audit chain, so its writes queue, and with SQLite an unlucky request can wait for seconds. `CHAINWARD_WORKERS` sets the number of processes; Docker uses 2. PostgreSQL gave up some speed but had no such waits: 175 a second across 8 workspaces, slowest request 1.3 s ([figures](NUMBERS.md#how-fast-is-it)).
 
 ## Measured model behaviour
 
@@ -201,9 +205,10 @@ This field moved fast in 2026, and most of the parts of CHAINWARD exist elsewher
 
 - Detection uses fixed rules about denied requests. Bulk reading is limited and detected, but an attacker who behaves exactly like the agent cannot be told apart from it, and agents that make many mistakes can still cause false incidents. Both are [measured](NUMBERS.md#does-detection-work).
 - Containment suspends every exposed agent as a precaution, including ones that were never influenced. Following data makes this set larger. An attacker who can write where many agents read can get many of them suspended.
-- Tracing goes outward from the flagged agent. It does not look for whoever influenced that agent first, and it starts ten minutes before the first rule match.
-- An incident opens only through the detection rules. A person cannot open one by hand.
-- Withheld rows are released all together, not one by one.
+- Tracing backward goes one step only, and nobody is contained because of it. A person has to report the earlier agent.
+- The first window is ten minutes. Influence older than that is missed until a person looks back further.
+- The screen shows the first 200 withheld rows for review.
+- Servers sharing one database must agree on the time. The health check turns *degraded* when a server is more than 2 seconds away from the database, but the server keeps working.
 - The MCP adapter puts this gateway's resources behind MCP. It does not govern other MCP servers a client uses, and has not been tried with a commercial client.
 - The AI roles have been run against two real models: Gemini 3.5 Flash-Lite, measured in [NUMBERS.md](NUMBERS.md), and Qwen2.5-0.5B-Instruct, which is too small to use them well. Automated tests use a stand-in model.
 - The free Gemini key we used ran out after 37 full trials in one day. When it runs out, the AI roles stop and say so; containment, the fixed tests and the report do not need them.

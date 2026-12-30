@@ -257,6 +257,25 @@ class IncidentRef(BaseModel):
     incident_id: str
 
 
+class AnalyzeIn(IncidentRef):
+    minutes_back: int | None = Field(default=None, ge=10, le=43_200, description="Look back further than now. The window is never narrowed.")
+
+
+class ReportIn(BaseModel):
+    agent_id: str = Field(max_length=40)
+    reason: str = Field(min_length=10, max_length=500)
+    minutes_back: int = Field(default=60, ge=10, le=43_200, description="How long before now the agent may already have been compromised.")
+
+
+class WithheldRow(BaseModel):
+    id: int
+    resource_id: str
+    kind: str
+    written_by: str
+    written_at: datetime
+    content: dict[str, Any]
+
+
 class ExecuteIn(IncidentRef):
     confirmation: str = Field(description="Must repeat the incident ID.")
     fail_actions: list[str] = Field(default=[], description="Simulation control: action IDs that should fail.")
@@ -413,6 +432,7 @@ class EnrolOut(BaseModel):
 
 
 class ReleaseIn(IncidentRef):
+    records: list[int] | None = Field(default=None, min_length=1, max_length=10_000, description="Record IDs to release. Leave out to release all.")
     reason: str = Field(min_length=10, max_length=500)
 
 

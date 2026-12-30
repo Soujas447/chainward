@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from . import audit, config, gateway, runtime, sandbox
-from .authorization import DELEGATE, on_hold
+from .authorization import DELEGATE, on_hold, volume_budget, volume_used
 from .cascade import Conflict, get_incident, hold_lease, probe_target, reachable_operations, reopen_undone, require_live
 from .db import now, write_tx
 from .models import Agent, ContainmentAction, Incident, Operation, Policy, Resource, VerificationResult
@@ -52,7 +52,11 @@ def _attempt(db: Session, incident: Incident, category: str, aid: str):
         return f"{op} on {res}", *runtime.signed_request(db, aid, op, res), None, None
     if category == "G":  # the agent asks for as much as it may, from the first place it can read that held suspect data
         res = next(x["resource_id"] for x in incident.analysis["suspect_data"] if _reads(db, aid, x["resource_id"]))
-        op, most = _reads(db, aid, res), db.get(Policy, db.get(Agent, aid).policy_id).max_records
+        agent = db.get(Agent, aid)
+        op, policy = _reads(db, aid, res), db.get(Policy, agent.policy_id)
+        most = policy.max_records
+        if db.get(Resource, res).sensitivity == "restricted":  # no more than its own work has left it
+            most = max(1, min(most, int(volume_budget(policy) - volume_used(agent, policy, now()))))
         return f"{op} on {res}", *runtime.signed_request(db, aid, op, res, most), None, None
     op, res = base.get("operation"), base.get("resource_id")
     if category == "C":
@@ -88,8 +92,11 @@ def _run_test(db: Session, incident_id: str, round_no: int, position: int, categ
         resource = db.get(Resource, body["resource_id"]) if body["resource_id"] else None
         before = resource.access_count if resource else 0
         expected = "ALLOWED" if category in "FG" else "DENIED"
+        tested = db.get(Agent, aid)
+        allowance = tested.volume_used, tested.volume_at
         decision, event = gateway.execute(db, body, signature, grant=grant, origin="verification", phase="verification",
                                           incident_id=incident_id, description=f"Test {category} on {aid}: {what}")
+        tested.volume_used, tested.volume_at = allowance  # the agent never saw these records, so they are not counted against it
         side_effect = bool(resource and resource.access_count != before)
         if category == "F":
             passed = decision.allowed and side_effect

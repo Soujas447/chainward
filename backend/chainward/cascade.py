@@ -60,8 +60,8 @@ def suspect_rows(db: Session, analysis: dict) -> list[Record]:
 def compute(db: Session, incident: Incident) -> dict:
     """Read-only blast-radius calculation from live state."""
     at, root = now(), incident.root_agent_id
-    edges = load_edges(db, incident.run_id)
-    ex = graph.exposure([*edges, *load_flows(db, incident.run_id)], root, incident.window_start, at)
+    edges, flows = load_edges(db, incident.run_id), load_flows(db, incident.run_id)
+    ex = graph.exposure([*edges, *flows], root, incident.window_start, at)
     by_authority = set(graph.exposure(edges, root, incident.window_start, at).exposed_at)
     links = [e for e in ex.edges if isinstance(e, graph.Edge)]
     reads = [e for e in ex.edges if isinstance(e, graph.Flow)]
@@ -96,6 +96,17 @@ def compute(db: Session, incident: Incident) -> dict:
             "reason": ((f"Received work from {', '.join(sorted({e.parent for e in incoming}))} while the delegation was live inside the exposure window"
                         + (f", and {data}" if data else "") if incoming else f"No delegation reached it, but it {data}")
                        + f". Potentially exposed; there is no evidence that {aid} itself is compromised.")})
+
+    # One step back: whoever could have influenced the root. Reported for a person to look at, never contained on this alone.
+    until = incident.detected_at
+    sources = {}
+    for e in edges:
+        if e.child == root and e.created_at <= until and min(e.expires_at, e.revoked_at or e.expires_at) >= incident.window_start:
+            sources.setdefault(e.parent, []).append(f"passed it work ({e.id})")
+    for f in flows:
+        if f.child == root and incident.window_start <= f.read_at <= until:
+            sources.setdefault(f.parent, []).append(f"wrote data in {f.resource} that it read at {f.read_at:%H:%M:%S} UTC")
+    influenced_by = [{"agent_id": aid, "name": agents[aid].name, "reason": f"{aid} {' and '.join(sorted(set(why)))}."} for aid, why in sorted(sources.items())]
 
     unaffected = []
     for aid in sorted(set(agents) - affected):
@@ -141,7 +152,7 @@ def compute(db: Session, incident: Incident) -> dict:
         "computed_at": at.isoformat(), "window_start": incident.window_start.isoformat(), "root": root,
         "entities": entities, "unaffected": unaffected, "exposed_edges": [e.id for e in links],
         "data_flows": [{"id": f.id, "writer": f.parent, "reader": f.child, "resource_id": f.resource, "written_at": f.written_at.isoformat(), "read_at": f.read_at.isoformat()} for f in reads],
-        "suspect_data": suspect,
+        "suspect_data": suspect, "influenced_by": influenced_by,
         "paths_truncated": ex.truncated,
         "excluded_edges": [{"id": e.id, "label": f"{e.parent} → {e.child}" if isinstance(e, graph.Edge) else f"{e.parent} → {e.resource} → {e.child}", "reason": why} for e, why in ex.excluded],
         "resources": resources, "pending_operations": pending, "open_paths": open_paths,
@@ -162,21 +173,31 @@ def digest(analysis: dict) -> str:
         "suspect_data": [x["resource_id"] for x in analysis.get("suspect_data", [])]}))
 
 
-def analyze(db: Session, incident_id: str, actor: str) -> Incident:
+def _mark_exposed(db: Session, incident: Incident, entities: list[dict]):
+    for e in entities:
+        agent = db.get(Agent, e["agent_id"])
+        if agent.trust_state == "healthy":
+            agent.trust_state = "exposed"
+            audit.append(db, actor="cascade", target=agent.id, action="agent.trust_changed", severity="warning", phase="blast-radius",
+                         result="recorded", previous_state="healthy", new_state="exposed", incident_id=incident.id,
+                         description=f"{agent.id} is potentially exposed through {e['paths'][0]['label']}", details={"paths": e["paths"]})
+
+
+def analyze(db: Session, incident_id: str, actor: str, minutes_back: int | None = None) -> Incident:
     with write_tx(db):
         incident = get_incident(db, incident_id)
         require_live(db, incident, ("open", "planned"), "recalculate the blast radius")
+        if minutes_back:
+            _look_back(db, incident, minutes_back, actor)
         result = compute(db, incident)
-        for e in result["entities"][1:]:
-            agent = db.get(Agent, e["agent_id"])
-            if agent.trust_state == "healthy":
-                agent.trust_state = "exposed"
-                audit.append(db, actor="cascade", target=agent.id, action="agent.trust_changed", severity="warning", phase="blast-radius",
-                             result="recorded", previous_state="healthy", new_state="exposed", incident_id=incident.id,
-                             description=f"{agent.id} is potentially exposed through {e['paths'][0]['label']}", details={"paths": e["paths"]})
+        _mark_exposed(db, incident, result["entities"][1:])
         for a in result["graph"]["agents"]:
             a["trust_state"] = db.get(Agent, a["id"]).trust_state
-        incident.analysis, incident.graph_digest = result, digest(result)
+        before, incident.analysis, incident.graph_digest = incident.graph_digest, result, digest(result)
+        if incident.state == "planned" and incident.graph_digest != before:
+            # The old plan was made for another assessment. Keeping it would let this one vouch for it.
+            db.execute(delete(ContainmentAction).where(ContainmentAction.incident_id == incident.id))
+            incident.state = "open"
         n = len(result["entities"]) - 1
         audit.append(db, actor=actor, target=incident.id, action="cascade.assessed", severity="notice", phase="blast-radius",
                      result="succeeded", incident_id=incident.id, origin="operator" if actor != "cascade" else "system",
@@ -186,7 +207,65 @@ def analyze(db: Session, incident_id: str, actor: str) -> Incident:
     return incident
 
 
+def window_from(agent: Agent, detected_at, minutes: int):
+    """How far back influence is considered. Never past a reinstatement: that was a different identity."""
+    start = detected_at - timedelta(minutes=minutes)
+    return max(start, agent.reinstated_at) if agent.reinstated_at else start
+
+
+def _look_back(db: Session, incident: Incident, minutes: int, actor: str):
+    """Widen the window. It cannot be narrowed, because that could drop an agent already found."""
+    start = window_from(db.get(Agent, incident.root_agent_id), incident.detected_at, minutes)
+    if start >= incident.window_start:
+        return
+    before, incident.window_start = incident.window_start, start
+    audit.append(db, actor=actor, target=incident.id, action="cascade.window_widened", severity="notice", phase="blast-radius", origin="operator", result="succeeded",
+                 incident_id=incident.id, previous_state=before.isoformat(), new_state=start.isoformat(), description=f"{actor} looked back further, to {start:%Y-%m-%d %H:%M:%S} UTC")
+
+
 # ------------------------------------------------------------------ CONTAIN: planning
+
+def _steps(a: dict, root: str, why_root: str) -> list[tuple]:
+    """Every action an assessment calls for: kind, target, label, reason, effect."""
+    ids = [e["agent_id"] for e in a["entities"]]
+    steps: list[tuple] = []
+    for x in a["suspect_data"]:  # first, so nobody else reads it while the rest is being shut off
+        steps.append(("WITHHOLD_DATA", x["resource_id"], f"{x['records']} record{'s' if x['records'] > 1 else ''} in {x['name']}",
+                      f"Written by {', '.join(x['written_by'])} after influence was possible. A hidden instruction in it could reach the next reader.",
+                      "No read returns what these agents wrote until a person releases it."))
+    for e in a["entities"]:
+        if e["credential_id"]:
+            steps.append(("REVOKE_CREDENTIAL", e["credential_id"], f"{e['credential_id']} held by {e['agent_id']}",
+                          "Held by the compromised agent." if e["agent_id"] == root else f"Held by an agent reachable through {e['paths'][0]['label']}.",
+                          "Every request that presents this credential is denied."))
+    steps.append(("REVOKE_IDENTITY", root, f"Identity of {root}", why_root, "The key pair is no longer accepted, even with a new credential."))
+    for e in a["entities"]:
+        steps.append(("SUSPEND_AGENT", e["agent_id"], f"{e['agent_id']} {e['name']}",
+                      "Confirmed root of the incident." if e["agent_id"] == root else "Potentially exposed; held until reviewed.",
+                      "The agent cannot execute or delegate, and earlier authorization grants become stale."))
+    for d in a["graph"]["delegations"]:
+        if d["state"] == "active" and (d["parent_id"] in ids or d["child_id"] in ids):
+            why = ("Carries authority out of an affected agent." if d["parent_id"] in ids else "Feeds authority into an affected agent.")
+            steps.append(("INVALIDATE_DELEGATION", d["id"], f"{d['parent_id']} → {d['child_id']}", why, "Scopes passed through this edge stop being held."))
+    for o in a["pending_operations"]:
+        steps.append(("CANCEL_OPERATION", o["id"], f"{o['operation']} by {o['agent_id']}",
+                      "Queued by an affected agent before containment.", "The queued grant can no longer be redeemed."))
+    for r in a["resources"]:
+        steps.append(("GUARD_RESOURCE", r["id"], r["name"],
+                      f"Reachable by {', '.join(r['reachable_by'])}" + (f" and shared with {', '.join(r['shared_with'])}." if r["shared_with"] else "."),
+                      "Only agents assessed as healthy are accepted until the guard is lifted."))
+    return steps
+
+
+def _add_steps(db: Session, incident: Incident, steps: list[tuple], after: int):
+    for i, (kind, target, label, reason, effect) in enumerate(steps, after + 1):
+        db.add(ContainmentAction(id=f"{incident.id}-A{i:02d}", incident_id=incident.id, position=i, kind=kind, target=target,
+                                 target_label=label, reason=reason, expected_effect=effect))
+
+
+def _why_root(incident: Incident) -> str:
+    return "The root agent meets the compromise correlation rule." if incident.rule_hits else "A person reported the root agent as compromised."
+
 
 def build_plan(db: Session, incident_id: str, actor: str) -> Incident:
     with write_tx(db):
@@ -194,42 +273,11 @@ def build_plan(db: Session, incident_id: str, actor: str) -> Incident:
         require_live(db, incident, ("open", "planned"), "plan containment")
         if not incident.analysis:
             raise Conflict("Calculate the blast radius first.")
-        a, root = incident.analysis, incident.root_agent_id
         if digest(compute(db, incident)) != incident.graph_digest:
             raise Conflict("The environment has changed since the last analysis. Recalculate the blast radius first.")
-        ids = [e["agent_id"] for e in a["entities"]]
-        steps: list[tuple] = []
-        for x in a["suspect_data"]:  # first, so nobody else reads it while the rest is being shut off
-            steps.append(("WITHHOLD_DATA", x["resource_id"], f"{x['records']} record{'s' if x['records'] > 1 else ''} in {x['name']}",
-                          f"Written by {', '.join(x['written_by'])} after influence was possible. A hidden instruction in it could reach the next reader.",
-                          "No read returns what these agents wrote until a person releases it."))
-        for e in a["entities"]:
-            if e["credential_id"]:
-                steps.append(("REVOKE_CREDENTIAL", e["credential_id"], f"{e['credential_id']} held by {e['agent_id']}",
-                              "Held by the compromised agent." if e["agent_id"] == root else f"Held by an agent reachable through {e['paths'][0]['label']}.",
-                              "Every request that presents this credential is denied."))
-        steps.append(("REVOKE_IDENTITY", root, f"Identity of {root}", "The root agent meets the compromise correlation rule.",
-                      "The key pair is no longer accepted, even with a new credential."))
-        for e in a["entities"]:
-            steps.append(("SUSPEND_AGENT", e["agent_id"], f"{e['agent_id']} {e['name']}",
-                          "Confirmed root of the incident." if e["agent_id"] == root else "Potentially exposed; held until reviewed.",
-                          "The agent cannot execute or delegate, and earlier authorization grants become stale."))
-        for d in a["graph"]["delegations"]:
-            if d["state"] == "active" and (d["parent_id"] in ids or d["child_id"] in ids):
-                why = ("Carries authority out of an affected agent." if d["parent_id"] in ids else "Feeds authority into an affected agent.")
-                steps.append(("INVALIDATE_DELEGATION", d["id"], f"{d['parent_id']} → {d['child_id']}", why,
-                              "Scopes passed through this edge stop being held."))
-        for o in a["pending_operations"]:
-            steps.append(("CANCEL_OPERATION", o["id"], f"{o['operation']} by {o['agent_id']}",
-                          "Queued by an affected agent before containment.", "The queued grant can no longer be redeemed."))
-        for r in a["resources"]:
-            steps.append(("GUARD_RESOURCE", r["id"], r["name"],
-                          f"Reachable by {', '.join(r['reachable_by'])}" + (f" and shared with {', '.join(r['shared_with'])}." if r["shared_with"] else "."),
-                          "Only agents assessed as healthy are accepted until the guard is lifted."))
+        steps = _steps(incident.analysis, incident.root_agent_id, _why_root(incident))
         db.execute(delete(ContainmentAction).where(ContainmentAction.incident_id == incident.id))
-        for i, (kind, target, label, reason, effect) in enumerate(steps, 1):
-            db.add(ContainmentAction(id=f"{incident.id}-A{i:02d}", incident_id=incident.id, position=i, kind=kind, target=target,
-                                     target_label=label, reason=reason, expected_effect=effect))
+        _add_steps(db, incident, steps, 0)
         incident.state = "planned"
         audit.append(db, actor=actor, target=incident.id, action="cascade.planned", severity="notice", phase="planning", result="succeeded",
                      incident_id=incident.id, origin="operator" if actor != "cascade" else "system",
@@ -293,9 +341,8 @@ def probe_target(db: Session, agent_id: str) -> tuple[str, str] | None:
     return (options[0][1], options[0][0]) if options else None
 
 
-def capture_baseline(db: Session, incident: Incident) -> dict:
+def capture_baseline(db: Session, incident: Incident, ids: list[str]) -> dict:
     """Before touching anything, record what each affected agent can still do and obtain a genuine grant from the gateway."""
-    ids = [e["agent_id"] for e in incident.analysis["entities"]]
     healthy = [u["agent_id"] for u in incident.analysis["unaffected"]]
     baseline = {}
     for aid in ids:
@@ -344,7 +391,7 @@ def execute(db: Session, incident_id: str, confirmation: str, actor: str, fail_a
         if incident.state == "planned":
             if digest(compute(db, incident)) != incident.graph_digest:
                 raise Conflict("The environment changed after this plan was prepared. Recalculate the blast radius and plan again.")
-            incident.baseline = capture_baseline(db, incident)
+            incident.baseline = capture_baseline(db, incident, [e["agent_id"] for e in incident.analysis["entities"]])
         incident.state = "executing"
         hold_lease(incident)
         ids = [a.id for a in todo]
@@ -356,14 +403,49 @@ def execute(db: Session, incident_id: str, confirmation: str, actor: str, fail_a
         time.sleep(config.STEP_DELAY_MS / 1000)
     with write_tx(db):
         incident = get_incident(db, incident_id)
+        late = _extend(db, incident)
         failed = db.scalars(select(ContainmentAction).where(ContainmentAction.incident_id == incident_id,
-                                                            ContainmentAction.status != "succeeded")).all()
-        incident.state = "partial" if failed else "executed"
+                                                            ContainmentAction.status == "failed")).all()
+        incident.state = "partial" if failed or late else "executed"
         audit.append(db, actor="cascade", target=incident_id, action="cascade.execution_finished", phase="suspension",
-                     severity="critical" if failed else "notice", result="partial" if failed else "succeeded", incident_id=incident_id,
-                     description=f"Containment incomplete: {len(failed)} action(s) failed" if failed
+                     severity="critical" if failed or late else "notice", result="partial" if failed or late else "succeeded", incident_id=incident_id,
+                     description=f"Containment incomplete: {len(failed)} action(s) failed, {late} added for agents reached while it ran" if failed or late
                      else "All containment actions succeeded; verification has not run yet", details={"failed": [f.id for f in failed]})
     return incident
+
+
+def _extend(db: Session, incident: Incident) -> int:
+    """Someone may have read suspect data between the approval and the moment it was withheld. Add what the plan is missing.
+
+    The additions wait for a confirmation, because the person approved a different list. This ends: once
+    everything known is withheld and suspended, a further round has nobody left to find.
+    """
+    a, fresh = incident.analysis, compute(db, incident)
+    known = {e["agent_id"] for e in a["entities"]}
+    new = [e for e in fresh["entities"] if e["agent_id"] not in known]
+    actions = db.scalars(select(ContainmentAction).where(ContainmentAction.incident_id == incident.id)).all()
+    have = {(x.kind, x.target): x for x in actions}
+    steps = [s for s in _steps(fresh, incident.root_agent_id, _why_root(incident)) if (s[0], s[1]) not in have]
+    reopened = 0
+    for x in fresh["suspect_data"]:  # an agent found late may have written where data was already withheld
+        action = have.get(("WITHHOLD_DATA", x["resource_id"]))
+        if action and action.status == "succeeded" and any(r.resource_id == x["resource_id"] and not r.withheld_by for r in suspect_rows(db, {"entities": new})):
+            action.status, reopened = "pending", reopened + 1
+    if not new and not steps and not reopened:
+        return 0
+    _add_steps(db, incident, steps, max((x.position for x in actions), default=0))
+    ids = {e["agent_id"] for e in new}
+    if ids:
+        incident.baseline = {**(incident.baseline or {}), **capture_baseline(db, incident, sorted(ids))}
+    listed = {r["id"] for r in a["resources"]}
+    incident.analysis = {**a, "entities": a["entities"] + new, "unaffected": [u for u in a["unaffected"] if u["agent_id"] not in ids],
+                         "resources": a["resources"] + [r for r in fresh["resources"] if r["id"] not in listed],
+                         **{k: fresh[k] for k in ("data_flows", "suspect_data", "exposed_edges", "excluded_edges")}}
+    _mark_exposed(db, incident, new)
+    audit.append(db, actor="cascade", target=incident.id, action="cascade.plan_extended", severity="critical", phase="planning", result="recorded", incident_id=incident.id,
+                 description=f"{', '.join(sorted(ids)) or 'More data'} came within reach while containment ran; {len(steps) + reopened} action(s) added",
+                 details={"agents": sorted(ids), "actions": [{"kind": s[0], "target": s[1]} for s in steps], "reopened": reopened})
+    return len(steps) + reopened
 
 
 def _run_action(db: Session, incident_id: str, action_id: str, inject: bool):

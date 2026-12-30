@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from . import audit, cascade, config, crew, evidence, llm, verification
 from .cascade import Conflict, get_incident, require_live
 from .db import now, open_session, write_tx
-from .models import CrewRun
+from .models import ContainmentAction, CrewRun
 
 KIND = "autopilot"
 
@@ -114,7 +114,12 @@ def _respond(db: Session, run_id: int, incident_id: str, actor: str) -> tuple[st
         crew.start(db, incident_id, "investigator", KIND)
 
     t = time.perf_counter()
-    if cascade.execute(db, incident_id, incident_id, who).state != "executed":
+    i = cascade.execute(db, incident_id, incident_id, who)
+    for _ in range(3):  # the approval covers the whole response, so it also covers agents reached while containment ran
+        if i.state != "partial" or db.scalars(select(ContainmentAction.id).where(ContainmentAction.incident_id == incident_id, ContainmentAction.status == "failed")).first():
+            break
+        i = cascade.execute(db, incident_id, incident_id, who)
+    if i.state != "executed":
         raise Halt("Some containment actions failed. Review them and retry.")
     _note(db, run_id, "Contain", "Every action succeeded.", t)
 

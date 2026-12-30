@@ -4,7 +4,8 @@ from datetime import timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import audit, config
+from . import audit, cascade, config
+from .db import write_tx
 from .models import Agent, AuditEvent, Incident, Policy, Resource
 
 RULES = {
@@ -90,27 +91,42 @@ def correlate(db: Session, agent: Agent) -> Incident | None:
         return None
     if db.scalars(select(Incident).where(Incident.run_id == run_id, Incident.root_agent_id == agent.id, Incident.state != "recovered")).first():
         return None
-    agent.trust_state = "compromised"
     first = matches[0].timestamp
-    window = first - timedelta(minutes=config.CORRELATION_WINDOW_MINUTES)
     hits = [{"rule": m.details["rule"], "name": m.details["name"], "logic": m.details["logic"], "event_id": m.event_id,
              "trigger_event": m.details["trigger_event"], "timestamp": m.timestamp.isoformat(), "evidence": m.details["evidence"]}
             for m in matches]
-    n = db.scalar(select(func.count()).select_from(Incident)) + 1
     began, ended = f"{first:%H:%M:%S}", f"{matches[-1].timestamp:%H:%M:%S}"
     when = f"at {began}" if began == ended else f"between {began} and {ended}"
     explanation = f"{RULES['R-200']['name']} (R-200): {', '.join(rules)} matched {agent.id} {when} UTC."
-    incident = Incident(
-        id=f"INC-{n:04d}", run_id=run_id, root_agent_id=agent.id, explanation=explanation, rule_hits=hits, state="open",
-        severity="critical" if "R-101" in rules else "high",
-        classification="Compromised agent abusing delegated authority" if "R-102" in rules else "Compromised agent exceeding its authority",
-        detected_at=audit.now(), window_start=max(window, agent.reinstated_at) if agent.reinstated_at else window)
+    return _open(db, agent, actor="detection-engine", origin="system", hits=hits, explanation=explanation, severity="critical" if "R-101" in rules else "high",
+                 classification="Compromised agent abusing delegated authority" if "R-102" in rules else "Compromised agent exceeding its authority",
+                 window_start=cascade.window_from(agent, first, config.CORRELATION_WINDOW_MINUTES), description=f"{agent.id} meets the compromise correlation rule",
+                 details={"rule": "R-200", **RULES["R-200"], "matched_rules": rules, "matches": hits})
+
+
+def report(db: Session, agent_id: str, reason: str, minutes_back: int, actor: str) -> Incident:
+    """A person says an agent is compromised. The rules only see refused requests, so an attacker who stays within bounds needs this."""
+    with write_tx(db):
+        agent = db.get(Agent, agent_id)
+        if not agent:
+            raise cascade.NotFound(f"Agent {agent_id} does not exist.")
+        run_id = audit.current_run(db).id
+        if there := db.scalars(select(Incident.id).where(Incident.run_id == run_id, Incident.root_agent_id == agent_id, Incident.state != "recovered")).first():
+            raise cascade.Conflict(f"{there} is already open for {agent_id}.")
+        return _open(db, agent, actor=actor, origin="operator", hits=[], severity="high", classification="Agent reported as compromised",
+                     explanation=f"Reported by {actor}: {reason}", window_start=cascade.window_from(agent, audit.now(), minutes_back),
+                     description=f"{actor} reported {agent_id} as compromised", details={"reason": reason, "minutes_back": minutes_back})
+
+
+def _open(db: Session, agent: Agent, *, actor: str, origin: str, hits: list, severity: str, classification: str, explanation: str, window_start, description: str, details: dict) -> Incident:
+    previous, agent.trust_state = agent.trust_state, "compromised"
+    n = db.scalar(select(func.count()).select_from(Incident)) + 1
+    incident = Incident(id=f"INC-{n:04d}", run_id=audit.current_run(db).id, root_agent_id=agent.id, explanation=explanation, rule_hits=hits, state="open",
+                        severity=severity, classification=classification, detected_at=audit.now(), window_start=window_start)
     db.add(incident)
     db.flush()
-    audit.append(db, actor="detection-engine", target=agent.id, action="incident.opened", severity="critical", phase="detection",
-                 result="opened", previous_state="suspicious", new_state="compromised", incident_id=incident.id,
-                 description=f"{incident.id} opened: {agent.id} meets the compromise correlation rule",
-                 details={"rule": "R-200", **RULES["R-200"], "matched_rules": rules, "matches": hits})
+    audit.append(db, actor=actor, target=agent.id, action="incident.opened", origin=origin, severity="critical", phase="detection", result="opened",
+                 previous_state=previous, new_state="compromised", incident_id=incident.id, description=f"{incident.id} opened: {description}", details=details)
     if db.get(Policy, agent.policy_id).auto_suspend_on_compromise and agent.status == "active":
         agent.status = "suspended"
         agent.auth_epoch += 1

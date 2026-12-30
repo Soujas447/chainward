@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { ConnectAgent, ReinviteButton } from "@/components/invitation";
+import { ReportAgent } from "@/components/reporting";
 import { current, Legend, Topology, isHistoric } from "@/components/topology";
 import { Button, Fields, Loading, Mono, Scopes, StateTag, Tag } from "@/components/ui";
 import { useApi } from "@/lib/api";
@@ -93,6 +94,7 @@ function Inspector({ id, onSelect }: { id: string; onSelect: (id: string) => voi
       <div><Mono className="text-ink-2">{a.id}</Mono><h2 className="text-xl">{a.name}</h2><p className="text-ink-2">{a.role}</p><StateTag state={a.state} className="mt-2" />
         {a.state === "exposed" && <p className="mt-1 text-ink-2">It received work from a compromised agent, or read data one wrote. That is not evidence that it is compromised.</p>}</div>
       {a.kind === "external" && (a.state === "revoked" || a.state === "suspended") && <ReinviteButton id={a.id} />}
+      {a.trust_state !== "compromised" && a.status === "active" && <ReportAgent key={a.id} id={a.id} name={a.name} />}
       <Section title="Identity"><Fields rows={[
         ["Owner", a.owner], ["Runs", a.kind === "external" ? "Elsewhere, with its own key" : "Here, simulated"],
         ...(a.reinstated_at ? [["Reinstated", <Mono key="r">{utcFull(a.reinstated_at)}</Mono>] as [string, React.ReactNode]] : []), ["Fingerprint", <Mono key="f" className="text-xs break-all">{a.fingerprint}</Mono>], ["Identity", sentence(a.identity_status)], ["Trust status", sentence(a.trust_state)],

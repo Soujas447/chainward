@@ -4,9 +4,9 @@ Written to break the project: its concept, its engineering and its story. The at
 
 | Outcome | Meaning | Count |
 |---|---|---|
-| **Fixed** | The attack was right. The code, the measurements or the wording changed because of it | 16 |
+| **Fixed** | The attack was right. The code, the measurements or the wording changed because of it | 23 |
 | **Answered** | We think the attack is wrong, and say where to check | 47 |
-| **Conceded** | The attack is right and still stands | 37 |
+| **Conceded** | The attack is right and still stands | 30 |
 
 ## The five that hurt most
 
@@ -19,6 +19,19 @@ Written to break the project: its concept, its engineering and its story. The at
 **4. "This has been published."** (21) Much of it has. Research from 2026 covers delegation-chain containment, tracing through data and signed revocation evidence. We no longer claim any of those. What we claim is in [Prior work](ARCHITECTURE.md#prior-work).
 
 **5. "You suspend innocent agents."** (6) Yes, and tracing data made it worse: in the marker test, 207 agents were traced that the marker had not reached, against 101 when following delegations only. We chose missing nobody over blaming nobody. It is a real cost, and the answer is fast reinstatement, not a better guess.
+
+## The second round
+
+After publishing, the same 100 imagined critics went through the public version again. Seven points we had conceded are now fixed (10, 12, 13, 40, 50, 63, 67). They also found faults that nobody had listed:
+
+| Fault | What it did | Now |
+|---|---|---|
+| Recalculating vouched for an old plan | A newly exposed agent could be left out, and the staleness check still passed | The old plan is discarded. Reproduced first |
+| Our tests used up a healthy agent's allowance | Repeating verification could fail a sound containment and block that agent's real work | Test reads are not counted, and ask only for what is left |
+| On PostgreSQL, one answer could mix two moments | A screen could show a state that never existed | Every read sees one snapshot |
+| A one-time enrolment token could vanish | If the incident closed before the reply arrived, the token was never shown | It is kept until the person closes it. The test now forces this order |
+| Withheld data was released unread | One button released everything, without showing any of it | Each record is shown, and must be ticked |
+| The parallel browser runner could skip a test | A test whose name matched no group did not run, and nothing said so | The run fails if any test is left out |
 
 ## The concept
 
@@ -33,10 +46,10 @@ Written to break the project: its concept, its engineering and its story. The at
 | 7 | Exposed is a guess dressed up as a finding. | Answered | It is a statement about possibility, always worded that way, and never reported as compromise |
 | 8 | Short-lived tokens make this unnecessary. | Answered | They limit how long access lasts. They do not undo data already poisoned, or tell you who was reached |
 | 9 | Least privilege makes this unnecessary. | Answered | It shrinks the damage. The exposed agents were all within policy, and 393 of their actions were still open |
-| 10 | If detection fails, none of this runs. | Conceded | True. A person cannot yet open an incident by hand |
+| 10 | If detection fails, none of this runs. | **Fixed** | A person can now report any agent and open the incident. The rest runs as usual |
 | 11 | Your detector misses a careful attacker. | Conceded | One who behaves exactly like the agent: 0 of 40. No rule can separate identical behaviour; the rolling limit caps the loss |
-| 12 | The first agent flagged may not be the real origin. | Conceded | Tracing goes outward from the flagged agent, not back to whoever influenced it |
-| 13 | Ten minutes before detection is an arbitrary window. | Conceded | It is a fixed value in the code. Influence older than that is not traced |
+| 12 | The first agent flagged may not be the real origin. | **Fixed** | Agents that passed it work or data are now named, one step back. A person decides; none is contained for this alone |
+| 13 | Ten minutes before detection is an arbitrary window. | **Fixed** | Ten minutes is only the start. A person can look back up to 30 days, and never less than before |
 | 14 | Some influence never touches your gateway. | Conceded | Shared prompts, chat channels and files outside it are invisible to us |
 | 15 | Agents that only read are harmless. | Answered | They can still pass on what they read. Reader to writer to reader is followed |
 | 16 | Tainted data that was summarised and rewritten loses its trail. | Answered | The rewriter is itself traced as a reader, so what it writes afterwards is suspect |
@@ -58,7 +71,7 @@ Written to break the project: its concept, its engineering and its story. The at
 | 32 | Agents could be asked whether they were influenced. | Answered | A hijacked agent's answer is worth nothing |
 | 33 | Withholding data destroys good work. | Answered | Nothing is deleted. It can be released with a reason, which is logged |
 | 34 | You never check what the poisoned text says. | Answered | Deliberate. Judging text is what attackers are good at fooling. We go by who wrote it and when |
-| 35 | What if the person releases poison by mistake? | Conceded | Then it spreads again. The name, reason and a hash of each row are on record |
+| 35 | What if the person releases poison by mistake? | Conceded | Then it spreads again. The text is now shown, nothing is ticked in advance, and rows are released one by one, but a person can still be wrong |
 
 ## The engineering
 
@@ -68,7 +81,7 @@ Written to break the project: its concept, its engineering and its story. The at
 | 37 | Two of your own algorithms agreeing proves little. | **Fixed** | A marker now spreads through real signed requests, and the trace is compared with where it went |
 | 38 | Provenance is just a field the agent fills in. | Answered | The gateway stamps the writer. A test tries to forge it |
 | 39 | Someone reads the poison between your plan and your containment. | **Fixed** | The plan is refused if a new agent was reached. The data is withheld as the first step |
-| 40 | And someone who reads it during containment? | Conceded | A gap of moments remains. The report names any agent reached that way, but does not contain it |
+| 40 | And someone who reads it during containment? | **Fixed** | The search runs again when containment ends, and late readers are contained too. In 40 busy networks the old version certified 5 with poisoned agents still working; now 0 |
 | 41 | I can stall containment by changing the network faster than you plan. | **Fixed** | An agent under an open incident can no longer delegate or renew. Reproduced first |
 | 42 | I can stall it by writing more poison. | **Fixed** | More rows in the same place do not make the plan stale, and they are withheld too |
 | 43 | A small slip could lift that freeze. | **Fixed** | A second violation used to relabel an exposed agent as merely suspicious |
@@ -78,7 +91,7 @@ Written to break the project: its concept, its engineering and its story. The at
 | 47 | Your MCP adapter covers only your own tools. | Conceded | It does not govern the other MCP servers a client uses |
 | 48 | Tested with a real MCP client? | Conceded | The protocol messages and the running program are tested, not a commercial client |
 | 49 | One audit chain per workspace is a bottleneck. | Conceded | About 57 requests a second in one workspace, however many processes |
-| 50 | Some requests take six seconds. | Conceded | The slowest with SQLite under load. PostgreSQL has not been load tested |
+| 50 | Some requests take six seconds. | **Fixed** | With SQLite. PostgreSQL is now load tested: slowest 1.3 s, at slightly lower speed |
 | 51 | The gateway adds a delay to every call. | Answered | 14 ms median for decision, work and signed log entry |
 | 52 | If the gateway is down, all agents stop. | Conceded | By design it fails closed. Several instances can share the work |
 | 53 | SQLite is not a serious choice. | Answered | It is for trying the product. The same tests pass on PostgreSQL |
@@ -91,11 +104,11 @@ Written to break the project: its concept, its engineering and its story. The at
 | 60 | The red team could do nothing and pass. | Answered | No attempts means "did not finish", never "held" |
 | 61 | AI findings can be invented. | Answered | Each must cite events that exist, were read and involve that agent |
 | 62 | Then the investigator only repeats what the rules found. | Conceded | Largely. It explains, and it cannot overrule the assessment |
-| 63 | Clocks differ between servers, and your trace depends on time. | Conceded | The servers' clocks must agree; we do not check |
+| 63 | Clocks differ between servers, and your trace depends on time. | **Fixed** | Each server compares its clock with the shared database, and its health check says so when they differ by more than 2 seconds |
 | 64 | It works on your laptop. Does it start on an empty server? | **Fixed** | Not always: two processes could collide creating the database, and the container stopped. Five of five fresh starts work now, and a test starts six at once |
 | 65 | Does the trace scale? | Answered | 10,000 agents and 40,000 delegations: 468 ms median, calculation only, no data trails |
 | 66 | Schema changes will break old workspaces. | Answered | Each workspace is migrated when opened |
-| 67 | Did continuous integration ever run? | Conceded | Not until the repository is published |
+| 67 | Did continuous integration ever run? | **Fixed** | Yes. All four jobs passed on the first public run, and it runs on every push |
 | 68 | 4,500 lines in days, written by an AI. Who understands it? | Conceded | Fair. AI help is disclosed, and the team must be able to explain every module |
 | 69 | The tests were written by the author of the code. | Conceded | Yes. The experiments use separate methods where possible, and raw data is published |
 | 70 | No outside security review. | Conceded | None. Do not use it to protect real systems yet |

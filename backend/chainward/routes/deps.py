@@ -54,6 +54,14 @@ def _need(role: str):
     return check
 
 
+def reviewer(who: Signed) -> str:
+    """For reading what only responders should see. Reads change nothing, so they need no header."""
+    if accounts.RANK[who.role] < accounts.RANK["responder"]:
+        raise HTTPException(403, f"This needs the responder role. You are signed in as {who.role}.")
+    return who.name
+
+
 Member = Annotated[str, Depends(_need("viewer"))]
 Responder = Annotated[str, Depends(_need("responder"))]
+Reviewer = Annotated[str, Depends(reviewer)]
 Admin = Annotated[str, Depends(_need("admin"))]

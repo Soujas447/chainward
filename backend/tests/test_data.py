@@ -1,9 +1,10 @@
 """Influence that travels through data: tracing it, withholding it, testing that, and giving it back."""
 import json
+import time
 
 from sqlalchemy import select
 
-from chainward import gateway, runtime
+from chainward import cascade, gateway, runtime
 from chainward.db import write_tx
 from chainward.models import Agent, AuditEvent, DataFlow, Record
 
@@ -118,3 +119,71 @@ def test_an_attacker_cannot_stall_containment_by_delegating(client, incident, co
         gateway.execute(db, *runtime.signed_request(db, "A6", "customers.export", "RES-CUSTOMERS", 9))
     assert db.get(Agent, "A6").trust_state == "exposed"
     finish(client, incident["id"], contain)
+
+
+# ---- a plan that no longer matches the assessment, and a reader who slips in while containment runs
+
+def test_recalculating_never_leaves_an_outdated_plan_ready_to_run(client, incident, contain, db):
+    """The new assessment used to vouch for the old plan, so the newly exposed agent was left working."""
+    send(db, "A1", "reports.read", "RES-REPORTS", 500)
+    ref = {"incident_id": incident["id"]}
+    again = client.post("/api/cascade/analyze", json=ref).json()
+    assert entity(again, "A1") and again["state"] == "open" and again["actions"] == []
+    assert contain(incident["id"]).status_code == 409
+    client.post("/api/cascade/plan", json=ref)
+    finish(client, incident["id"], contain)
+    assert db.get(Agent, "A1").status == "suspended"
+
+
+def test_recalculating_an_unchanged_network_keeps_the_plan(client, incident):
+    again = client.post("/api/cascade/analyze", json={"incident_id": incident["id"]}).json()
+    assert again["state"] == "planned" and len(again["actions"]) == len(incident["actions"])
+
+
+def slip_in(monkeypatch):
+    """A1 reads the poisoned report after the plan was checked and before the first action, then writes one of its own."""
+    original, once = cascade._run_action, []
+
+    def run(db, incident_id, action_id, inject):
+        if not once:
+            once.append(1)
+            send(db, "A1", "reports.read", "RES-REPORTS", 500)
+        original(db, incident_id, action_id, inject)
+    monkeypatch.setattr(cascade, "_run_action", run)
+
+
+def test_an_agent_reached_while_containment_runs_is_contained_too(client, incident, contain, db, monkeypatch):
+    slip_in(monkeypatch)
+    first = contain(incident["id"]).json()
+    waiting = [a for a in first["actions"] if a["status"] == "pending"]
+    assert first["state"] == "partial" and entity(first, "A1") and {"REVOKE_CREDENTIAL", "SUSPEND_AGENT"} <= {a["kind"] for a in waiting}
+    assert first["actions_failed"] == 0 and len({a["id"] for a in first["actions"]}) == len(first["actions"])
+    v = finish(client, incident["id"], contain)  # a person confirms the additions
+    assert db.get(Agent, "A1").status == "suspended" and any(r["agent_id"] == "A1" and r["category"] == "B" for r in v["results"])
+
+
+def test_what_a_late_agent_wrote_is_withheld_as_well(client, incident, contain, db, monkeypatch):
+    original, turn = cascade._run_action, []
+
+    def run(db, incident_id, action_id, inject):
+        if not turn:
+            send(db, "A1", "reports.read", "RES-REPORTS", 500)
+        original(db, incident_id, action_id, inject)
+        if not turn:  # the report store has just been withheld
+            send(db, "A1", "reports.write", "RES-REPORTS", payload={"text": "passed on"})
+        turn.append(1)
+    monkeypatch.setattr(cascade, "_run_action", run)
+    assert contain(incident["id"]).json()["state"] == "partial"
+    assert finish(client, incident["id"], contain)["withheld_records"] == 2
+
+
+def test_autopilot_contains_a_late_agent_without_asking_again(client, incident, db, monkeypatch):
+    slip_in(monkeypatch)
+    client.post(f"/api/cascade/incidents/{incident['id']}/autopilot", json={"confirmation": incident["id"]})
+    for _ in range(300):
+        run = client.get(f"/api/incidents/{incident['id']}").json()["crew"][0]
+        if run["state"] != "running":
+            break
+        time.sleep(0.1)
+    assert run["state"] == "finished", run
+    assert db.get(Agent, "A1").status == "suspended"

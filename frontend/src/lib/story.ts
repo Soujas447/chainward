@@ -16,7 +16,7 @@ export function story(i: IncidentSummary | undefined, o?: Overview): { title: st
   switch (i.state) {
     case "open": case "planned": return { title: `${root} is compromised`, body: `${others} Nothing is contained yet.`, tone: "threat" };
     case "executing": return { title: "Containing the threat", body: `${i.actions_succeeded} of ${i.actions_total} actions done.`, tone: "brass" };
-    case "partial": return { title: "Containment is incomplete", body: `${i.actions_total - i.actions_succeeded} of ${i.actions_total} actions did not finish.`, tone: "threat" };
+    case "partial": return { title: "Containment is incomplete", body: i.actions_failed ? `${i.actions_total - i.actions_succeeded} of ${i.actions_total} actions did not finish.` : `More was reached while it ran. ${i.actions_total - i.actions_succeeded} further actions need your approval.`, tone: "threat" };
     case "executed": return { title: "Contained, but not proven yet", body: "Now attack the containment to check that it holds.", tone: "brass" };
     case "verifying": return { title: "Attacking our own containment", body: `${i.tests_passed} of ${i.tests_total} checks passed so far.`, tone: "brass" };
     case "verification_failed": return { title: "The containment did not hold up", body: `${failed ? `${failed} of ${i.tests_total} checks failed.` : "A request got through, or an action is unfinished."} Fix the cause, then test again.`, tone: "threat" };

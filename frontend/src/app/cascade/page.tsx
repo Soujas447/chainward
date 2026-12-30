@@ -9,6 +9,8 @@ import { AttackButton } from "@/components/controls";
 import { AutopilotPanel, CrewPanel } from "@/components/crew";
 import { EventInspector } from "@/components/events";
 import { Headline } from "@/components/headline";
+import { Invitation } from "@/components/invitation";
+import { LookBack } from "@/components/reporting";
 import { RecoveryRecord, ReinstateButton } from "@/components/recovery";
 import { Topology, type GraphAgent } from "@/components/topology";
 import { Button, Empty, Loading, Modal, Mono, Panel, Scopes, Tag, Tip, Verdict, toneText } from "@/components/ui";
@@ -108,6 +110,7 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
   const { busy, run } = useAction();
   const [confirming, setConfirming] = useState(false);
   const [handing, setHanding] = useState(false);
+  const [tokens, setTokens] = useState<Record<string, string>>({});  // shown once, so kept where nothing unmounts it
   const piloted = i.crew.some((c) => c.kind === "autopilot" && c.state === "running");
   const pilot = <Button needs="responder" key="auto" variant="primary" busy={busy === "autopilot"} onClick={() => setHanding(true)}>Handle it for me</Button>;
   const [fail, setFail] = useState("");
@@ -125,7 +128,8 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
     setFail("");
   };
   const verify = <Button needs="responder" key="v" variant="primary" busy={busy === "verify"} onClick={() => run("verify", () => post("/cascade/verify"))}>Run verification</Button>;
-  const retry = <Button needs="responder" key="r" variant="danger" busy={busy === "execute"} onClick={() => setConfirming(true)}>Retry failed actions</Button>;
+  const added = i.actions_failed === 0;  // nothing failed: the plan grew, because an agent was reached while it ran
+  const retry = <Button needs="responder" key="r" variant="danger" busy={busy === "execute"} onClick={() => setConfirming(true)}>{added ? "Contain them too" : "Retry failed actions"}</Button>;
   const prove = <Button needs="responder" key="p" variant={i.state === "verified" || i.state === "recovered" ? "primary" : "secondary"} busy={busy === "report"} onClick={() => run("report", () => request<ReportSummary>(`/cascade/incidents/${i.id}/report`, { method: "POST" }), (r) => `${r.id} generated and signed`)}>Generate report</Button>;
   const openReport = <Button key="e" variant={i.state === "verified" ? "secondary" : "primary"} onClick={() => router.push(`/evidence?tab=reports&report=${report?.id}`)}>Open {report?.id}</Button>;
 
@@ -139,7 +143,7 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
     executing: <Button busy>Containment running</Button>, verifying: <Button busy>Verification running</Button>,
     executed: verify, partial: <>{i.results.length > 0 && !reportCurrent && prove}{verify}{retry}</>,
     verification_failed: <>{reportCurrent ? openReport : prove}{unfinished.length ? retry : verify}</>,
-    verified: <>{reportCurrent ? openReport : prove}<ReinstateButton incident={i} primary={reportCurrent} /></>,
+    verified: <>{reportCurrent ? openReport : prove}<ReinstateButton incident={i} primary={reportCurrent} onTokens={setTokens} /></>,
     recovered: reportCurrent ? openReport : prove,
   }[i.state];
 
@@ -157,15 +161,16 @@ function StageRail({ incident: i, view, onView }: { incident: Incident; view: Vi
         ))}
       </ol>
 
+      {Object.entries(tokens).slice(0, 1).map(([id, token]) => <Invitation key={id} agentId={id} token={token} onClose={() => setTokens(({ [id]: _, ...rest }) => rest)} />)}
       <Modal open={handing} onOpenChange={setHanding} title={`Let autopilot handle ${i.id}?`}
         description="You approve the whole response once. It stops and calls you if anything is not as expected, and you can take over at any time."
         footer={<><Button variant="quiet" onClick={() => setHanding(false)}>Cancel</Button><Button variant="primary" onClick={() => { setHanding(false); void run("autopilot", () => request(`/cascade/incidents/${i.id}/autopilot`, { method: "POST", body: { confirmation: i.id } })); }}>Approve and start</Button></>}>
         <ol className="mt-4 list-decimal space-y-1.5 pl-5"><li>Run {unfinished.length} containment actions. Affected agents stop working.</li><li>Attack the containment with fixed tests.</li>{i.model && <li>Send in the AI red team, briefed by the AI investigator.</li>}<li>Sign the report.</li></ol>
         <p className="mt-4 text-ink-2">It never brings an agent back. That stays your decision.</p>
       </Modal>
-      <Modal open={confirming} onOpenChange={setConfirming} title={unfinished.length < i.actions.length ? "Retry the unfinished actions?" : `Contain ${i.id}?`}
+      <Modal open={confirming} onOpenChange={setConfirming} title={unfinished.length < i.actions.length ? added ? "Contain the agents found late?" : "Retry the unfinished actions?" : `Contain ${i.id}?`}
         description={`This runs ${unfinished.length} actions through the control plane. Affected agents stop working until an administrator reinstates them.`}
-        footer={<><Button variant="quiet" onClick={() => setConfirming(false)}>Cancel</Button><Button variant="danger" onClick={execute}>{unfinished.length < i.actions.length ? "Retry actions" : "Contain now"}</Button></>}>
+        footer={<><Button variant="quiet" onClick={() => setConfirming(false)}>Cancel</Button><Button variant="danger" onClick={execute}>{unfinished.length < i.actions.length && !added ? "Retry actions" : "Contain now"}</Button></>}>
         <ul className="mt-4 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">{Object.entries(Object.groupBy(unfinished, (x) => x.kind)).map(([kind, items]) => (
           <li key={kind} className="contents"><Mono className="text-right">{items!.length}</Mono><span>{sentence(kind)}</span><span className="text-ink-2">{items!.map((x) => x.target_label.split(" held")[0]).join(", ")}</span></li>
         ))}</ul>
@@ -190,6 +195,7 @@ function Reached({ incident: i, focus }: { incident: Incident; focus: string | n
   const a = i.analysis!;
   return (
     <div>
+      <LookBack incident={i} />
       <Row open title="Affected agents" count={a.entities.length}>
         <ul className="space-y-2.5">{a.entities.map((e) => (
           <li key={e.agent_id} className={clsx("rounded-sm", e.agent_id === focus && "bg-brass-pale outline-4 outline-brass-pale")}>
@@ -200,6 +206,9 @@ function Reached({ incident: i, focus }: { incident: Incident; focus: string | n
         ))}</ul>
         {a.paths_truncated && <p className="mt-2 text-ink-2">Only the first 200 paths are listed. Every exposed agent is included.</p>}
       </Row>
+      {!!a.influenced_by?.length && <Row title={`Who could have influenced ${a.root}`} count={a.influenced_by.length}>
+        <p className="mb-1.5 text-ink-2">The flagged agent may not be where this began. These are not contained unless they are also listed above.</p>
+        <ul className="space-y-1.5">{a.influenced_by.map((x) => <li key={x.agent_id}><Link className="underline underline-offset-4" href={`/network?agent=${x.agent_id}`}>{x.agent_id} {x.name}</Link><span className="block text-ink-2">{x.reason}</span></li>)}</ul></Row>}
       <Row title="Ruled out" count={a.unaffected.length}>
         <ul className="space-y-1.5">{a.excluded_edges.map((x) => <li key={x.id}><Mono>{x.label}</Mono><span className="block text-ink-2">{x.reason}</span></li>)}
           {a.unaffected.filter((u) => !a.excluded_edges.some((x) => x.label.endsWith(u.agent_id))).map((u) => <li key={u.agent_id}>{u.agent_id} {u.name}<span className="block text-ink-2">{u.reason}</span></li>)}</ul>

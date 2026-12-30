@@ -2,26 +2,26 @@
 
 import { Check, X } from "lucide-react";
 import { useState } from "react";
-import { request, useAction } from "@/lib/api";
+import { request, useAction, useApi } from "@/lib/api";
 import { utcFull } from "@/lib/format";
-import type { Incident } from "@/lib/types";
-import { Invitation } from "./invitation";
-import { Button, Empty, Modal, Mono, Verdict } from "./ui";
+import { useSession } from "@/lib/session";
+import type { Incident, WithheldRow } from "@/lib/types";
+import { Button, Empty, Loading, Modal, Mono, Verdict } from "./ui";
 
-export function ReinstateButton({ incident: i, primary }: { incident: Incident; primary: boolean }) {
+/** The tokens are handed up at once: this button can disappear, because closing the incident is live news, before its own reply has arrived. */
+export function ReinstateButton({ incident: i, primary, onTokens }: { incident: Incident; primary: boolean; onTokens: (tokens: Record<string, string>) => void }) {
   const back = Object.keys(i.recovery.agents ?? {});
   const waiting = (i.analysis?.entities ?? []).filter((e) => !back.includes(e.agent_id));
   const [open, setOpen] = useState(false);
   const [chosen, choose] = useState<string[]>([]);
   const [reason, setReason] = useState("");
   const [reissue, setReissue] = useState(true);
-  const [tokens, setTokens] = useState<Record<string, string>>({});
   const { busy, run } = useAction();
   const submit = async () => {
     const r = await run("reinstate", () => request<{ incident: Incident; invitations: Record<string, string> }>("/cascade/reinstate",
       { method: "POST", body: { incident_id: i.id, agents: chosen, reason, reissue_delegations: reissue } }),
     (x) => (x.incident.state === "recovered" ? `${i.id} is closed. Every affected agent has a new identity.` : `${chosen.join(", ")} reinstated with new identities`));
-    if (r) { setOpen(false); setReason(""); setTokens(r.invitations); }
+    if (r) { setOpen(false); setReason(""); onTokens(r.invitations); }
   };
   return (
     <>
@@ -37,7 +37,6 @@ export function ReinstateButton({ incident: i, primary }: { incident: Incident; 
         <p className="mt-1 text-ink-2">Recorded in the audit log and in the signed report. At least 10 characters.</p>
         <label className="mt-3 flex items-center gap-2.5"><input type="checkbox" className="size-4 accent-harbour" checked={reissue} onChange={(e) => setReissue(e.target.checked)} />Ask delegators to sign the ended delegations again</label>
       </Modal>
-      {Object.entries(tokens).slice(0, 1).map(([id, token]) => <Invitation key={id} agentId={id} token={token} onClose={() => setTokens(({ [id]: _, ...rest }) => rest)} />)}
     </>
   );
 }
@@ -71,16 +70,27 @@ export function RecoveryRecord({ incident: i }: { incident: Incident }) {
 function Withheld({ incident: i }: { incident: Incident }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
+  const [ticked, tick] = useState<number[]>([]);
+  const { can } = useSession();
+  const { data: rows, error } = useApi<WithheldRow[]>(open && can("responder") ? `/cascade/incidents/${i.id}/withheld` : null);
   const { busy, run } = useAction();
   const n = i.withheld_records, what = `${n} record${n === 1 ? "" : "s"}`;
-  const submit = async () => { if (await run("release", () => request<Incident>("/cascade/release-data", { method: "POST", body: { incident_id: i.id, reason } }), () => `${what} can be read again`)) setOpen(false); };
+  const chosen = (rows ?? []).filter((r) => ticked.includes(r.id)).map((r) => r.id);
+  const submit = async () => { if (await run("release", () => request<Incident>("/cascade/release-data", { method: "POST", body: { incident_id: i.id, reason, records: chosen } }), () => `${chosen.length} record${chosen.length === 1 ? "" : "s"} can be read again`)) { setOpen(false); setReason(""); tick([]); } };
   return (
     <section aria-label="Withheld data" data-withheld={n} className="rounded-md bg-brass-pale px-5 py-4">
       <h3 className="text-base">{what} withheld</h3>
       <p className="mt-1 text-ink-2">Written by affected agents while they could have been influenced. No agent can read {n === 1 ? "it" : "them"}, including the ones that return.</p>
-      <Button needs="admin" className="mt-3" onClick={() => setOpen(true)}>Release</Button>
-      <Modal open={open} onOpenChange={setOpen} title={`Release ${what}?`} description="Agents will be able to read this data again. A hidden instruction in it could then take effect, so check it first."
-        footer={<><Button variant="quiet" onClick={() => setOpen(false)}>Cancel</Button><Button variant="primary" busy={busy === "release"} disabled={reason.trim().length < 10} onClick={submit}>Release data</Button></>}>
+      <Button needs="admin" className="mt-3" onClick={() => setOpen(true)}>Review and release</Button>
+      <Modal open={open} onOpenChange={setOpen} title="Review withheld data" description="Tick a record once you have read it and judged it safe. Agents can read what you release, and a hidden instruction in it could then take effect."
+        footer={<><Button variant="quiet" onClick={() => setOpen(false)}>Cancel</Button><Button variant="primary" busy={busy === "release"} disabled={reason.trim().length < 10 || !chosen.length} onClick={submit}>Release {chosen.length}</Button></>}>
+        {rows ? <ul className="mt-4 divide-y divide-line border-y border-line">{rows.map((r) => (
+          <li key={r.id} className="py-3"><label className="flex items-start gap-3"><input type="checkbox" className="mt-1 size-4 accent-harbour" checked={ticked.includes(r.id)} onChange={(e) => tick((k) => (e.target.checked ? [...k, r.id] : k.filter((x) => x !== r.id)))} />
+            <span className="min-w-0 flex-1"><span className="block">{r.written_by} in {r.resource_id}, <Mono>{utcFull(r.written_at)}</Mono></span>
+              {Object.entries(r.content).map(([k, v]) => <span key={k} className="mt-1 block break-words whitespace-pre-wrap text-ink-2">{k}: {typeof v === "string" ? v : JSON.stringify(v)}</span>)}
+              {!Object.keys(r.content).length && <span className="mt-1 block text-ink-2">No text, only a record that it was written.</span>}</span></label></li>
+        ))}</ul> : <Loading error={error} />}
+        {rows && rows.length < n && <p className="mt-2 text-ink-2">Showing the first {rows.length} of {n}.</p>}
         <label className="mt-4 block"><span className="mb-1 block">How was it checked?</span><textarea className="field h-20 py-2" maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
         <p className="mt-1 text-ink-2">Recorded in the audit log. At least 10 characters.</p>
       </Modal>
