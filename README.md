@@ -47,7 +47,7 @@ Synthetic networks, our own measurements. [Every number, how to reproduce it and
 ## How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TB
   A[AI agents] -->|signed requests| G[Gateway<br/>fixed rules]
   G -->|only if allowed| R[Tools and data]
   G --> L[Signed log]
