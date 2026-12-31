@@ -136,7 +136,7 @@ Writers of one workspace take a database lock, not only a thread lock, so any nu
 | A containment action reports success but did nothing | Verification reads every change back. The action is marked failed and can be retried. |
 | An attacker keeps delegating or renewing to make plans stale | Both are refused for agents under an open incident. |
 | A healthy agent reads suspect data after planning | The plan is refused until recalculated, which adds that agent. |
-| An agent reads it in the moments during containment | It is not contained, and the signed report names it as a remaining risk. |
+| An agent reads it while containment runs | The search runs again at the end and adds that agent to the plan. If it is still not contained, the signed report names it. |
 | The graph changes after planning | Execution is refused until the plan is recalculated. |
 | Several processes start at once on an empty disk | They wait for each other to create the database and the keys. |
 | An instance stops during containment | After its lease lapses, the incident is marked incomplete, never done. Any instance can resume it. |
@@ -149,6 +149,7 @@ Writers of one workspace take a database lock, not only a thread lock, so any nu
 | The AI red team gets a request through | The incident reopens and the report lists the gap. |
 | An AI finding is not backed by the record | It is sent back, then marked unsupported. |
 | A model is down, slow or returns nonsense | That run is recorded as failed. Nothing else depends on it. |
+| The model service refuses (bad key, or over its limit) | The console stops offering AI and says why, autopilot marks the AI steps as skipped, and the server asks again every ten minutes. |
 | A model obeys instructions planted in data | The gateway denies what policy forbids, and the denials open an incident. |
 
 ## Measured latency and load

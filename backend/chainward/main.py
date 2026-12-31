@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from . import workspaces
+from . import llm, workspaces
 from .accounts import Refused
 from .cascade import Conflict, NotFound
 from .db import CONTROL
@@ -13,6 +13,7 @@ from .routes import access, governance, operations, registry
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     workspaces.prepare(CONTROL)
+    llm.watch()
     yield
 
 

@@ -14,6 +14,8 @@ try {
   await page.goto(base);
   await page.getByRole("button", { name: /demo/i }).first().click();
   await page.getByText("All 7 agents are healthy").waitFor(wait); step("a visitor enters the demo");
+  await page.waitForTimeout(1500);
+  step(await button("Let an AI attack").count() ? "an AI attacker is offered" : "no AI is offered: none is connected, or it refuses. The scripted attack is the main button");
   await button(/Run attack simulation|Scripted attack/).click();
   await button("Respond").last().waitFor(wait); step("attack detected and traced");
   await page.goto(`${base}/cascade`);

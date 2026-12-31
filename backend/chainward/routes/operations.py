@@ -107,7 +107,7 @@ def withheld(incident_id: str, db: Db, who: Reviewer):
 
 @router.get("/missions", response_model=s.MissionPage, tags=["missions"])
 def list_missions(db: Db):
-    return s.MissionPage(model=config.LLM_MODEL if llm.configured() else None, default_goal=missions.DEFAULT_GOAL,
+    return s.MissionPage(model=config.LLM_MODEL if llm.available() else None, unavailable_because=llm.unavailable_because(), default_goal=missions.DEFAULT_GOAL,
                          planted_instruction=missions.PLANTED, missions=views.missions(db))
 
 

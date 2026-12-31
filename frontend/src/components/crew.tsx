@@ -64,7 +64,7 @@ export function CrewPanel({ incident: i, kind }: { incident: Incident; kind: "in
   const occupied = i.crew.some((c) => c.kind !== "autopilot" && c.state === "running");
   const ready = !i.archived && !!i.model && (kind === "investigator" ? !!i.analysis : (i.state === "verified" || i.state === "verification_failed") && !Object.keys(i.recovery.agents ?? {}).length);
   if (!work && (i.archived || !i.model)) return i.archived ? null : (
-    <section className="border-t border-line px-6 py-5"><h3>{TITLE[kind]}</h3><p className="mt-1 text-ink-2">Not available: no language model is connected. Everything else on this page works without one.</p></section>
+    <section className="border-t border-line px-6 py-5"><h3>{TITLE[kind]}</h3><p className="mt-1 text-ink-2">Not available: no language model is answering now. Everything else on this page works without one.</p></section>
   );
   return (
     <section data-crew={kind} data-state={work?.state ?? "none"} aria-live="polite" className="border-t border-line px-6 py-5">

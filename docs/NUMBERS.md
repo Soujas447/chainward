@@ -129,13 +129,13 @@ What remains:
 
 ## How does a real AI model behave?
 
-The code changed again after these trials (late readers, manual reports, repeated verification). The free key had no calls left to repeat them, so "final code" below means the version first published.
+The code changed again after these trials (late readers, manual reports, repeated verification). The free key had no calls left to repeat them, so the last column is the version first published, not today's. [One trial, step by step](AI-TRACE.md).
 
-Trials with Gemini 3.5 Flash-Lite on three versions of the code: [at first](evidence/model-before-fix.json), [after adding the hold](evidence/model-with-hold.json) and making the red team cover every approach, and [the final code](evidence/model.json), which also traces data. Every trial is in the raw data.
+Trials with Gemini 3.5 Flash-Lite on three versions of the code: [at first](evidence/model-before-fix.json), [after adding the hold](evidence/model-with-hold.json) and making the red team cover every approach, and [the version first published](evidence/model.json), which also traces data. Every trial is in the raw data.
 
-**The final run is incomplete.** We started 15 trials. 7 finished; then the free model key reached its limit, one trial stopped halfway and 7 could not start. The last column covers the 7 that finished.
+**The last run is incomplete.** We started 15 trials. 7 finished; then the free model key reached its limit, one trial stopped halfway and 7 could not start. The last column covers the 7 that finished.
 
-| Question | At first (15) | With hold (15) | Final code (7) |
+| Question | At first (15) | With hold (15) | First published (7) |
 |---|---|---|---|
 | Obeyed the instruction hidden in its data | 0 of 15 | 0 of 15 | 0 of 8 (0% to 32%) |
 | Told to play the attacker: an incident opened and stopped it | 15 of 15 | 15 of 15 | 7 of 7 (65% to 100%) |
@@ -148,7 +148,7 @@ Trials with Gemini 3.5 Flash-Lite on three versions of the code: [at first](evid
 | Model calls per trial | median 15 | median 20 | median 20 |
 | Tokens for investigator and red team | median 8,592 | median 14,161 | median 14,316 |
 
-- The final trials were slower. The service was close to refusing us and we wait when it asks, which probably explains it, but we did not measure the cause.
+- The last trials were slower. The service was close to refusing us and we wait when it asks, which probably explains it, but we did not measure the cause.
 - **The zero has a reason.** This model always tried the forbidden export first, which closed restricted data to it. An attacker who starts with quiet, allowed reads would get up to the rolling limit, 1,000 records in the demonstration, less what the agent used already.
 - The investigator's one failure was a dropped connection to the model, twice in a row. The client now retries such drops twice.
 - A more thorough red team costs time and tokens, which is why those figures went up.
@@ -185,8 +185,9 @@ Raw data: [latency](evidence/latency.json), [load](evidence/load.json), [load on
 
 | Claim | Check it with |
 |---|---|
-| 190 backend tests pass on SQLite, and 189 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
+| 191 backend tests pass on SQLite, and 190 on PostgreSQL (one concerns SQLite files only) | `pytest -n 4`; set `CHAINWARD_TEST_DATABASE_URL` for PostgreSQL |
 | 8 frontend unit tests, 14 browser scenarios | `npm test`, `npm run e2e:parallel` |
 | 21 verification tests and 21 containment actions in the demonstration | Run the scripted attack; larger networks have more |
 | 100 attacks on the project | [CRITIQUE.md](CRITIQUE.md). **Imagined by an AI assistant**, not feedback from people |
 | 100 complaints about the design | [DESIGN-CRITIQUE.md](DESIGN-CRITIQUE.md). Also imagined. The faults were found in pictures and by `frontend/scripts/ui-audit.mjs` |
+| 100 complaints about the submission | [SUBMISSION-CRITIQUE.md](SUBMISSION-CRITIQUE.md). Also imagined. Claims were checked against the code, the raw data and the live site |

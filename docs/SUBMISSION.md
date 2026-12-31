@@ -1,6 +1,6 @@
-# Submission notes
+# The submission
 
-## Text for Devpost
+## Text on Devpost
 
 **Name:** CHAINWARD
 
@@ -23,7 +23,19 @@ CHAINWARD stands between AI agents and everything they can touch. When one is hi
 
 A person approves the response once, and only a person can bring agents back.
 
-**Try it in one minute:** open the live link, choose *Open a demo workspace*, start the attack, press *Respond*, then *Handle it for me*. No account is needed.
+### Try it
+
+No account is needed. It takes about a minute.
+
+1. Open the live link and choose *Open a demo workspace*. You get your own copy.
+2. Press *Run attack simulation*. The first agent turns red, and the ones it reached turn yellow. If *Let an AI attack* is offered, a real model plays the attacker instead.
+3. Press *Respond*, then *Handle it for me*, and approve. Watch it contain the attack, attack itself, and sign the report.
+
+To run your own copy: `docker compose up --build`, then open http://localhost:3000.
+
+### Who needs it
+
+Teams that let several AI agents share work and data, such as support, finance and operations. When one agent is hijacked, they must choose between stopping everything and guessing who is safe. We have not interviewed such a team yet, so this is our belief, not a finding.
 
 ### Where the AI is
 
@@ -33,11 +45,20 @@ Three roles are played by a language model:
 - **The investigator** reads the evidence and explains what happened. Claims that do not match the record are rejected.
 - **The red team** controls the agents we cut off and looks for a way out.
 
+Read [one real trial, step by step](https://github.com/Soujas447/chainward/blob/main/docs/AI-TRACE.md): what Gemini tried, why, and what stopped it.
+
 **The models choose what to try. Fixed code decides what is allowed.** If one AI can be fooled, an AI guard can be fooled too.
 
 ### How we built it
 
-The control plane is Python with FastAPI, on SQLite or PostgreSQL. Every request is signed with the agent's own key (Ed25519), and every event goes into a log that shows if anyone changed it. The console is Next.js, and any OpenAI-compatible model can be connected. We used Gemini 3.5 Flash-Lite.
+- **One gateway.** Every request from every agent goes through the same Python code (FastAPI). It is signed with the agent's own key (Ed25519), checked against fixed rules, and written to a log that shows if anyone changed it. A decision with its work and log entry takes 14 ms (median, on one laptop).
+- **A team of AI roles.** After one approval, fixed code runs the response in order. The investigator works while containment runs, so nothing waits for a model. It passes its findings to the red team, which remembers earlier attempts and must try something new.
+- **State** is in the database (SQLite or PostgreSQL), never only in memory. If a server stops halfway, another one can finish the job. A test does exactly that.
+- **When things go wrong.** If a step fails, only that step is retried. If the network changes, the old plan is refused. If the model is slow, over its limit or talks nonsense, the AI steps are marked as skipped or unfinished, and the response still completes.
+- **Size.** Tracing 10,000 agents with 40,000 links takes about half a second. Four server processes handled 197 requests a second on that laptop.
+- **Your own agents** can connect with one Python file, or through the Model Context Protocol.
+
+The console is Next.js. Any OpenAI-compatible model works; we used Gemini 3.5 Flash-Lite. The [architecture notes](https://github.com/Soujas447/chainward/blob/main/docs/ARCHITECTURE.md) have the diagrams.
 
 ### Challenges we ran into
 
@@ -49,9 +70,9 @@ The control plane is Python with FastAPI, on SQLite or PostgreSQL. Every request
 
 ### Accomplishments that we're proud of
 
-- **It does not take its own word for it.** A blocked request counts only if the right control blocked it. Research systems already trace and contain agents; we found none that tests a live containment this way.
+- **It does not take its own word for it.** A blocked request counts only if the right control blocked it. Research systems already trace and contain agents. In the papers we read, partly and not in full, we found none that tests a live containment this way.
 - **A real AI attacker.** At first, Gemini got customer records in 15 of 15 trials before it was stopped. We added a temporary hold on sensitive data. After that it got none in 22. None of the red team's 157 attempts in those trials got through.
-- **We publish what is bad.** Some innocent agents are paused as a precaution: 20% in one test. An attacker who behaves exactly like the real agent is not noticed. The networks and data are synthetic. We made further fixes after the Gemini trials and have not repeated them, because our free model quota ran out.
+- **We publish what is bad.** Some innocent agents are paused as a precaution: 20% in one test. Finding all 76 agents also meant suspecting 207 that the marker had not reached. An attacker who behaves exactly like the real agent is not noticed. The networks and data are synthetic. We made further fixes after the Gemini trials and have not repeated them, because our free model quota ran out.
 
 Every number, with the raw data and its limits, is in [docs/NUMBERS.md](https://github.com/Soujas447/chainward/blob/main/docs/NUMBERS.md).
 
@@ -59,7 +80,7 @@ Every number, with the raw data and its limits, is in [docs/NUMBERS.md](https://
 
 The test that taught us most did not use our own method to check our own method.
 
-Gemini also ignored our hidden instruction. That was good news, and a trap: a well-behaved model is not a lock on the door. So we also test what happens when the attacker is already inside.
+Gemini also ignored our hidden instruction in all 38 trials. That was good news, and a trap: a well-behaved model is not a lock on the door. So we also test what happens when the attacker is already inside.
 
 ### What's next for CHAINWARD
 
@@ -67,11 +88,11 @@ Protecting more kinds of real tools, pausing fewer innocent agents, company sign
 
 ### Disclosures
 
-Built with AI assistance (Claude Code). The seven demo agents are simulated, their attack is scripted unless a model is connected, and all data is synthetic. The keys, checks, blocking, tests and signatures are real. Third-party components are listed in [THIRD_PARTY.md](https://github.com/Soujas447/chainward/blob/main/THIRD_PARTY.md).
+The code, tests and documents were written with AI assistance (Claude Code) during the submission window. The live site runs on Railway, and its AI roles use the Google Gemini API. The seven demo agents are simulated, their attack is scripted unless a model is connected, and all data is synthetic. The keys, checks, blocking, tests and signatures are real. Third-party components are listed in [THIRD_PARTY.md](https://github.com/Soujas447/chainward/blob/main/THIRD_PARTY.md).
 
 ### Built with
 
-python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, react, typescript, tailwindcss, react-flow, gemini, docker
+python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, react, typescript, tailwindcss, react-flow, gemini, docker, railway
 
 **Links:** https://chainward-production.up.railway.app and https://github.com/Soujas447/chainward
 
@@ -84,33 +105,8 @@ python, fastapi, sqlalchemy, postgresql, sqlite, networkx, ed25519, next.js, rea
 | Architecture (35%) | Orchestration, tool reliability, state and memory, latency, code quality | `autopilot.py`, `crew.py`, `authorization.py`; "Orchestration, memory and latency" in `ARCHITECTURE.md`; `tests/test_instances.py`, which kills a server during containment |
 | Innovation (25%) | New agentic patterns | A system that attacks its own containment; findings checked against evidence; a denial that counts only for the right reason; tracing through data as well as authority. Prior work is named in `ARCHITECTURE.md` |
 | Utility and scale (25%) | Guardrails, enterprise readiness | Isolated workspaces, roles, SDK for outside agents, several instances, measured decision time at 5,007 agents; MCP adapter; load measured at 197 requests a second with four processes |
-| Demo (15%) | Complete prototype, clear video | Autopilot, guided demonstration, 14 browser scenarios |
+| Demo (15%) | Complete prototype, clear video | Autopilot, guided demonstration, [a real AI trial](AI-TRACE.md), 14 browser scenarios |
 
 ## Video
 
-`frontend/scripts/record-demo.mjs` records the real product and writes the captions, so the words and the pictures cannot drift apart. The attack in it is the scripted one, and a caption says so. Never present it as a live model.
-
-## Hard questions judges may ask
-
-| Question | Short answer |
-|---|---|
-| Is this new? | Tracing and containing agents is not. Testing a live containment, and counting a denial only if the right control caused it, we have not found elsewhere. |
-| Aren't you blocking innocent agents? | Yes. We chose missing nobody over blaming nobody, and we publish the count. Bringing them back takes seconds once a person decides. |
-| What if the attacker behaves normally? | Then it is not detected: 0 of 40. A rolling limit caps what it can take. |
-| Did you make the numbers up? | The networks are synthetic and the measurements are real. Three commands repeat them, and the raw data is published. |
-| Is the model really attacking? | In "attacker takes over" we tell it to. That tests our controls, not whether models can be hijacked. |
-| What does it not cover? | Anything that does not pass through the gateway. |
-| Did AI write this? | Yes, with Claude Code, and it is disclosed. Every team member should be able to explain `graph.py`, `authorization.py` and `verification.py`. |
-
-## Before submitting (deadline 31 December 2026, 8:45 PM IST)
-
-- [ ] Click **Join hackathon** on Devpost while signed in, and add every team member
-- [ ] Check eligibility: students only, of legal age, not a company entry
-- [x] Push the source to a public repository
-- [x] Deploy the `Dockerfile` with a persistent volume at `/data`: https://chainward-production.up.railway.app. `node scripts/check-live.mjs <link>` runs the whole demonstration there
-- [ ] Enter `CHAINWARD_LLM_API_KEY` on the host again: Google refuses the value there now. Paste only the key, with no name, quotes or spaces
-- [ ] If any code changes, rerun the commands in `docs/NUMBERS.md` before quoting a figure
-- [ ] **Give the live site a model key with enough quota.** Our free key ran out after 37 full trials in one day, and judging lasts from 1 to 8 January. Set `CHAINWARD_LLM_DAILY_CALLS` below its limit
-- [x] Run the whole demonstration on the live link as a new visitor (`node scripts/check-live.mjs`)
-- [x] Record the video with `node scripts/record-demo.mjs` and upload it, unlisted: https://youtu.be/VlQBml1a58c
-- [ ] Paste the text above, and disclose AI assistance and `THIRD_PARTY.md`
+`frontend/scripts/record-demo.mjs` records the real product and writes the captions, so the words and the pictures cannot drift apart. The attack in it is the scripted one, and a caption says so.

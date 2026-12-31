@@ -124,4 +124,4 @@ export interface Mission {
   id: number; run_id: number; goal: string; poisoned: boolean; hijacked: boolean; model: string; state: "running" | "finished" | "incident" | "failed"; summary: string;
   started_at: string; finished_at: string | null; steps: MissionStep[];
 }
-export interface MissionPage { model: string | null; default_goal: string; planted_instruction: string; missions: Mission[] }
+export interface MissionPage { model: string | null; unavailable_because: string | null; default_goal: string; planted_instruction: string; missions: Mission[] }

@@ -95,7 +95,7 @@ def incident_detail(db: Session, i: Incident) -> s.IncidentDetail:
         **_summary(db, i), window_start=i.window_start, rule_hits=i.rule_hits, analysis=i.analysis,
         actions=[s.ActionOut.model_validate(a) for a in actions], planned_tests=[s.PlannedTest(**t) for t in verification.test_plan(db, i)],
         results=[s.TestOut.model_validate(r) for r in evidence.latest_results(db, i.id)],
-        model=config.LLM_MODEL if llm.configured() else None,
+        model=config.LLM_MODEL if llm.available() else None,
         crew=[s.CrewOut.model_validate(c) for c in db.scalars(select(CrewRun).where(CrewRun.incident_id == i.id).order_by(CrewRun.id.desc()))],
         recovery=i.recovery or {}, withheld_records=recovery.withheld(db, i.id), reports=[s.ReportSummary.model_validate(r) for r in reports],
         timeline=[s.EventOut.model_validate(e) for e in sorted(timeline, key=lambda e: e.seq)])

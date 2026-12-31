@@ -35,14 +35,30 @@ To see why Challenge matters, choose *force a failure* on A6's credential in the
 
 | Question | Result |
 |---|---|
-| Does tracing find everyone who was reached? | We let a marker spread through live requests in 40 networks. Following delegations alone found 36 of the 76 agents it reached; CHAINWARD found all 76. Afterwards the marker was still at large in 18 networks and in 0 |
-| Is disabling the hacked agent enough? | No: in 40 random networks, 393 of 526 actions stayed open to the agents it could have influenced. After CHAINWARD, 0 did, and unaffected agents lost nothing |
+| Does tracing find everyone who was reached? | We let a marker spread through live requests in 40 networks. Following delegations alone found 36 of the 76 agents it reached; CHAINWARD found all 76. Afterwards the marker was still loose in 18 networks with the first method, and in none with CHAINWARD |
+| Is disabling the hacked agent enough? | No: in 40 random networks, 393 of 526 actions stayed open to the agents it could have influenced. After CHAINWARD, none stayed open, and unaffected agents lost nothing |
 | Does verification notice a step that silently did nothing? | 101 of 101. Checking only that requests are denied noticed 0 |
-| Does it stop a real AI attacker? | Before we added a temporary hold, Gemini playing the attacker got customer data in 15 of 15 trials. Since then, in 0 of 22: 15 on that version and 7 on the final code |
+| Does it stop a real AI attacker? | Before we added a temporary hold, Gemini playing the attacker got customer data in 15 of 15 trials. Since then, in 0 of 22: 15 on that version and 7 on the version first published. The code has changed since, and our free quota ran out before we could repeat them. [One trial, step by step](docs/AI-TRACE.md) |
 | What does it cost? | Agents that did nothing wrong are suspended: 20% in one test. In the marker test, 207 were traced that the marker had not reached |
 | What does it miss? | An attacker who behaves exactly like the agent (0 of 40 detected). One who copies records in bulk was stopped after 500 |
 
 Synthetic networks, our own measurements. [Every number, how to reproduce it and what it does not show](docs/NUMBERS.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[AI agents] -->|signed requests| G[Gateway<br/>fixed rules]
+  G -->|only if allowed| R[Tools and data]
+  G --> L[Signed log]
+  G -->|suspicious refusals| I[Incident]
+  I --> C[CASCADE<br/>trace, contain, test, report]
+  C -->|attacks its own work| G
+  M[AI investigator<br/>and red team] -.->|read, and try to escape| G
+  P[Person] -->|approves once, reinstates| C
+```
+
+State, isolation, several servers and what happens when each part fails are in [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Three AI roles, none with the power to decide
 
@@ -58,7 +74,7 @@ To connect one, put `CHAINWARD_LLM_URL`, `CHAINWARD_LLM_MODEL` and `CHAINWARD_LL
 
 Every run keeps a trace of each choice, the gateway's answer, time and tokens, which can be downloaded.
 
-Without a model, the scripted attack and everything else still work.
+Without a model, the scripted attack and everything else still work. If the model service refuses, for example because its quota is used up, the console stops offering AI, says why, and asks again every ten minutes.
 
 ## Bring your own agent or model
 
@@ -108,7 +124,7 @@ Choose **Guided demonstration** on the live map, or:
 ## Tests
 
 ```
-cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 190 tests; the suite also passes on PostgreSQL
+cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 191 tests; the suite also passes on PostgreSQL
 cd frontend && npm test                                               # 8 unit tests
 cd frontend && npm run build && npm run e2e:parallel                  # 14 browser scenarios, on separate databases
 ```
@@ -121,4 +137,4 @@ One backend test starts two server processes on a shared database, kills one dur
 
 **Simulated:** agents A1 to A7 are run by this system, and their attack is scripted unless a mission lets a model decide. The data is synthetic. Some delegations are dated before the run began.
 
-See [where every number comes from](docs/NUMBERS.md), [architecture and limits](docs/ARCHITECTURE.md), [100 attacks on this project](docs/CRITIQUE.md), [100 complaints about its design](docs/DESIGN-CRITIQUE.md), [submission notes](docs/SUBMISSION.md) and [third-party components](THIRD_PARTY.md).
+See [where every number comes from](docs/NUMBERS.md), [architecture and limits](docs/ARCHITECTURE.md), [100 attacks on this project](docs/CRITIQUE.md), [100 complaints about its design](docs/DESIGN-CRITIQUE.md) (both imagined by an AI assistant, not by real people), [the submission](docs/SUBMISSION.md) and [third-party components](THIRD_PARTY.md).

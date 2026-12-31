@@ -37,6 +37,7 @@ Direct dependencies, with versions and licences read from the installed packages
 
 The container images also use `node:22-slim`, `python:3.12-slim` and `postgres:17-alpine`.
 
-- **Models and external APIs:** none by default. If you configure a model endpoint, the AI roles send it the goal, agent descriptions, synthetic rows, audit event text, and credential IDs. Private keys are never sent.
+- **Models and external APIs:** none by default. The live demonstration is set up for the Google Gemini API, and our measurements used Gemini 3.5 Flash-Lite through it. Qwen2.5-0.5B-Instruct was tried locally. If you configure a model endpoint, the AI roles send it the goal, agent descriptions, synthetic rows, audit event text, and credential IDs. Private keys are never sent.
 - **AI assistance:** the code, tests, interface and documentation were written with Claude Code (Anthropic) during the submission window.
+- **Hosting:** the live demonstration runs on Railway. The video is on YouTube.
 - **Templates and copied code:** none.

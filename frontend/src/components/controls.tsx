@@ -18,13 +18,13 @@ export function AttackButton({ overview, secondary }: { overview: Overview; seco
   );
 }
 
-/** A real model reads poisoned data and decides for itself. It may well refuse. */
+/** The attacker is already inside: a real model plays them and picks its own route. Missions also offers the milder test, a hidden instruction. */
 export function LiveAttackButton({ overview, goal }: { overview: Overview; goal: string }) {
   const { busy, run } = useAction();
   const running = overview.attack_state === "running" || busy !== null;
   return (
     <Button needs="responder" variant="primary" busy={running} disabled={overview.attack_state !== "idle"} icon={<BrainCircuit size={16} />}
-      onClick={() => run("mission", () => request("/missions", { method: "POST", body: { goal, poisoned: true } }))}>{running ? "AI agent working" : "Attack a live AI agent"}</Button>
+      onClick={() => run("mission", () => request("/missions", { method: "POST", body: { goal, hijacked: true } }))}>{running ? "AI attacker working" : "Let an AI attack"}</Button>
   );
 }
 

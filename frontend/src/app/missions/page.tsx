@@ -25,8 +25,8 @@ export default function MissionsPage() {
     <div className="grid items-start gap-5 p-5 xl:grid-cols-[23rem_minmax(0,1fr)] xl:px-8 xl:pt-3 xl:pb-10">
       <div className="space-y-4">
         {data.model ? <Start page={data} overview={o} /> : (
-          <Panel title="No model is connected" flush><Empty title="Missions need a language model" action={<AttackButton overview={o} />}>
-            A mission lets a real model decide what A3 does. Point CHAINWARD_LLM_URL and CHAINWARD_LLM_MODEL at any OpenAI-compatible endpoint, such as a local Ollama or llama.cpp server. The scripted attack works without one.
+          <Panel title={data.unavailable_because ? "The model is not answering" : "No model is connected"} flush><Empty title="Missions need a language model" action={<AttackButton overview={o} />}>
+            {data.unavailable_because ? `${data.unavailable_because} We ask again every ten minutes. The scripted attack works now.` : `A mission lets a real model decide what A3 does. Point CHAINWARD_LLM_URL and CHAINWARD_LLM_MODEL at any OpenAI-compatible endpoint, such as a local Ollama or llama.cpp server. The scripted attack works without one.`}
           </Empty></Panel>
         )}
         {data.missions.length > 1 && <Panel title="Earlier missions" flush><ul>{data.missions.map((m) => (

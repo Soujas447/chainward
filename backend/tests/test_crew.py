@@ -1,6 +1,8 @@
 """The AI investigator and red team. The model is a stand-in that replies from a list, so these test our side of the line."""
 import json
 import time
+import urllib.error
+import urllib.request
 from datetime import timedelta
 
 import pytest
@@ -188,8 +190,6 @@ def test_daily_limit_on_model_calls(model, monkeypatch):  # noqa: F811
 
 def test_busy_model_is_asked_again_after_the_time_it_names(model, monkeypatch):  # noqa: F811
     import io
-    import urllib.error
-    import urllib.request
     real, calls, slept = urllib.request.urlopen, [], []
 
     def busy_once(request, timeout):
@@ -204,7 +204,6 @@ def test_busy_model_is_asked_again_after_the_time_it_names(model, monkeypatch): 
 
 @pytest.mark.parametrize("code, words", [(429, "over its usage limit"), (400, "Check the model name and key"), (503, "had a fault")])
 def test_a_refused_model_call_is_explained_in_words(code, words):
-    import urllib.error
     text = llm.explain(urllib.error.HTTPError("https://model.test", code, "raw text", {}, None))
     assert words in text and "raw text" not in text and f"HTTP {code}" in text
     assert llm.explain(urllib.error.URLError("[WinError 10061]")) == "The model could not be reached, so it did not answer."
@@ -213,8 +212,6 @@ def test_a_refused_model_call_is_explained_in_words(code, words):
 
 def test_dropped_connections_are_retried_twice_and_a_missing_server_once(monkeypatch, model):  # noqa: F811
     import ssl
-    import urllib.error
-    import urllib.request
     real, slept, failures = urllib.request.urlopen, [], [ssl.SSLError("cut off"), ssl.SSLError("cut off")]
     monkeypatch.setattr(llm.time, "sleep", slept.append)
 
@@ -237,6 +234,31 @@ def test_hosted_model_without_a_key_is_not_connected(monkeypatch):
     assert not llm.configured()
     monkeypatch.setattr(config, "LLM_API_KEY", "k")
     assert llm.configured()
+
+
+def test_a_refusing_model_leads_nobody_to_a_dead_end(client, incident, model, monkeypatch):  # noqa: F811
+    real, codes = urllib.request.urlopen, [429]
+
+    def refusing(*a, **k):
+        raise urllib.error.HTTPError("u", codes[0], "no", {}, None)
+    assert client.get("/api/missions").json()["model"]
+    monkeypatch.setattr(urllib.request, "urlopen", refusing)
+    llm._ask()
+    page = client.get("/api/missions").json()
+    assert page["model"] is None and "usage limit" in page["unavailable_because"]
+    assert "still works" in client.post("/api/missions", json={"goal": "Read forty rows", "hijacked": True}).json()["detail"]
+    assert client.post(f"/api/cascade/incidents/{incident['id']}/autopilot", json={"confirmation": incident["id"]}).status_code == 202
+    end = time.time() + 30
+    while (run := client.get(f"/api/incidents/{incident['id']}").json()["crew"][0])["state"] == "running" and time.time() < end:
+        time.sleep(0.2)
+    skipped = [s for s in run["steps"] if s.get("incomplete")]
+    assert run["state"] == "finished" and len(skipped) == 1 and "Skipped" in skipped[0]["observation"]
+    codes[0] = 503  # a passing fault is not a refusal, and does not clear one either
+    llm._ask()
+    assert not llm.available()
+    monkeypatch.setattr(urllib.request, "urlopen", real)
+    llm._ask()
+    assert client.get("/api/missions").json()["model"] and llm.available()
 
 
 def test_env_file_never_overrides_what_is_set(tmp_path, monkeypatch):

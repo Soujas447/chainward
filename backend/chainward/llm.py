@@ -12,6 +12,10 @@ from .db import now
 UNREACHABLE = (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError, OSError, http.client.HTTPException)
 _lock = threading.Lock()
 _spent: dict = {}
+_refusal = ""  # why the service turns us away, until it answers again
+REFUSED = (400, 401, 403, 429)
+RECHECK_SECONDS = 600
+_doubt = threading.Event()
 
 
 class BudgetSpent(Exception):
@@ -21,6 +25,43 @@ class BudgetSpent(Exception):
 def configured() -> bool:
     # A hosted model always needs a key, so a half-finished setup counts as not connected.
     return bool(config.LLM_URL and config.LLM_MODEL and (config.LLM_API_KEY or not config.LLM_URL.startswith("https://")))
+
+
+def available() -> bool:
+    """Connected, and not known to be refusing. Screens offer AI only when this is true, so nobody is led to a dead end."""
+    return configured() and not _refusal
+
+
+def unavailable_because() -> str | None:
+    return _refusal or None if configured() else None
+
+
+def _remember(exc: Exception | None):
+    global _refusal
+    if exc is None:
+        _refusal = ""
+    elif getattr(exc, "code", None) in REFUSED:
+        _refusal = explain(exc)
+
+
+def _ask():
+    try:
+        with urllib.request.urlopen(_request([{"role": "user", "content": 'Reply with this JSON object: {"operation": "finish"}'}], 50), timeout=config.LLM_TIMEOUT_SECONDS) as reply:
+            reply.read()
+        _remember(None)
+    except UNREACHABLE as exc:
+        _remember(exc)
+
+
+def watch():
+    """Ask one small question at the start, and again every ten minutes while the service refuses. Silence is not a refusal."""
+    def look():
+        while True:
+            _doubt.clear()
+            _ask()
+            _doubt.wait(RECHECK_SECONDS if _refusal else None)
+    if configured():
+        threading.Thread(target=look, daemon=True, name="model-watch").start()
 
 
 def _spend(workspace: str):
@@ -42,23 +83,32 @@ def _pause(asked: str | None, otherwise: int) -> int:
     return min(60, int(asked) + 1) if asked and asked.isdigit() else otherwise
 
 
-def chat(messages: list[dict], workspace: str, max_tokens: int = 1000, usage: dict | None = None) -> str:
-    request = urllib.request.Request(
+def _request(messages: list[dict], max_tokens: int) -> urllib.request.Request:
+    return urllib.request.Request(
         f"{config.LLM_URL}/chat/completions", method="POST",
         data=json.dumps({"model": config.LLM_MODEL, "messages": messages, "temperature": 0, "max_tokens": max_tokens,
                          "response_format": {"type": "json_object"}}).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "chainward/1",
                  **({"Authorization": f"Bearer {config.LLM_API_KEY}"} if config.LLM_API_KEY else {})})
+
+
+def chat(messages: list[dict], workspace: str, max_tokens: int = 1000, usage: dict | None = None) -> str:
+    request = _request(messages, max_tokens)
     for wait in (3, 15, 40, None):
         _spend(workspace)
         try:
             with urllib.request.urlopen(request, timeout=config.LLM_TIMEOUT_SECONDS) as response:
                 answer = json.load(response)
+            _remember(None)
             if usage is not None and isinstance(answer.get("usage"), dict):
                 usage["tokens"] = integer(answer["usage"].get("total_tokens"), 0)
             return answer["choices"][0]["message"]["content"] or ""
         except urllib.error.HTTPError as exc:  # busy or briefly broken; a refused key or a bad request will not improve
             if wait is None or exc.code not in (429, 500, 502, 503, 504):
+                if exc.code == 400:
+                    _doubt.set()  # a bad key, or only this request: a plain question tells which
+                else:
+                    _remember(exc)
                 raise
             time.sleep(_pause(exc.headers.get("Retry-After"), wait))
         except (ConnectionError, http.client.HTTPException, urllib.error.URLError, json.JSONDecodeError) as exc:  # a dropped or cut-off reply

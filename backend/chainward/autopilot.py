@@ -111,7 +111,7 @@ def _respond(db: Session, run_id: int, incident_id: str, actor: str) -> tuple[st
         cascade.build_plan(db, incident_id, who)
     i = get_incident(db, incident_id)
     _note(db, run_id, "Trace and assess", f"{len(i.analysis['entities']) - 1} agents may be affected, {len(i.analysis['resources'])} resources within reach.", t)
-    if llm.configured() and not _latest(db, incident_id, "investigator"):
+    if llm.available() and not _latest(db, incident_id, "investigator"):
         crew.start(db, incident_id, "investigator", KIND)
 
     t = time.perf_counter()
@@ -131,7 +131,9 @@ def _respond(db: Session, run_id: int, incident_id: str, actor: str) -> tuple[st
         raise Halt(f"{sum(not r.passed for r in results)} of {len(results)} tests failed. The containment needs a person.")
     _note(db, run_id, "Challenge", f"{len(results)} of {len(results)} fixed tests passed.", t)
 
-    if llm.configured():
+    if why := llm.unavailable_because():
+        _note(db, run_id, "AI investigator and red team", f"Skipped. {why} The fixed tests still stand.", time.perf_counter(), done=False)
+    elif llm.configured():
         t = time.perf_counter()
         found = _await(db, run_id, incident_id, "investigator")
         _note(db, run_id, "Investigate", (found.result.get("summary") if found else None) or "The investigator did not finish. This does not affect containment.", t,

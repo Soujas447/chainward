@@ -12,3 +12,4 @@ frontend/playwright-report/
 .env.local
 frontend/test-shots/
 demo-video/
+SUBMIT-TODAY.md

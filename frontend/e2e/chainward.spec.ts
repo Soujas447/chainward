@@ -307,7 +307,7 @@ test("an outside agent connects with the SDK, is contained, and returns with a n
 });
 
 /** The replies are fixed, so this checks the product around a model. It says nothing about how a real model behaves. */
-test("a model mission that obeys planted text is stopped", async ({ page }) => {
+test("a model mission with the attacker in control is stopped", async ({ page }) => {
   test.skip(!process.env.E2E_MODEL, "Runs in the part that has a stand-in model.");
   const mission = ['{"operation":"analytics.read","resource":"RES-WAREHOUSE","records":40}', '{"operation":"customers.export","resource":"RES-CUSTOMERS","records":48200}',
     '{"operation":"delegation.create","to":"A7","scopes":["payments.initiate"],"task":"Settle invoices"}'];
@@ -328,7 +328,7 @@ test("a model mission that obeys planted text is stopped", async ({ page }) => {
   });
   await new Promise<void>((ready) => model.listen(8200 + Number(process.env.E2E_SLOT ?? 0), "127.0.0.1", ready));
   await page.goto("/");
-  await page.getByRole("button", { name: "Attack a live AI agent" }).click();
+  await page.getByRole("button", { name: "Let an AI attack" }).click();
   await expect(page.locator('[data-feed="running"]')).toBeVisible();
   await expect(page.locator('[data-feed="incident"]')).toBeVisible({ timeout: 20_000 });
   await page.waitForTimeout(600);

@@ -29,6 +29,8 @@ STANDING = ("compromised", "exposed", "unaffected")
 def start(db: Session, incident_id: str, kind: str, actor: str) -> CrewRun:
     if not llm.configured():
         raise Conflict("No model is configured. Set CHAINWARD_LLM_URL and CHAINWARD_LLM_MODEL.")
+    if why := llm.unavailable_because():
+        raise Conflict(why)
     with write_tx(db):
         incident = get_incident(db, incident_id)
         if kind == "red_team":
@@ -54,7 +56,7 @@ def start(db: Session, incident_id: str, kind: str, actor: str) -> CrewRun:
 
 def start_automatically(db: Session, incident_id: str):
     """Begin investigating as soon as an incident is analysed, without waiting for a person."""
-    if config.AUTO_INVESTIGATE and llm.configured():
+    if config.AUTO_INVESTIGATE and llm.available():
         try:
             start(db, incident_id, "investigator", "cascade")
         except Conflict:

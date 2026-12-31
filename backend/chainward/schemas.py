@@ -480,7 +480,8 @@ class MissionOut(Orm):
 
 
 class MissionPage(BaseModel):
-    model: str | None
+    model: str | None  # only while it can be used
+    unavailable_because: str | None = None
     default_goal: str
     planted_instruction: str
     missions: list[MissionOut]

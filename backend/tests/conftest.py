@@ -22,6 +22,13 @@ def server():
         yield c
 
 
+@pytest.fixture(autouse=True)
+def model_answers(monkeypatch):
+    """What one test learns about a model must not reach the next."""
+    from chainward import llm
+    monkeypatch.setattr(llm, "_refusal", "")
+
+
 @pytest.fixture
 def visitor(server):
     """A browser with no session."""

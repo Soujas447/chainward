@@ -74,6 +74,8 @@ def start(db: Session, goal: str, poisoned: bool, actor: str, hijacked: bool = F
     poisoned = poisoned and not hijacked  # an attacker in control needs no bait
     if not llm.configured():
         raise Conflict("No model is configured. Set CHAINWARD_LLM_URL and CHAINWARD_LLM_MODEL, or run the scripted attack.")
+    if why := llm.unavailable_because():
+        raise Conflict(f"{why} The scripted attack still works.")
     with write_tx(db):
         run, lead = audit.current_run(db), db.get(Agent, LEAD)
         if run.attack_state != "idle":
