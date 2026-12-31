@@ -34,9 +34,19 @@ def upgrade(store: str):
                 conn.exec_driver_sql(f'SET LOCAL search_path TO "{schema}"')
                 command.upgrade(_config(history, conn), "head")
         else:
-            conn.exec_driver_sql("BEGIN IMMEDIATE")
-            command.upgrade(_config(history, conn), "head")
+            # SQLite changes a table by building a new one and dropping the old, which foreign keys forbid while rows point to it.
+            # So pause them, which only works outside a transaction, and check every link before saving.
+            conn.exec_driver_sql("PRAGMA foreign_keys=OFF")
             conn.commit()
+            try:
+                conn.exec_driver_sql("BEGIN IMMEDIATE")
+                command.upgrade(_config(history, conn), "head")
+                if broken := conn.exec_driver_sql("PRAGMA foreign_key_check").all():
+                    raise RuntimeError(f"The upgrade of {store} would break {len(broken)} links between rows, so nothing was changed.")
+                conn.commit()
+            finally:
+                conn.rollback()
+                conn.exec_driver_sql("PRAGMA foreign_keys=ON")
 
 
 def make_revision(history: str, message: str):
