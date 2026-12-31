@@ -124,7 +124,7 @@ Choose **Guided demonstration** on the live map, or:
 ## Tests
 
 ```
-cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 191 tests; the suite also passes on PostgreSQL
+cd backend  && pip install -r requirements-dev.txt && pytest -n 4     # 192 tests; the suite also passes on PostgreSQL
 cd frontend && npm test                                               # 8 unit tests
 cd frontend && npm run build && npm run e2e:parallel                  # 14 browser scenarios, on separate databases
 ```
